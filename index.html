@@ -3303,7 +3303,9 @@ function JumpBar({
   const jump = it => {
     const el = scroller.current;
     if (!el || !it.el) return;
-    const top = it.el.offsetTop - 70;
+    const elRect = el.getBoundingClientRect();
+    const targetRect = it.el.getBoundingClientRect();
+    const top = el.scrollTop + (targetRect.top - elRect.top) - 70;
     el.scrollTo({
       top: top < 0 ? 0 : top,
       behavior: "smooth"
@@ -3325,6 +3327,7 @@ function JumpBar({
       display: "flex",
       gap: 8,
       overflowX: "auto",
+      touchAction: "pan-x",
       WebkitOverflowScrolling: "touch"
     }
   }, items.map(it => /*#__PURE__*/React.createElement("button", {
