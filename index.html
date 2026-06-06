@@ -252,6 +252,7 @@ function Reveal({
     style: {
       opacity: visible ? 1 : 0,
       transform: visible ? "translateY(0)" : "translateY(20px)",
+      pointerEvents: visible ? "auto" : "none",
       transition: `opacity .7s cubic-bezier(.22,1,.36,1) ${delay}s, transform .7s cubic-bezier(.22,1,.36,1) ${delay}s`,
       ...style
     }
@@ -3308,9 +3309,10 @@ function JumpBar({
     style: {
       position: "sticky",
       top: 0,
-      zIndex: 20,
+      zIndex: 35,
       background: C.card,
-      borderBottom: `1px solid ${C.border}`
+      borderBottom: `1px solid ${C.border}`,
+      pointerEvents: "auto"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3324,6 +3326,7 @@ function JumpBar({
       WebkitOverflowScrolling: "touch"
     }
   }, items.map(it => /*#__PURE__*/React.createElement("button", {
+    type: "button",
     key: it.id,
     onClick: function () { jump(it.id); },
     style: {
