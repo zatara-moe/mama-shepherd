@@ -3272,6 +3272,80 @@ function Support({
 // =========================================================================
 // APP
 // =========================================================================
+// Sticky quick-nav. After each route change it scans the scroll area for the
+// page's section headings (h2) and renders a chip per section. Auto-adapts to
+// any page; hides itself when there are fewer than two sections (home, short
+// pages) so it never adds clutter where it isn't useful.
+function JumpBar({
+  scroller,
+  route
+}) {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    // Wait a frame so the new route's content has mounted.
+    const id = requestAnimationFrame(() => {
+      const heads = Array.prototype.slice.call(el.querySelectorAll("h2"));
+      const next = heads.map((h, i) => {
+        if (!h.dataset.jumpId) h.dataset.jumpId = "jump-" + i;
+        return {
+          id: h.dataset.jumpId,
+          label: (h.textContent || "").trim(),
+          el: h
+        };
+      }).filter(x => x.label.length > 0 && x.label.length < 40);
+      setItems(next.length >= 2 ? next : []);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [route, scroller]);
+  if (items.length === 0) return null;
+  const jump = it => {
+    const el = scroller.current;
+    if (!el || !it.el) return;
+    const top = it.el.offsetTop - 70;
+    el.scrollTo({
+      top: top < 0 ? 0 : top,
+      behavior: "smooth"
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: "sticky",
+      top: 0,
+      zIndex: 20,
+      background: C.card,
+      borderBottom: `1px solid ${C.border}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 720,
+      margin: "0 auto",
+      padding: "10px 16px",
+      display: "flex",
+      gap: 8,
+      overflowX: "auto",
+      WebkitOverflowScrolling: "touch"
+    }
+  }, items.map(it => /*#__PURE__*/React.createElement("button", {
+    key: it.id,
+    onClick: () => jump(it),
+    style: {
+      flex: "0 0 auto",
+      background: C.blueBg,
+      border: `1px solid ${C.border}`,
+      borderRadius: 999,
+      padding: "7px 15px",
+      fontFamily: LABEL,
+      fontSize: 12.5,
+      fontWeight: 600,
+      color: C.blueDk,
+      whiteSpace: "nowrap",
+      cursor: "pointer",
+      letterSpacing: 0.2
+    }
+  }, it.label))));
+}
 function MamaShepherd() {
   const [route, setRoute] = useState("home"); // "home" | "explore" | "local" | "support" | "topic:feeding"
   const [band, setBand] = useState("0_2");
@@ -3311,21 +3385,10 @@ function MamaShepherd() {
       flex: 1,
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: C.amberBg,
-      borderBottom: `1px solid #E8D9B8`,
-      textAlign: "center",
-      padding: "7px 16px"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: LABEL,
-      fontSize: 11.5,
-      color: "#6E5212",
-      letterSpacing: 0.3
-    }
-  }, "Still being reviewed before launch")), route === "home" && /*#__PURE__*/React.createElement(Home, {
+  }, /*#__PURE__*/React.createElement(JumpBar, {
+    scroller: scroller,
+    route: route
+  }), route === "home" && /*#__PURE__*/React.createElement(Home, {
     go: go,
     setBand: setBand
   }), route === "explore" && /*#__PURE__*/React.createElement(Explore, {
