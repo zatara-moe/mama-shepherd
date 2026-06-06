@@ -3284,13 +3284,13 @@ function JumpBar({
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    // Wait a frame so the new route's content has mounted.
-    const id = requestAnimationFrame(() => {
-      const heads = Array.prototype.slice.call(el.querySelectorAll("h2"));
+    var id = requestAnimationFrame(function () {
+      var heads = Array.prototype.slice.call(el.querySelectorAll("h2"));
       var next = [];
       heads.forEach(function (h, i) {
         var hid = "ms-jump-" + i;
         h.setAttribute("id", hid);
+        h.style.scrollMarginTop = "70px";
         var label = (h.textContent || "").trim();
         if (label.length > 0 && label.length < 40) {
           next.push({ id: hid, label: label });
@@ -3298,21 +3298,12 @@ function JumpBar({
       });
       setItems(next.length >= 2 ? next : []);
     });
-    return () => cancelAnimationFrame(id);
+    return function () { cancelAnimationFrame(id); };
   }, [route, scroller]);
   if (items.length === 0) return null;
-  const jump = it => {
-    const container = scroller.current;
-    // Find the heading fresh — never rely on stored DOM refs.
-    const target = document.getElementById(it.id);
-    if (!container || !target) return;
-    var containerRect = container.getBoundingClientRect();
-    var targetRect = target.getBoundingClientRect();
-    var top = container.scrollTop + (targetRect.top - containerRect.top) - 70;
-    container.scrollTo({
-      top: top < 0 ? 0 : top,
-      behavior: "smooth"
-    });
+  var jump = function (it) {
+    var target = document.getElementById(it.id);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return /*#__PURE__*/React.createElement("div", {
     style: {
