@@ -38,18 +38,113 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #F1ECE3; }
+    /* ── Design tokens ──────────────────────────────────────────────── */
+    :root {
+      --blue: #5783A8; --blue-bg: #EEF2F6; --blue-dk: #476D8E;
+      --plum: #736FA8; --plum-bg: #F0EEF5;
+      --teal: #4F8A8A; --teal-bg: #EDF3F3;
+      --bg: #F1ECE3; --card: #FBFAF6;
+      --ink: #2C2824; --ink2: #5A534A; --ink3: #7A746C; --ink4: #9E988F;
+      --border: #E6E1D8; --border-str: #D4CFC6;
+      --r-card: 18px; --r-compact: 16px; --r-icon: 14px; --r-pill: 999px;
+      --shadow: 0 2px 10px rgba(44,40,36,0.04);
+      --shadow-hover: 0 8px 24px rgba(44,40,36,0.07);
+    }
+
+    /* ── Reset ───────────────────────────────────────────────────────── */
+    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); }
     #root { height: 100%; }
-    * { -webkit-tap-highlight-color: transparent; }
-    #fallback { font-family: system-ui, sans-serif; color: #5A534A; text-align: center; padding: 48px 24px; line-height: 1.6; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    #fallback { font-family: system-ui, sans-serif; color: var(--ink2); text-align: center; padding: 48px 24px; line-height: 1.6; }
     noscript { display: block; }
+
+    /* ── Interactive card (.ms-card) ─────────────────────────────────── */
+    .ms-card {
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.25s cubic-bezier(0.22,1,0.36,1),
+                  border-color 0.25s ease;
+    }
+    @media (hover: hover) {
+      .ms-card:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: var(--shadow-hover) !important;
+        border-color: var(--border-str) !important;
+      }
+    }
+    .ms-card:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    .ms-card:active {
+      transform: translateY(0) !important;
+      box-shadow: var(--shadow) !important;
+      transition-duration: 0.08s;
+    }
+
+    /* ── Button (.ms-btn) ────────────────────────────────────────────── */
+    .ms-btn {
+      transition: background 0.2s, transform 0.1s;
+    }
+    @media (hover: hover) {
+      .ms-btn:hover { background: var(--blue-dk) !important; }
+      .ms-btn--secondary:hover { background: var(--card) !important; }
+    }
+    .ms-btn:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    .ms-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ── Band grid button ────────────────────────────────────────────── */
+    .ms-band {
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    @media (hover: hover) {
+      .ms-band:hover {
+        border-color: var(--blue) !important;
+        box-shadow: var(--shadow);
+      }
+    }
+    .ms-band:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* ── Filter pill ──────────────────────────────────────────────────── */
+    .ms-pill { transition: all 0.2s; }
+    .ms-pill:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* ── Nav tab ──────────────────────────────────────────────────────── */
+    .ms-nav:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+      border-radius: 4px;
+    }
+
+    /* ── Reduced motion ──────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .ms-section-pad { padding-left: 18px !important; padding-right: 18px !important; }
+    }
   </style>
 </head>
 <body>
-  <div id="root"><div id="fallback">Loading\u2026</div></div>
+  <div id="root"><div id="fallback">Loading…</div></div>
 
   <noscript>
     <div id="fallback">
@@ -124,21 +219,9 @@ function useReveal(threshold = 0.12) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) {
-      setVisible(true);
-      return;
-    }
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
-    // Fail-safe: if the observer never reports an intersection
-    // (e.g. element mounted inside a scroll container after a route
-    // change), reveal anyway so content can never get stuck hidden.
-    const fallback = setTimeout(() => setVisible(true), 400);
+    if (!el) return;
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
-        clearTimeout(fallback);
         setVisible(true);
         obs.disconnect();
       }
@@ -146,19 +229,7 @@ function useReveal(threshold = 0.12) {
       threshold
     });
     obs.observe(el);
-    // If already in view on mount, reveal on the next frame.
-    requestAnimationFrame(() => {
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) {
-        clearTimeout(fallback);
-        setVisible(true);
-        obs.disconnect();
-      }
-    });
-    return () => {
-      clearTimeout(fallback);
-      obs.disconnect();
-    };
+    return () => obs.disconnect();
   }, [threshold]);
   return [ref, visible];
 }
@@ -256,7 +327,7 @@ const TOPICS = {
     safety: "Call your pediatrician if baby has fewer than 6 wet diapers a day, will not wake to feed, or seems to be losing weight.",
     verse: {
       label: "For the night feeds",
-      cite: "Isaiah 40:11",
+      ref: "Isaiah 40:11",
       text: "He gently leads those that have young."
     },
     resCat: "Feeding",
@@ -264,6 +335,16 @@ const TOPICS = {
       head: "From your church family",
       body: "Some mothers at Shepherd of the Hill have been through the hard early weeks and offered to walk alongside new moms.",
       button: "Ask to be paired with a mentor mom"
+    },
+    next: {
+      note: "Some moms read about sleep next, since feeding and sleep are tangled together right now. Others just need to close the screen and feed the baby. Both are right.",
+      paths: [{
+        label: "Sleep in the early weeks",
+        go: "sleep"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
     }
   },
   sleep: {
@@ -271,7 +352,7 @@ const TOPICS = {
     tint: C.plumBg,
     ink: C.plum,
     kicker: "0 to 2 months",
-    title: "Sleep",
+    title: "Sleep in the early weeks",
     reassure: "If you are awake again at 3 a.m., you are not doing anything wrong. Newborns wake often because their tummies are small and they grow fast. Waking through the night is what babies this age are supposed to do.",
     know: [{
       h: "Newborns sleep a lot, in short pieces",
@@ -308,7 +389,7 @@ const TOPICS = {
     safety: "Babies should always sleep alone, on their back, in a bare crib or bassinet. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is hard to wake, will not feed, or seems unusually drowsy.",
     verse: {
       label: "For the long nights",
-      cite: "Psalm 4:8",
+      ref: "Psalm 4:8",
       text: "In peace I will lie down and sleep."
     },
     resCat: "Groups & classes",
@@ -316,6 +397,16 @@ const TOPICS = {
       head: "From your church family",
       body: "Some weeks the exhaustion is the hardest part. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest.",
       button: "Ask the care group for help"
+    },
+    next: {
+      note: "If the nights have you worn thin, it may be worth a look at how you are doing, not just the baby. Or step away from the screen and rest while you can.",
+      paths: [{
+        label: "How are you doing?",
+        go: "support"
+      }, {
+        label: "Your body after birth",
+        go: "recovery"
+      }]
     }
   },
   recovery: {
@@ -356,7 +447,7 @@ const TOPICS = {
     safety: "Some symptoms need care right away. Call your doctor now, or go to the ER, if you soak more than one pad an hour, pass clots bigger than a golf ball, have a fever, a bad headache that will not go away, changes in your vision, trouble breathing, chest pain, or swelling and pain in one leg. Always mention you gave birth recently. Trust your gut: if something feels wrong, get help.",
     verse: {
       label: "While you heal",
-      cite: "Psalm 147:3",
+      ref: "Psalm 147:3",
       text: "He heals the brokenhearted and binds up their wounds."
     },
     resCat: "Mental health",
@@ -364,9 +455,521 @@ const TOPICS = {
       head: "Your church is here",
       body: "Healing is hard to do while caring for a newborn. Shepherd of the Hill can bring a meal, hold the baby, or simply sit with you for an afternoon.",
       button: "Ask the care group for help"
+    },
+    next: {
+      note: "Healing is slow, and that is the point, not a problem. When you are ready, the local listings here can connect you with people nearby. And if your mind has felt heavy too, there is a page for that. For now, rest counts as doing something.",
+      paths: [{
+        label: "Find support near you",
+        go: "dir:Mental health"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  gettingReady: {
+    band: "otw",
+    tint: C.tealBg,
+    ink: C.teal,
+    kicker: "Before baby",
+    title: "Getting ready at home",
+    reassure: "You do not need everything the lists tell you to buy. A baby needs a safe place to sleep, a way to ride home, food, diapers, and you. The rest you can sort out as you go. If your house is not picture-perfect when baby comes, that is alright. Babies do not notice.",
+    know: [{
+      h: "A safe sleep space comes first",
+      b: "Have one spot ready before baby arrives: a crib, bassinet, or play yard with a firm, flat mattress and a fitted sheet, and nothing else inside. No pillows, blankets, bumpers, or toys. This is the one setup worth getting right ahead of time."
+    }, {
+      h: "The car seat has to be installed",
+      b: "You cannot leave the hospital without a properly installed rear-facing car seat. Almost half are installed wrong, so it is worth having yours checked. Certified technicians often check it for free. Never put a rear-facing seat in front of an active airbag."
+    }, {
+      h: "Start small on everything else",
+      b: "Diapers, a few onesies, somewhere to feed, and a way to wash up cover the early weeks. Babies grow fast, so do not overbuy newborn sizes. You can always get more once you know what your baby actually likes."
+    }],
+    knowSource: "AAP, CDC, and NHTSA guidance",
+    outlinks: [{
+      title: "How to find the right car seat for your baby",
+      source: "NHTSA",
+      url: "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }, {
+      title: "Find a free car seat inspection station near you",
+      source: "NHTSA",
+      url: "https://www.nhtsa.gov/campaign/right-seat"
+    }, {
+      title: "Car seat safety checkup: questions to consider",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seat-Checkup.aspx"
+    }, {
+      title: "A parent's guide to safe sleep",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+    }],
+    safety: "Set up the car seat and a safe sleep space before baby comes home. A rear-facing seat goes in the back, never in front of an active airbag. The sleep space stays bare: firm flat mattress, fitted sheet, nothing else.",
+    verse: {
+      label: "While you wait",
+      ref: "Psalm 139:13",
+      text: "You knit me together in my mother's womb."
+    },
+    resCat: "Birth & prenatal",
+    church: {
+      head: "From your church family",
+      body: "Getting ready can feel like a lot, especially if money is tight. Shepherd of the Hill may be able to help with gear, a meal train for the first weeks, or just an extra set of hands.",
+      button: "Ask the care group for help"
+    },
+    next: {
+      note: "When baby is here, feeding and safe sleep are the two things worth knowing first. They are waiting for you. For now, the nursery does not have to be finished.",
+      paths: [{
+        label: "Feeding your baby",
+        go: "feeding"
+      }, {
+        label: "Sleep in the early weeks",
+        go: "sleep"
+      }]
+    }
+  },
+  isThisNormal: {
+    band: "0_2",
+    tint: C.blueBg,
+    ink: C.blue,
+    kicker: "0 to 2 months",
+    title: "Is this normal?",
+    reassure: "If you are here because something worried you, that instinct is a good one, not a silly one. Here is the reassuring part: most of what a newborn does looks strange and turns out to be nothing. The hiccups, sneezes, spit-up, squeaks, blotchy skin, the eyes that cross for a second. When you are not sure, asking is never overreacting. That is what your pediatrician is there for.",
+    know: [{
+      h: "Spit-up, hiccups, and sneezes are usually fine",
+      b: "Most babies spit up, hiccup often, and sneeze to clear their tiny noses. As long as baby is feeding, having wet diapers, and gaining weight, these are normal. Spit-up that shoots out forcefully every feed, or a baby who seems in pain, is worth a call."
+    }, {
+      h: "A little yellow is common in the first days",
+      b: "More than half of newborns look slightly yellow in the first week as their liver catches up. This is called jaundice. It usually shows up day 2 to 4 and fades on its own, but every baby should be checked for it, and some need a quick follow-up after leaving the hospital."
+    }, {
+      h: "Trust the pattern, not one odd moment",
+      b: "One weird-looking diaper or a single fussy evening rarely means something is wrong. What matters is the overall pattern: feeding, wet diapers, weight, and how baby seems day to day. If that pattern shifts, call."
+    }],
+    knowSource: "AAP and CDC guidance",
+    outlinks: [{
+      title: "Jaundice in newborns: what to watch for",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/Pages/jaundice.aspx"
+    }, {
+      title: "Jaundice in newborns: symptoms and treatment",
+      source: "Cleveland Clinic",
+      url: "https://my.clevelandclinic.org/health/diseases/22263-jaundice-in-newborns"
+    }, {
+      title: "Newborn jaundice, explained for parents",
+      source: "Nemours KidsHealth",
+      url: "https://kidshealth.org/en/parents/jaundice.html"
+    }, {
+      title: "When to call your pediatrician",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    }],
+    safety: "Call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
+    safetyTop: "Most of the time, none of this applies, and you can read on with an easy mind. But call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
+    verse: {
+      label: "When you are worried",
+      ref: "1 Peter 5:7",
+      text: "Cast all your anxiety on him because he cares for you."
+    },
+    resCat: "Doctors",
+    church: {
+      head: "From your church family",
+      body: "The worry of these early weeks is real, and you do not have to sit with it alone. Shepherd of the Hill can connect you with mothers who remember exactly how this feels.",
+      button: "Ask to be paired with a mentor mom"
+    },
+    next: {
+      note: "A lot of the worry in these weeks is really about feeding and sleep, so those pages might answer the next question. And if it is your own mind that feels loud, there is a page for that too.",
+      paths: [{
+        label: "Feeding your baby",
+        go: "feeding"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  sleep24: {
+    band: "2_4",
+    tint: C.plumBg,
+    ink: C.plum,
+    kicker: "2 to 4 months",
+    title: "Sleep, 2 to 4 months",
+    reassure: "If sleep got harder right when you thought it would get easier, you are not imagining it and you have not undone anything. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
+    know: [{
+      h: "Real sleep cycles arrive around 4 months",
+      b: "Newborn sleep is chaotic by design. Around 4 months, babies start moving through sleep cycles more like adults do, which is why many wake more between cycles for a few weeks. It usually settles. It is a sign of growth, not a setback."
+    }, {
+      h: "Longer stretches start to show up",
+      b: "Many babies this age begin sleeping one longer stretch at night, often 4 to 6 hours, with naps during the day. Every baby is different, and some, especially breastfed babies, still wake to feed. That is still within normal."
+    }, {
+      h: "Safe sleep rules do not change",
+      b: "Back to sleep, every time. Firm flat surface, fitted sheet, nothing else in the space. As babies start to roll, keep placing them on their back to start, and keep the space bare."
+    }],
+    knowSource: "AAP and National Sleep Foundation guidance",
+    outlinks: [{
+      title: "Getting your baby to sleep",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx"
+    }, {
+      title: "Sleep for 4- to 7-month-olds",
+      source: "Nemours KidsHealth",
+      url: "https://kidshealth.org/en/parents/sleep47m.html"
+    }, {
+      title: "How to keep your sleeping baby safe",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+    }, {
+      title: "Safe sleep tips for tired parents",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Safe-Sleep-Tips-for-Sleep-Deprived-Parents.aspx"
+    }],
+    safety: "Keep placing baby on their back for every sleep, on a firm flat surface with nothing else in it. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is very hard to wake, will not feed, or seems unusually drowsy.",
+    verse: {
+      label: "For the in-between nights",
+      ref: "Psalm 121:3",
+      text: "He who watches over you will not slumber."
+    },
+    resCat: "Groups & classes",
+    church: {
+      head: "From your church family",
+      body: "A rough sleep stretch wears a person down. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest, even briefly.",
+      button: "Ask the care group for help"
+    },
+    next: {
+      note: "Around this age, solid food starts to come up as a question, even if you are not there yet. And if the broken sleep is wearing on you, checking in with yourself is never the wrong move.",
+      paths: [{
+        label: "Starting solid foods",
+        go: "solids"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  solids: {
+    band: "4_6",
+    tint: C.blueBg,
+    ink: C.blue,
+    kicker: "4 to 6 months",
+    title: "Starting solid foods",
+    reassure: "There is no race to the first bite, and no perfect first food. Around 6 months, when your baby can hold their head steady and sit with support, you can begin. The early weeks of solids are messy practice, not real nutrition. Breast milk or formula is still doing the heavy lifting.",
+    know: [{
+      h: "Watch for readiness, usually around 6 months",
+      b: "Look for the signs, not just the calendar: baby can hold their head up, sit with support, and shows interest in your food. Starting much before 4 months is too early. Breast milk or formula stays the main source of nutrition through the first year."
+    }, {
+      h: "One new food at a time",
+      b: "Start with simple single foods like iron-fortified infant cereal, or a smooth puree of vegetable, fruit, or meat. Try one new food at a time and wait about 3 days before the next, so if there is a reaction you know the cause."
+    }, {
+      h: "Offer common allergens early, on purpose",
+      b: "Newer guidance is to introduce foods like peanut and egg early, in baby-safe forms, rather than holding off. Early, regular exposure can lower allergy risk. If your baby has severe eczema or a known food allergy, talk to your pediatrician about how to do this safely."
+    }],
+    knowSource: "AAP guidance",
+    outlinks: [{
+      title: "Starting solid foods: signs of readiness",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+    }, {
+      title: "When to introduce peanut, egg, and other allergens",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/when-to-introduce-egg-peanut-butter-and-other-common-food-allergens-to-your-baby-food-allergy-prevention-tips.aspx"
+    }, {
+      title: "Breastfeeding and solid foods, working together",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Working-Together-Breastfeeding-and-Solid-Foods.aspx"
+    }, {
+      title: "Baby food and feeding basics",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/healthy-living/growing-healthy/Pages/baby-food-and-feeding.aspx"
+    }],
+    safety: "Always feed solids with baby sitting upright, never lying back, and stay with them while they eat. Skip choking hazards like whole nuts, popcorn, whole grapes, and chunks of hard food. Honey is not safe before 12 months. Stop a new food and call your pediatrician if you see a rash, vomiting, or diarrhea.",
+    verse: {
+      label: "At the table",
+      ref: "Psalm 34:8",
+      text: "Taste and see that the Lord is good."
+    },
+    resCat: "Feeding",
+    church: {
+      head: "From your church family",
+      body: "New stages bring new questions. Shepherd of the Hill can pair you with mothers a little further down the road who have been through this one.",
+      button: "Ask to be paired with a mentor mom"
+    },
+    next: {
+      note: "If returning to work is on the horizon, that page covers pumping and childcare. Otherwise, there is no rush. The next bite can wait until tomorrow.",
+      paths: [{
+        label: "Going back to work",
+        go: "backToWork"
+      }, {
+        label: "Wondering about development",
+        go: "wondering"
+      }]
+    }
+  },
+  backToWork: {
+    band: "4_6",
+    tint: C.tealBg,
+    ink: C.teal,
+    kicker: "4 to 6 months",
+    title: "Going back to work",
+    reassure: "Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. Whatever you are feeling about it, you are not a worse mother for it. A plan helps, and so does knowing your rights.",
+    know: [{
+      h: "You have the right to pump at work",
+      b: "Federal law (the PUMP Act) requires most employers to give you reasonable break time and a private space that is not a bathroom to pump, for up to one year after birth. Talk with your employer before you return so the logistics are settled in writing."
+    }, {
+      h: "A little preparation goes a long way",
+      b: "Practice with your pump before your first day, build a small stash of milk (a few days is plenty, not a freezer full), and introduce a bottle once breastfeeding is going well so baby is used to it. Plan when and where you will pump during the day."
+    }, {
+      h: "Childcare takes time to choose",
+      b: "Whether it is a center, a home provider, or family, start looking early since good spots fill up. Visit, ask questions, and trust how a place feels. Babies often adjust faster than parents expect."
+    }],
+    knowSource: "CDC, Office on Women's Health, and AAP guidance",
+    outlinks: [{
+      title: "Breastfeeding and returning to your workplace",
+      source: "CDC",
+      url: "https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/returning-to-your-workplace.html"
+    }, {
+      title: "Breastfeeding and going back to work",
+      source: "Office on Women's Health",
+      url: "https://womenshealth.gov/breastfeeding/breastfeeding-home-work-and-public/breastfeeding-and-going-back-work"
+    }, {
+      title: "Returning to work while breastfeeding",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Returning-to-Work.aspx"
+    }, {
+      title: "Breast milk storage and handling",
+      source: "CDC",
+      url: "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"
+    }],
+    safety: "Follow safe storage for pumped milk: clean hands and parts, label with the date, refrigerate or freeze promptly, and use older milk first. If pumping causes pain, redness, or you feel feverish, call your doctor or a lactation consultant.",
+    verse: {
+      label: "For the hard goodbyes",
+      ref: "Deuteronomy 31:8",
+      text: "The Lord himself goes before you and will be with you."
+    },
+    resCat: "Feeding",
+    church: {
+      head: "From your church family",
+      body: "This transition is harder than people admit. Shepherd of the Hill can connect you with mothers who have gone back to work and come out the other side.",
+      button: "Ask to be paired with a mentor mom"
+    },
+    next: {
+      note: "If feeding logistics are the worry, the feeding page has the storage and pumping basics. If it is the goodbye that sits heavy, that part is real too, and worth tending to, not pushing past.",
+      paths: [{
+        label: "Feeding your baby",
+        go: "feeding"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  movingAround: {
+    band: "6_9",
+    tint: C.plumBg,
+    ink: C.plum,
+    kicker: "6 to 9 months",
+    title: "Moving around",
+    reassure: "Once your baby starts to move, the whole house looks different, and so does your day. Rolling, scooting, crawling, pulling up: babies get there in their own order and their own time, and some skip steps entirely. Your job is not to rush it. It is to make the space around them safe enough to explore.",
+    know: [{
+      h: "There is a wide normal for moving",
+      b: "Many babies crawl somewhere between 7 and 10 months, and some scoot, roll, or bottom-shuffle instead. How a baby moves matters far less than that they are moving and using both sides of their body. Pulling up to stand usually comes by around 12 months."
+    }, {
+      h: "Babyproof in stages, at their level",
+      b: "Get down on the floor and look at what your baby can reach. Use gates at stairs, anchor heavy furniture to the wall, cover outlets, and move anything sharp, small, or breakable. You do not need to do the whole house at once: start with the rooms they are in daily."
+    }, {
+      h: "Make one easy yes-space",
+      b: "A safe area where baby can move freely without hearing no every minute helps both of you. A clear floor, stable furniture, and a basket of safe toys lets them explore and lowers your stress at the same time."
+    }],
+    knowSource: "AAP and CDC guidance",
+    outlinks: [{
+      title: "Safety for your child: 6 to 12 months",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/Pages/Safety-for-Your-Child-6-to-12-Months.aspx"
+    }, {
+      title: "Movement milestones: 8 to 12 months",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-8-to-12-Months.aspx"
+    }, {
+      title: "Important milestones: your baby by nine months",
+      source: "CDC",
+      url: "https://www.cdc.gov/act-early/milestones/9-months.html"
+    }, {
+      title: "Developmental milestones: 12 months",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-12-Months.aspx"
+    }],
+    safety: "Do not use a baby walker, which the AAP advises against because of falls and burns. Keep stairs gated, heavy furniture anchored, and hot drinks far from edges. Talk to your pediatrician if your baby is not moving at all by around 9 months, is very stiff or very floppy, or seems to use only one side of the body.",
+    verse: {
+      label: "As they explore",
+      ref: "Psalm 37:23",
+      text: "The Lord makes firm the steps of the one who delights in him."
+    },
+    resCat: "Neurodivergence & development",
+    church: {
+      head: "From your church family",
+      body: "Watching your baby grow is joyful, and sometimes it raises questions. Shepherd of the Hill walks alongside families at every stage, however development unfolds.",
+      button: "Ask the care group for help"
+    },
+    next: {
+      note: "The first birthday is coming up faster than it seems. That page covers the year-one visit and what changes. If a question about development is nagging at you, there is a gentle page for exactly that.",
+      paths: [{
+        label: "Almost one",
+        go: "almostOne"
+      }, {
+        label: "Wondering about development",
+        go: "wondering"
+      }]
+    }
+  },
+  wondering: {
+    band: "6_9",
+    tint: C.tealBg,
+    ink: C.teal,
+    kicker: "Any age",
+    title: "When you are wondering about development",
+    reassure: "If you have started to wonder whether your baby is growing a little differently, you are not being paranoid, and you are not a bad mother for noticing. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. There is no wrong time to ask, and asking never makes anything worse.",
+    know: [{
+      h: "Milestones are a range, not a finish line",
+      b: "The ages on a checklist are averages, which means half of all babies reach a given milestone later than the listed age and are perfectly fine. Checklists are a way to start a conversation with your child's doctor, not a test your baby passes or fails. Watch the whole picture over time, not one box on one day."
+    }, {
+      h: "You do not need a diagnosis to get help",
+      b: "In Arizona, you can contact the Early Intervention Program (AzEIP) yourself if you have a concern, before any diagnosis and without a doctor's referral. It serves children from birth up to age 3, and the evaluation is free. You do not have to be sure something is wrong. A question is enough of a reason to call."
+    }, {
+      h: "Asking early helps, and waiting costs more than calling",
+      b: "When there is a delay, the single biggest thing that helps is starting support early, while the brain is growing fastest. If everything turns out typical, you have lost nothing but a phone call. If it does not, you will be so glad you did not wait. Trusting your gut is not overreacting."
+    }],
+    knowSource: "AAP and CDC guidance",
+    outlinks: [{
+      title: "Concerned about your child's development? Start here",
+      source: "CDC Learn the Signs. Act Early.",
+      url: "https://www.cdc.gov/act-early/families/concerned.html"
+    }, {
+      title: "Free milestone checklists and tracker app",
+      source: "CDC Learn the Signs. Act Early.",
+      url: "https://www.cdc.gov/act-early/milestones/index.html"
+    }, {
+      title: "Developmental delays: parents do not cause them",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Assessing-Developmental-Delays.aspx"
+    }, {
+      title: "How to refer your child to Arizona Early Intervention",
+      source: "Arizona DES (AzEIP)",
+      url: "https://des.az.gov/services/developmental-disabilities/early-intervention/refer-a-child-to-azeip"
+    }],
+    safety: "Some signs are worth a call to your pediatrician sooner rather than later, not as an emergency, just a conversation: your child loses a skill they once had, does not respond to their name or to sounds, does not make eye contact or share smiles, or is not babbling, pointing, or using gestures by around their first birthday. You can also call Arizona Early Intervention directly with any concern. Trust what you are seeing.",
+    verse: {
+      label: "Held as they are",
+      ref: "Psalm 139:14",
+      text: "I am fearfully and wonderfully made."
+    },
+    resCat: "Neurodivergence & development",
+    church: {
+      head: "You are not walking this alone",
+      body: "Whatever you are noticing or wondering, Shepherd of the Hill walks alongside families at every stage and every ability. We can sit with you, pray with you, and help you find the next step, on your timeline, not anyone else's.",
+      button: "Reach out to the care group"
+    },
+    next: {
+      note: "If you are ready for a next step, the local listings here include Arizona's free early intervention program and parent-to-parent support from families who have been exactly where you are. And if you just need a minute to sit with this, that is alright too.",
+      paths: [{
+        label: "Find support near you",
+        go: "dir:Neurodivergence & development"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  almostOne: {
+    band: "9_12",
+    tint: C.blueBg,
+    ink: C.blue,
+    kicker: "9 to 12 months",
+    title: "Almost one",
+    reassure: "You made it to the edge of the first year. That is no small thing, for your baby or for you. Around now you may see first words, first steps, and a baby with strong opinions about food. There is a one-year checkup ahead, and a few changes to know about. None of it has to be perfect.",
+    know: [{
+      h: "Milestones come in their own order",
+      b: "By their first birthday many babies pull to stand, cruise along furniture, wave, point, and say a word or two beyond mama and dada. Every baby is on their own timeline. Share what you are seeing, and any concerns, with your pediatrician."
+    }, {
+      h: "The 12-month checkup covers a lot",
+      b: "At the one-year visit the doctor checks growth and development, updates vaccines, and may test for anemia or lead. It is a good time to ask about tantrums, feeding, sleep, and anything that has been on your mind. Bring your questions."
+    }, {
+      h: "New foods and a switch to whole milk",
+      b: "Around 12 months most babies can move from formula to whole milk (keep it whole, not low-fat, until age 2 unless your doctor says otherwise) and eat more of what the family eats. Skip sugary drinks. Offer water and plain milk."
+    }],
+    knowSource: "AAP and CDC guidance",
+    outlinks: [{
+      title: "Checkup checklist: first birthday (12 months)",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/Your-Checkup-Checklist-12-Months-Old.aspx"
+    }, {
+      title: "Developmental milestones: 12 months",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-12-Months.aspx"
+    }, {
+      title: "Milestones by 1 year (Learn the Signs)",
+      source: "CDC",
+      url: "https://www.cdc.gov/act-early/milestones/1-year.html"
+    }, {
+      title: "The 1-year well-child checkup, explained",
+      source: "Nemours KidsHealth",
+      url: "https://kidshealth.org/en/parents/checkup-1-yr.html"
+    }],
+    safety: "Keep whole milk, not low-fat, until age 2 unless your pediatrician advises otherwise, and avoid sugary drinks. Tell your doctor if your baby has lost skills they once had, or is not pointing, babbling, or trying to stand by their first birthday. Early questions are always worth asking.",
+    verse: {
+      label: "At the first year",
+      ref: "1 Samuel 1:27",
+      text: "For this child I prayed, and the Lord granted what I asked."
+    },
+    resCat: "Doctors",
+    church: {
+      head: "From your church family",
+      body: "A first birthday is worth celebrating, and so is everything you carried to get here. Shepherd of the Hill would love to mark this milestone with your family.",
+      button: "Ask the care group for help"
+    },
+    next: {
+      note: "You have reached the far edge of what these pages cover, which means you have come a long way. If a question about how your little one is growing is on your mind, there is a gentle page for that. So is a moment to just be proud.",
+      paths: [{
+        label: "Wondering about development",
+        go: "wondering"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
     }
   }
 };
+
+// Search index for topics: maps the words a mother actually types to a topic page.
+// title + kicker are auto-included; `kw` adds the natural synonyms search would otherwise miss.
+const TOPIC_SEARCH = [{
+  key: "feeding",
+  kw: "feed breast bottle nurse nursing latch formula milk hungry cluster spit pump"
+}, {
+  key: "sleep",
+  kw: "sleep nap night waking wakes awake bassinet crib swaddle safe sleep tired 3am"
+}, {
+  key: "recovery",
+  kw: "recovery healing bleeding lochia stitches c-section cesarean postpartum sore body pad cramps"
+}, {
+  key: "gettingReady",
+  kw: "prepare prep nursery car seat carseat hospital bag essentials before baby expecting due gear registry"
+}, {
+  key: "isThisNormal",
+  kw: "normal jaundice yellow spit up hiccup hiccups sneeze rash blotchy worried scared eyes cross poop diaper"
+}, {
+  key: "sleep24",
+  kw: "sleep regression 4 month four month longer stretch schedule cycles nap"
+}, {
+  key: "solids",
+  kw: "solids solid food eating puree spoon cereal allergen peanut egg starting first foods six months"
+}, {
+  key: "backToWork",
+  kw: "work job pump pumping daycare childcare leave return maternity care provider"
+}, {
+  key: "movingAround",
+  kw: "crawl crawling roll rolling scoot pull up stand cruise babyproof baby proof gate move moving"
+}, {
+  key: "wondering",
+  kw: "development developmental milestone milestones delay autism asd neurodivergent neurodivergence behind concern concerned early intervention azeip diagnosis speech not talking"
+}, {
+  key: "almostOne",
+  kw: "one year first birthday twelve month 12 month whole milk first words walking checkup vaccines toddler"
+}];
 
 // Topic cards shown per band
 const BAND_TOPICS = {
@@ -374,7 +977,7 @@ const BAND_TOPICS = {
     icon: "home",
     title: "Getting ready at home",
     desc: "What you actually need before baby arrives. And what you can wait on.",
-    go: null
+    go: "gettingReady"
   }, {
     icon: "stethoscope",
     title: "Finding a doctor",
@@ -388,7 +991,7 @@ const BAND_TOPICS = {
     go: "feeding"
   }, {
     icon: "moon",
-    title: "Sleep",
+    title: "Sleep in the early weeks",
     desc: "Safe sleep and why waking every few hours is normal right now.",
     go: "sleep"
   }, {
@@ -400,13 +1003,13 @@ const BAND_TOPICS = {
     icon: "question",
     title: "Is this normal?",
     desc: "Spitting up, hiccups, sneezes, odd colors. Most of it is.",
-    go: null
+    go: "isThisNormal"
   }],
   "2_4": [{
     icon: "moon",
     title: "Sleep",
     desc: "What longer stretches look like and what is realistic to expect.",
-    go: null
+    go: "sleep24"
   }, {
     icon: "heart",
     title: "How are you doing?",
@@ -417,39 +1020,39 @@ const BAND_TOPICS = {
     icon: "bowl",
     title: "Starting solid foods",
     desc: "When to begin, what is safe, and how to go slowly.",
-    go: null
+    go: "solids"
   }, {
     icon: "briefcase",
     title: "Going back to work",
     desc: "Pumping, childcare, and the feelings that come with it.",
-    go: null
+    go: "backToWork"
   }, {
     icon: "hands",
-    title: "Development & milestones",
-    desc: "How your baby is growing, and where to turn if something feels off.",
-    go: "dir:Neurodivergence & development"
+    title: "Wondering about development",
+    desc: "If something feels different, a gentle place to start and where to turn.",
+    go: "wondering"
   }],
   "6_9": [{
     icon: "sprout",
     title: "Moving around",
     desc: "Crawling, babyproofing, and exploring safely.",
-    go: null
+    go: "movingAround"
   }, {
     icon: "hands",
-    title: "Development & milestones",
-    desc: "How your baby is growing, and where to turn if something feels off.",
-    go: "dir:Neurodivergence & development"
+    title: "Wondering about development",
+    desc: "If something feels different, a gentle place to start and where to turn.",
+    go: "wondering"
   }],
   "9_12": [{
     icon: "sprout",
     title: "Almost one",
     desc: "New foods, first words, and what the year-one visit covers.",
-    go: null
+    go: "almostOne"
   }, {
     icon: "hands",
-    title: "Development & milestones",
-    desc: "How your baby is growing, and where to turn if something feels off.",
-    go: "dir:Neurodivergence & development"
+    title: "Wondering about development",
+    desc: "If something feels different, a gentle place to start and where to turn.",
+    go: "wondering"
   }]
 };
 const SUPPORT = {
@@ -466,7 +1069,7 @@ const SUPPORT = {
     phone: "8884346667"
   }],
   verse: {
-    cite: "Psalm 34:18",
+    ref: "Psalm 34:18",
     text: "The Lord is near to the brokenhearted."
   },
   resCat: "Mental health",
@@ -893,14 +1496,7 @@ const I = {
   }),
   hands: /*#__PURE__*/React.createElement("path", {
     d: "M11 13V5a2 2 0 014 0v8M7 13V7a2 2 0 014 0M3 13v5a6 6 0 006 6h2a8 8 0 008-8v-3"
-  }),
-  trail: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
-    d: "M5 21h14"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M12 21V8"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M9 8h6l-1.5-2.5L15 3H9z"
-  }))
+  })
 };
 function Glyph({
   name,
@@ -1006,22 +1602,19 @@ function Btn({
   onClick,
   secondary
 }) {
-  const [h, setH] = useState(false);
   return /*#__PURE__*/React.createElement("button", {
     onClick: onClick,
-    onMouseEnter: () => setH(true),
-    onMouseLeave: () => setH(false),
+    className: secondary ? "ms-btn ms-btn--secondary" : "ms-btn",
     style: {
       fontFamily: LABEL,
       fontSize: 14,
       fontWeight: 600,
-      padding: "13px 24px",
-      borderRadius: 8,
+      padding: "13px 28px",
+      borderRadius: 999,
       cursor: "pointer",
       border: secondary ? `1.5px solid ${C.borderStr}` : "none",
-      background: secondary ? h ? C.card : "transparent" : h ? C.blueDk : C.blue,
+      background: secondary ? "transparent" : C.blue,
       color: secondary ? C.ink2 : "#fff",
-      transition: "all .2s",
       letterSpacing: 0.2
     }
   }, children);
@@ -1069,21 +1662,17 @@ function Hoverable({
   style,
   onClick
 }) {
-  const [h, setH] = useState(false);
   return /*#__PURE__*/React.createElement("div", {
     onClick: onClick,
     role: onClick ? "button" : undefined,
     tabIndex: onClick ? 0 : undefined,
-    onMouseEnter: () => setH(true),
-    onMouseLeave: () => setH(false),
+    className: onClick ? "ms-card" : "",
     style: {
       background: C.card,
-      border: `1px solid ${h ? C.borderStr : C.border}`,
-      borderRadius: 12,
+      border: `1px solid ${C.border}`,
+      borderRadius: 18,
       cursor: onClick ? "pointer" : "default",
-      transform: h && onClick ? "translateY(-2px)" : "none",
-      boxShadow: h && onClick ? "0 8px 24px rgba(44,40,36,.07)" : "0 1px 0 rgba(44,40,36,.02)",
-      transition: "all .25s cubic-bezier(.22,1,.36,1)",
+      boxShadow: "0 2px 10px rgba(44,40,36,0.04)",
       ...style
     }
   }, children);
@@ -1113,7 +1702,7 @@ function TopicCard({
     style: {
       width: 44,
       height: 44,
-      borderRadius: 10,
+      borderRadius: 14,
       background: tint,
       display: "flex",
       alignItems: "center",
@@ -1150,8 +1739,8 @@ function TopicCard({
       textTransform: "uppercase",
       color: C.ink4,
       border: `1px solid ${C.border}`,
-      borderRadius: 4,
-      padding: "2px 6px"
+      borderRadius: 999,
+      padding: "2px 8px"
     }
   }, "Writing this now")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1203,8 +1792,8 @@ function ResourceCard({
       fontWeight: 600,
       color: b.c,
       background: b.bg,
-      borderRadius: 5,
-      padding: "3px 8px",
+      borderRadius: 999,
+      padding: "3px 10px",
       whiteSpace: "nowrap",
       flexShrink: 0
     }
@@ -1249,13 +1838,13 @@ function ResourceCard({
 }
 function Verse({
   label,
-  cite: vref,
+  ref: vref,
   text
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.blueBg,
-      borderRadius: 12,
+      borderRadius: 18,
       padding: "26px 28px",
       textAlign: "center"
     }
@@ -1296,7 +1885,7 @@ function ChurchBlock({
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.plumBg,
-      borderRadius: 12,
+      borderRadius: 18,
       padding: "24px 26px",
       display: "flex",
       gap: 16,
@@ -1306,7 +1895,7 @@ function ChurchBlock({
     style: {
       width: 40,
       height: 40,
-      borderRadius: 10,
+      borderRadius: 14,
       background: "#fff",
       display: "flex",
       alignItems: "center",
@@ -1342,8 +1931,8 @@ function SafetyLine({
       gap: 11,
       alignItems: "flex-start",
       background: C.amberBg,
-      borderRadius: 10,
-      padding: "14px 16px",
+      borderRadius: 16,
+      padding: "16px 18px",
       border: `1px solid #E8D9B8`
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -1363,88 +1952,6 @@ function SafetyLine({
       lineHeight: 1.55
     }
   }, children));
-}
-
-// Sister-site handoff to MOEx. Appears only where a parent is already wondering
-// about development. MOEx's lavender-purple signals "this is the sister site,"
-// but the words stay in Mama Shepherd's quiet voice.
-const MOEX_PURPLE = "#8B5CC8";
-const MOEX_PURPLE_BG = "#F1EBFA";
-function SisterCard() {
-  return /*#__PURE__*/React.createElement("a", {
-    href: "https://ilovemoe.com",
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      textDecoration: "none",
-      display: "block"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: MOEX_PURPLE_BG,
-      borderRadius: 12,
-      padding: "20px 22px",
-      border: `1px solid #E4D9F4`,
-      display: "flex",
-      gap: 15,
-      alignItems: "flex-start"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 40,
-      height: 40,
-      borderRadius: 10,
-      background: "#fff",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0
-    }
-  }, /*#__PURE__*/React.createElement(Glyph, {
-    name: "trail",
-    color: MOEX_PURPLE
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: LABEL,
-      fontSize: 10.5,
-      fontWeight: 600,
-      letterSpacing: 1.2,
-      textTransform: "uppercase",
-      color: MOEX_PURPLE,
-      marginBottom: 5
-    }
-  }, "Our sister guide"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: DISPLAY,
-      fontSize: 17,
-      fontWeight: 500,
-      color: C.ink,
-      marginBottom: 6
-    }
-  }, "If you've started to wonder how your child is growing"), /*#__PURE__*/React.createElement(P, {
-    style: {
-      fontSize: 14,
-      margin: "0 0 10px"
-    }
-  }, "Noticing is not paranoia. It is the first good step. MOEx is made for families a little further down this same trail, with guides for kids who think and feel differently."), /*#__PURE__*/React.createElement("span", {
-    style: {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: 6,
-      fontFamily: LABEL,
-      fontSize: 13,
-      fontWeight: 600,
-      color: MOEX_PURPLE
-    }
-  }, "Visit MOEx ", /*#__PURE__*/React.createElement(Glyph, {
-    name: "arrow",
-    size: 15,
-    color: MOEX_PURPLE
-  })))));
 }
 
 // =========================================================================
@@ -1467,6 +1974,27 @@ const TABS = [{
   label: "Support",
   icon: "heart"
 }];
+function Wordmark({
+  size = 21
+}) {
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: DISPLAY,
+      fontSize: size,
+      letterSpacing: -0.3
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 300,
+      color: C.ink
+    }
+  }, "Mama"), " ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 600,
+      color: C.teal
+    }
+  }, "Shepherd"));
+}
 function TopBar({
   go
 }) {
@@ -1493,15 +2021,7 @@ function TopBar({
     style: {
       cursor: "pointer"
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: DISPLAY,
-      fontSize: 21,
-      fontWeight: 500,
-      color: C.ink,
-      letterSpacing: -0.2
-    }
-  }, "Mama Shepherd")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(Wordmark, null)), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: LABEL,
       fontSize: 11.5,
@@ -1533,6 +2053,7 @@ function BottomNav({
     return /*#__PURE__*/React.createElement("button", {
       key: t.id,
       onClick: () => go(t.id),
+      className: "ms-nav",
       style: {
         flex: 1,
         border: "none",
@@ -1569,7 +2090,25 @@ function SearchBar({
   const [q, setQ] = useState("");
   const ql = q.trim().toLowerCase();
   const distress = ql && DISTRESS.some(w => ql.includes(w));
-  const hits = ql.length > 1 ? DIR.filter(r => (r.name + " " + r.desc + " " + r.cat).toLowerCase().includes(ql)).slice(0, 4) : [];
+  const topicHits = ql.length > 1 ? TOPIC_SEARCH.map(t => {
+    const tp = TOPICS[t.key];
+    const hay = (tp.title + " " + tp.kicker + " " + t.kw).toLowerCase();
+    const words = ql.split(/\s+/).filter(w => w.length > 1);
+    let wordHits = 0;
+    for (const w of words) if (hay.includes(w)) wordHits += 1;
+    const phrase = words.length > 1 && hay.includes(ql);
+    // score: phrase match dominates; otherwise count of matching words
+    const score = (phrase ? 10 : 0) + wordHits;
+    // pass if: single-word query with a hit, OR phrase match, OR most words land
+    const pass = words.length <= 1 ? wordHits >= 1 : phrase || wordHits >= Math.ceil(words.length * 0.6);
+    return {
+      t,
+      score,
+      pass
+    };
+  }).filter(x => x.pass).sort((a, b) => b.score - a.score).slice(0, 4).map(x => x.t) : [];
+  const hits = ql.length > 1 ? DIR.filter(r => (r.name + " " + r.desc + " " + r.cat).toLowerCase().includes(ql)).slice(0, 3) : [];
+  const anyResult = distress || topicHits.length > 0 || hits.length > 0;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       position: "relative"
@@ -1581,7 +2120,7 @@ function SearchBar({
       gap: 10,
       background: C.card,
       border: `1.5px solid ${C.border}`,
-      borderRadius: 12,
+      borderRadius: 18,
       padding: "13px 16px"
     }
   }, /*#__PURE__*/React.createElement(Glyph, {
@@ -1591,7 +2130,7 @@ function SearchBar({
   }), /*#__PURE__*/React.createElement("input", {
     value: q,
     onChange: e => setQ(e.target.value),
-    placeholder: "Search: feeding, sleep, a rough night\u2026",
+    placeholder: "Search: feeding, a rough night, milestones\u2026",
     style: {
       flex: 1,
       border: "none",
@@ -1601,12 +2140,12 @@ function SearchBar({
       fontSize: 15.5,
       color: C.ink
     }
-  })), (distress || hits.length > 0) && /*#__PURE__*/React.createElement("div", {
+  })), anyResult && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
       background: C.card,
       border: `1px solid ${C.border}`,
-      borderRadius: 12,
+      borderRadius: 18,
       overflow: "hidden"
     }
   }, distress && /*#__PURE__*/React.createElement("button", {
@@ -1615,7 +2154,7 @@ function SearchBar({
       width: "100%",
       textAlign: "left",
       border: "none",
-      borderBottom: hits.length ? `1px solid ${C.border}` : "none",
+      borderBottom: topicHits.length || hits.length ? `1px solid ${C.border}` : "none",
       background: C.blueBg,
       cursor: "pointer",
       padding: "16px 18px"
@@ -1634,8 +2173,50 @@ function SearchBar({
       fontSize: 13.5,
       color: C.ink2
     }
-  }, "The Support page has people who understand. \u2192")), hits.map((r, i) => /*#__PURE__*/React.createElement("button", {
-    key: i,
+  }, "The Support page has people who understand. \u2192")), topicHits.map((t, i) => {
+    const tp = TOPICS[t.key];
+    const last = i === topicHits.length - 1 && hits.length === 0;
+    return /*#__PURE__*/React.createElement("button", {
+      key: "t" + i,
+      onClick: () => go("topic:" + t.key),
+      style: {
+        width: "100%",
+        textAlign: "left",
+        border: "none",
+        borderBottom: last ? "none" : `1px solid ${C.border}`,
+        background: "transparent",
+        cursor: "pointer",
+        padding: "13px 18px",
+        display: "flex",
+        alignItems: "center",
+        gap: 11
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        flexShrink: 0
+      }
+    }, /*#__PURE__*/React.createElement(Glyph, {
+      name: "book",
+      size: 15,
+      color: tp.ink
+    })), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: "block",
+        fontFamily: BODY,
+        fontSize: 14.5,
+        fontWeight: 600,
+        color: C.ink
+      }
+    }, tp.title), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: "block",
+        fontFamily: BODY,
+        fontSize: 12.5,
+        color: C.ink4
+      }
+    }, "Read \xB7 ", tp.kicker)));
+  }), hits.map((r, i) => /*#__PURE__*/React.createElement("button", {
+    key: "d" + i,
     onClick: () => go("local"),
     style: {
       width: "100%",
@@ -1644,32 +2225,45 @@ function SearchBar({
       borderBottom: i < hits.length - 1 ? `1px solid ${C.border}` : "none",
       background: "transparent",
       cursor: "pointer",
-      padding: "13px 18px"
+      padding: "13px 18px",
+      display: "flex",
+      alignItems: "center",
+      gap: 11
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", {
     style: {
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(Glyph, {
+    name: "pin",
+    size: 15,
+    color: C.blue
+  })), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "block",
       fontFamily: BODY,
       fontSize: 14.5,
       fontWeight: 600,
       color: C.ink
     }
-  }, r.name), /*#__PURE__*/React.createElement("div", {
+  }, r.name), /*#__PURE__*/React.createElement("span", {
     style: {
+      display: "block",
       fontFamily: BODY,
       fontSize: 12.5,
       color: C.ink4
     }
-  }, r.cat, " \xB7 Flagstaff")))));
+  }, r.cat, " \xB7 Flagstaff"))))));
 }
 
 // Which bands have real content built
 const BAND_READY = {
-  otw: false,
+  otw: true,
   "0_2": true,
-  "2_4": false,
-  "4_6": false,
-  "6_9": false,
-  "9_12": false
+  "2_4": true,
+  "4_6": true,
+  "6_9": true,
+  "9_12": true
 };
 
 // =========================================================================
@@ -1694,11 +2288,12 @@ function BandRow({
     return /*#__PURE__*/React.createElement("button", {
       key: b.id,
       onClick: () => onPick(b.id),
+      className: "ms-band",
       style: {
         border: `1.5px solid ${on ? C.blue : C.border}`,
         background: on ? C.blueBg : C.card,
         cursor: "pointer",
-        borderRadius: 12,
+        borderRadius: 16,
         padding: "14px 16px",
         textAlign: "left",
         transition: "all .2s",
@@ -1746,18 +2341,17 @@ function Home({
 }) {
   // Time-aware greeting — three states, same pattern
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning, mama." : hour < 17 ? "Good afternoon, mama." : "Good evening, mama.";
 
   // Verse rotates gently with the time of day
   const verse = hour < 12 ? {
     text: "He gently leads those that have young.",
-    cite: "Isaiah 40:11"
+    ref: "Isaiah 40:11"
   } : hour < 17 ? {
     text: "The Lord is your keeper.",
-    cite: "Psalm 121:5"
+    ref: "Psalm 121:5"
   } : {
     text: "In peace I will lie down and sleep.",
-    cite: "Psalm 4:8"
+    ref: "Psalm 4:8"
   };
   const paths = [{
     icon: "droplet",
@@ -1780,7 +2374,15 @@ function Home({
     label: "Your body",
     desc: "Recovery, healing, what to watch for.",
     go: () => go("topic:recovery")
+  }, {
+    icon: "hands",
+    ink: C.blue,
+    tint: C.blueBg,
+    label: "Is my baby okay?",
+    desc: "When something feels different and you're not sure why.",
+    go: () => go("topic:wondering")
   }];
+  const greetWord = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   return /*#__PURE__*/React.createElement(Wrap, null, /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 52,
@@ -1796,13 +2398,22 @@ function Home({
       marginBottom: 8,
       letterSpacing: -0.3
     }
-  }, greeting), /*#__PURE__*/React.createElement(P, {
+  }, greetWord, ", ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 300
+    }
+  }, "mama.")), /*#__PURE__*/React.createElement(P, {
     muted: true,
     style: {
       fontSize: 13.5,
       margin: 0
     }
-  }, "Shepherd of the Hill \xB7 Flagstaff")))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.teal,
+      fontWeight: 500
+    }
+  }, "Shepherd"), " of the Hill \xB7 Flagstaff")))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 28,
       paddingBottom: 0
@@ -1820,7 +2431,7 @@ function Home({
   }, /*#__PURE__*/React.createElement(Hoverable, {
     onClick: p.go,
     style: {
-      padding: "15px 18px"
+      padding: "16px 20px"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1830,9 +2441,9 @@ function Home({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      width: 36,
-      height: 36,
-      borderRadius: 9,
+      width: 44,
+      height: 44,
+      borderRadius: 14,
       background: p.tint,
       display: "flex",
       alignItems: "center",
@@ -1842,7 +2453,7 @@ function Home({
   }, /*#__PURE__*/React.createElement(Glyph, {
     name: p.icon,
     color: p.ink,
-    size: 18
+    size: 20
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1
@@ -1870,7 +2481,7 @@ function Home({
   }, /*#__PURE__*/React.createElement(Hoverable, {
     onClick: () => go("support"),
     style: {
-      padding: "15px 18px",
+      padding: "16px 20px",
       background: C.plumBg,
       border: `1px solid ${C.border}`
     }
@@ -1882,10 +2493,10 @@ function Home({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      width: 36,
-      height: 36,
-      borderRadius: 9,
-      background: "#fff",
+      width: 44,
+      height: 44,
+      borderRadius: 14,
+      background: "rgba(255,255,255,0.65)",
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -1894,7 +2505,7 @@ function Home({
   }, /*#__PURE__*/React.createElement(Glyph, {
     name: "heart",
     color: C.plum,
-    size: 18
+    size: 20
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1
@@ -1918,6 +2529,30 @@ function Home({
     size: 16,
     color: C.ink4
   })))))), /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: 20,
+      paddingBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement(Reveal, {
+    delay: 0.26
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 420,
+      margin: "0 auto"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: LABEL,
+      fontSize: 11,
+      fontWeight: 600,
+      letterSpacing: 1.5,
+      textTransform: "uppercase",
+      color: C.ink4,
+      marginBottom: 8
+    }
+  }, "Looking for something specific?"), /*#__PURE__*/React.createElement(SearchBar, {
+    go: go
+  })))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 28,
       paddingBottom: 8
@@ -1953,19 +2588,7 @@ function Home({
       color: C.ink4,
       marginTop: 6
     }
-  }, verse.cite)))), /*#__PURE__*/React.createElement(Section, {
-    style: {
-      paddingTop: 32,
-      paddingBottom: 8
-    }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth: 420,
-      margin: "0 auto"
-    }
-  }, /*#__PURE__*/React.createElement(SearchBar, {
-    go: go
-  })))), /*#__PURE__*/React.createElement(Section, {
+  }, verse.ref)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 8,
       paddingBottom: 8
@@ -2005,7 +2628,7 @@ function Home({
   }, /*#__PURE__*/React.createElement(Hoverable, {
     onClick: () => go("local"),
     style: {
-      padding: "14px 18px"
+      padding: "16px 20px"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2015,9 +2638,9 @@ function Home({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      width: 36,
-      height: 36,
-      borderRadius: 9,
+      width: 44,
+      height: 44,
+      borderRadius: 14,
       background: C.blueBg,
       display: "flex",
       alignItems: "center",
@@ -2027,7 +2650,7 @@ function Home({
   }, /*#__PURE__*/React.createElement(Glyph, {
     name: "pin",
     color: C.blue,
-    size: 18
+    size: 20
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1
@@ -2106,16 +2729,16 @@ function Explore({
     } : undefined
   }))), cards.length === 0 && /*#__PURE__*/React.createElement(P, {
     muted: true
-  }, "More topics for this stage are coming soon."))));
+  }, "More for this stage is on the way. We are writing as fast as we can."))));
 }
 function Topic({
   topicId,
   go
 }) {
   const t = TOPICS[topicId];
-  if (!t) return /*#__PURE__*/React.createElement(Wrap, null, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(P, null, "This topic is being written now."), /*#__PURE__*/React.createElement(Btn, {
+  if (!t) return /*#__PURE__*/React.createElement(Wrap, null, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(P, null, "We are still writing this one. It will be here soon."), /*#__PURE__*/React.createElement(Btn, {
     onClick: () => go("explore")
-  }, "Back to topics")));
+  }, "Take me back")));
   const local = DIR.filter(r => r.cat === t.resCat).slice(0, 3);
   return /*#__PURE__*/React.createElement(Wrap, null, /*#__PURE__*/React.createElement(Section, {
     style: {
@@ -2133,28 +2756,42 @@ function Topic({
       fontWeight: 600,
       color: C.ink3,
       padding: 0,
-      marginBottom: 18
+      marginBottom: 16,
+      display: "block"
     }
-  }, "Back to topics"), /*#__PURE__*/React.createElement(Kicker, null, t.kicker), /*#__PURE__*/React.createElement(H1, {
+  }, "Take me back"), /*#__PURE__*/React.createElement(Kicker, {
     style: {
-      marginTop: 12
+      display: "block",
+      marginBottom: 10
+    }
+  }, t.kicker), /*#__PURE__*/React.createElement(H1, {
+    style: {
+      marginTop: 0
     }
   }, t.title)), /*#__PURE__*/React.createElement(Reveal, {
     delay: 0.06
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: DISPLAY,
-      fontSize: 21,
-      fontWeight: 500,
-      lineHeight: 1.45,
-      color: C.ink,
-      background: C.card,
-      border: `1px solid ${C.border}`,
-      borderRadius: 12,
-      padding: "24px 26px",
+      borderLeft: `3px solid ${t.ink}`,
+      paddingLeft: 20,
       marginBottom: 8
     }
-  }, t.reassure))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: BODY,
+      fontSize: 16.5,
+      fontWeight: 400,
+      lineHeight: 1.7,
+      color: C.ink2,
+      margin: 0
+    }
+  }, t.reassure))), t.safetyTop && /*#__PURE__*/React.createElement(Reveal, {
+    delay: 0.1
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16
+    }
+  }, /*#__PURE__*/React.createElement(SafetyLine, null, t.safetyTop)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 28,
       paddingBottom: 8
@@ -2181,15 +2818,16 @@ function Topic({
   }, t.knowSource)), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
-      gap: 12
+      gap: 14
     }
   }, t.know.map((k, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
-      background: C.card,
-      border: `1px solid ${C.border}`,
-      borderRadius: 12,
-      padding: "18px 20px"
+      background: t.tint,
+      borderRadius: 18,
+      padding: "22px 24px",
+      borderLeft: `3px solid ${t.ink}`,
+      boxShadow: "0 2px 10px rgba(44,40,36,0.03)"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2197,14 +2835,23 @@ function Topic({
       fontSize: 17,
       fontWeight: 500,
       color: C.ink,
-      marginBottom: 5
+      marginBottom: 6
     }
   }, k.h), /*#__PURE__*/React.createElement(P, {
     style: {
       fontSize: 14.5,
       margin: 0
     }
-  }, k.b)))))), /*#__PURE__*/React.createElement(Section, {
+  }, k.b)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      fontFamily: LABEL,
+      fontSize: 12,
+      fontWeight: 600,
+      color: t.ink,
+      opacity: 0.7
+    }
+  }, "Expert sources below"))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 20,
       paddingBottom: 8
@@ -2306,7 +2953,67 @@ function Topic({
       paddingTop: 16,
       paddingBottom: 56
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, t.church))));
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, t.church))), t.next && /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: 0,
+      paddingBottom: 64
+    }
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: `1px solid ${C.border}`,
+      paddingTop: 32
+    }
+  }, /*#__PURE__*/React.createElement(Kicker, {
+    color: C.ink4
+  }, "What next?"), /*#__PURE__*/React.createElement(P, {
+    style: {
+      fontSize: 16,
+      lineHeight: 1.65,
+      color: C.ink2,
+      margin: "12px 0 18px"
+    }
+  }, t.next.note), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gap: 8
+    }
+  }, t.next.paths.map((p, i) => /*#__PURE__*/React.createElement(Hoverable, {
+    key: i,
+    onClick: () => {
+      if (p.go.startsWith("dir:")) go("local:" + p.go.slice(4));else if (p.go === "support") go("support");else go("topic:" + p.go);
+    },
+    style: {
+      padding: "14px 18px",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: 12
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: BODY,
+      fontSize: 15,
+      fontWeight: 600,
+      color: C.ink
+    }
+  }, p.label), /*#__PURE__*/React.createElement(Glyph, {
+    name: "arrow",
+    size: 17,
+    color: C.blue
+  })))), /*#__PURE__*/React.createElement("button", {
+    onClick: () => go("explore"),
+    style: {
+      marginTop: 18,
+      border: "none",
+      background: "none",
+      cursor: "pointer",
+      fontFamily: LABEL,
+      fontSize: 13.5,
+      fontWeight: 600,
+      color: C.ink3,
+      padding: 0
+    }
+  }, "Or take me back to all topics")))));
 }
 function Local({
   go,
@@ -2339,7 +3046,7 @@ function Local({
       gap: 10,
       background: C.card,
       border: `1.5px solid ${C.border}`,
-      borderRadius: 12,
+      borderRadius: 16,
       padding: "12px 15px",
       marginBottom: 14
     }
@@ -2371,6 +3078,7 @@ function Local({
     return /*#__PURE__*/React.createElement("button", {
       key: c,
       onClick: () => setCat(c),
+      className: "ms-pill",
       style: {
         border: `1.5px solid ${on ? C.blue : C.border}`,
         background: on ? C.blue : C.card,
@@ -2389,11 +3097,7 @@ function Local({
       paddingTop: 4,
       paddingBottom: 56
     }
-  }, cat === "Neurodivergence & development" && /*#__PURE__*/React.createElement(Reveal, {
-    style: {
-      marginBottom: 16
-    }
-  }, /*#__PURE__*/React.createElement(SisterCard, null)), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
       gap: 12
@@ -2405,7 +3109,7 @@ function Local({
     r: r
   }))), list.length === 0 && /*#__PURE__*/React.createElement(P, {
     muted: true
-  }, "Nothing found for that. Try a different category or clear the search."))));
+  }, "Nothing here, but that's okay. Try a different category, or clear the search and start fresh."))));
 }
 function Support({
   go
@@ -2435,7 +3139,7 @@ function Support({
     style: {
       background: C.card,
       border: `1.5px solid ${C.blue}`,
-      borderRadius: 14,
+      borderRadius: 18,
       padding: "24px 26px"
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -2468,7 +3172,7 @@ function Support({
       justifyContent: "space-between",
       alignItems: "center",
       background: C.blueBg,
-      borderRadius: 10,
+      borderRadius: 16,
       padding: "14px 18px"
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
@@ -2567,7 +3271,17 @@ function MamaShepherd() {
       display: "flex",
       flexDirection: "column"
     }
-  }, /*#__PURE__*/React.createElement(TopBar, {
+  }, /*#__PURE__*/React.createElement("link", {
+    rel: "preconnect",
+    href: "https://fonts.googleapis.com"
+  }), /*#__PURE__*/React.createElement("link", {
+    rel: "preconnect",
+    href: "https://fonts.gstatic.com",
+    crossOrigin: ""
+  }), /*#__PURE__*/React.createElement("link", {
+    href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap",
+    rel: "stylesheet"
+  }), /*#__PURE__*/React.createElement(TopBar, {
     go: go
   }), /*#__PURE__*/React.createElement("div", {
     ref: scroller,
@@ -2575,7 +3289,21 @@ function MamaShepherd() {
       flex: 1,
       overflowY: "auto"
     }
-  }, route === "home" && /*#__PURE__*/React.createElement(Home, {
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: C.amberBg,
+      borderBottom: `1px solid #E8D9B8`,
+      textAlign: "center",
+      padding: "7px 16px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: LABEL,
+      fontSize: 11.5,
+      color: "#6E5212",
+      letterSpacing: 0.3
+    }
+  }, "Still being reviewed before launch")), route === "home" && /*#__PURE__*/React.createElement(Home, {
     go: go,
     setBand: setBand
   }), route === "explore" && /*#__PURE__*/React.createElement(Explore, {
@@ -2599,13 +3327,11 @@ function MamaShepherd() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: DISPLAY,
-      fontSize: 16,
-      fontWeight: 500,
-      color: C.ink3,
       marginBottom: 14
     }
-  }, "Mama Shepherd"), /*#__PURE__*/React.createElement(P, {
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: 16
+  })), /*#__PURE__*/React.createElement(P, {
     muted: true,
     style: {
       fontSize: 12.5,
@@ -2614,25 +3340,12 @@ function MamaShepherd() {
       color: C.ink4,
       lineHeight: 1.7
     }
-  }, "A ministry of Shepherd of the Hill, Flagstaff AZ.", /*#__PURE__*/React.createElement("br", null), "This app shares information. It is not medical advice.", /*#__PURE__*/React.createElement("br", null), "For a medical emergency, call 911."), /*#__PURE__*/React.createElement(P, {
-    muted: true,
+  }, "A ministry of ", /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 12.5,
-      maxWidth: 460,
-      margin: "0 auto 16px",
-      color: C.ink4,
-      lineHeight: 1.7
+      color: C.teal,
+      fontWeight: 500
     }
-  }, "A companion to ", /*#__PURE__*/React.createElement("a", {
-    href: "https://ilovemoe.com",
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      color: MOEX_PURPLE,
-      textDecoration: "none",
-      fontWeight: 600
-    }
-  }, "MOEx"), ", for families a little further down the trail."), /*#__PURE__*/React.createElement("div", {
+  }, "Shepherd"), " of the Hill, Flagstaff AZ.", /*#__PURE__*/React.createElement("br", null), "This app shares information. It is not medical advice.", /*#__PURE__*/React.createElement("br", null), "For a medical emergency, call 911."), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: `1px solid ${C.border}`,
       maxWidth: 280,
@@ -2643,18 +3356,30 @@ function MamaShepherd() {
     style: {
       fontFamily: BODY,
       fontSize: 13,
-      color: C.ink3
+      color: C.ink3,
+      marginBottom: 6
     }
   }, "Made with ", /*#__PURE__*/React.createElement("span", {
     style: {
       color: "#C0645A"
     }
-  }, "\u2665"), " in Flagstaff")))), /*#__PURE__*/React.createElement(BottomNav, {
+  }, "\u2665"), " in Flagstaff"), /*#__PURE__*/React.createElement("a", {
+    href: "https://www.sothflagstaff.org/WP/",
+    target: "_blank",
+    rel: "noreferrer",
+    style: {
+      fontFamily: LABEL,
+      fontSize: 11.5,
+      fontWeight: 600,
+      letterSpacing: 0.5,
+      color: C.ink4,
+      textDecoration: "none"
+    }
+  }, "Shepherd of the Hill \xB7 Flagstaff")))), /*#__PURE__*/React.createElement(BottomNav, {
     tab: tab,
     go: go
   }));
-}
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(MamaShepherd));
+}ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(MamaShepherd));
   document.getElementById("root").dataset.mounted = "1";
   })();
   </script>

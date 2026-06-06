@@ -109,11 +109,12 @@ const TOPICS = {
     verse:{label:"For the night feeds", ref:"Isaiah 40:11", text:"He gently leads those that have young."},
     resCat:"Feeding",
     church:{head:"From your church family", body:"Some mothers at Shepherd of the Hill have been through the hard early weeks and offered to walk alongside new moms.", button:"Ask to be paired with a mentor mom"},
+    next:{note:"Some moms read about sleep next, since feeding and sleep are tangled together right now. Others just need to close the screen and feed the baby. Both are right.", paths:[{label:"Sleep in the early weeks", go:"sleep"},{label:"How are you doing?", go:"support"}]},
   },
   sleep: {
     band:"0_2", tint:C.plumBg, ink:C.plum,
     kicker:"0 to 2 months",
-    title:"Sleep",
+    title:"Sleep in the early weeks",
     reassure:"If you are awake again at 3 a.m., you are not doing anything wrong. Newborns wake often because their tummies are small and they grow fast. Waking through the night is what babies this age are supposed to do.",
     know:[
       {h:"Newborns sleep a lot, in short pieces", b:"Most newborns sleep 14 to 17 hours across a whole day, but only 30 minutes to 3 hours at a time. The long stretches come later, usually not before about 3 months."},
@@ -132,6 +133,7 @@ const TOPICS = {
     verse:{label:"For the long nights", ref:"Psalm 4:8", text:"In peace I will lie down and sleep."},
     resCat:"Groups & classes",
     church:{head:"From your church family", body:"Some weeks the exhaustion is the hardest part. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest.", button:"Ask the care group for help"},
+    next:{note:"If the nights have you worn thin, it may be worth a look at how you are doing, not just the baby. Or step away from the screen and rest while you can.", paths:[{label:"How are you doing?", go:"support"},{label:"Your body after birth", go:"recovery"}]},
   },
   recovery: {
     band:"0_2", tint:C.tealBg, ink:C.teal,
@@ -154,37 +156,239 @@ const TOPICS = {
     verse:{label:"While you heal", ref:"Psalm 147:3", text:"He heals the brokenhearted and binds up their wounds."},
     resCat:"Mental health",
     church:{head:"Your church is here", body:"Healing is hard to do while caring for a newborn. Shepherd of the Hill can bring a meal, hold the baby, or simply sit with you for an afternoon.", button:"Ask the care group for help"},
+    next:{note:"Healing is slow, and that is the point, not a problem. When you are ready, the local listings here can connect you with people nearby. And if your mind has felt heavy too, there is a page for that. For now, rest counts as doing something.", paths:[{label:"Find support near you", go:"dir:Mental health"},{label:"How are you doing?", go:"support"}]},
+  },
+  gettingReady: {
+    band:"otw", tint:C.tealBg, ink:C.teal,
+    kicker:"Before baby",
+    title:"Getting ready at home",
+    reassure:"You do not need everything the lists tell you to buy. A baby needs a safe place to sleep, a way to ride home, food, diapers, and you. The rest you can sort out as you go. If your house is not picture-perfect when baby comes, that is alright. Babies do not notice.",
+    know:[
+      {h:"A safe sleep space comes first", b:"Have one spot ready before baby arrives: a crib, bassinet, or play yard with a firm, flat mattress and a fitted sheet, and nothing else inside. No pillows, blankets, bumpers, or toys. This is the one setup worth getting right ahead of time."},
+      {h:"The car seat has to be installed", b:"You cannot leave the hospital without a properly installed rear-facing car seat. Almost half are installed wrong, so it is worth having yours checked. Certified technicians often check it for free. Never put a rear-facing seat in front of an active airbag."},
+      {h:"Start small on everything else", b:"Diapers, a few onesies, somewhere to feed, and a way to wash up cover the early weeks. Babies grow fast, so do not overbuy newborn sizes. You can always get more once you know what your baby actually likes."},
+    ],
+    knowSource:"AAP, CDC, and NHTSA guidance",
+    outlinks:[
+      {title:"How to find the right car seat for your baby", source:"NHTSA", url:"https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"},
+      {title:"Find a free car seat inspection station near you", source:"NHTSA", url:"https://www.nhtsa.gov/campaign/right-seat"},
+      {title:"Car seat safety checkup: questions to consider", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seat-Checkup.aspx"},
+      {title:"A parent's guide to safe sleep", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"},
+    ],
+    safety:"Set up the car seat and a safe sleep space before baby comes home. A rear-facing seat goes in the back, never in front of an active airbag. The sleep space stays bare: firm flat mattress, fitted sheet, nothing else.",
+    verse:{label:"While you wait", ref:"Psalm 139:13", text:"You knit me together in my mother's womb."},
+    resCat:"Birth & prenatal",
+    church:{head:"From your church family", body:"Getting ready can feel like a lot, especially if money is tight. Shepherd of the Hill may be able to help with gear, a meal train for the first weeks, or just an extra set of hands.", button:"Ask the care group for help"},
+    next:{note:"When baby is here, feeding and safe sleep are the two things worth knowing first. They are waiting for you. For now, the nursery does not have to be finished.", paths:[{label:"Feeding your baby", go:"feeding"},{label:"Sleep in the early weeks", go:"sleep"}]},
+  },
+  isThisNormal: {
+    band:"0_2", tint:C.blueBg, ink:C.blue,
+    kicker:"0 to 2 months",
+    title:"Is this normal?",
+    reassure:"If you are here because something worried you, that instinct is a good one, not a silly one. Here is the reassuring part: most of what a newborn does looks strange and turns out to be nothing. The hiccups, sneezes, spit-up, squeaks, blotchy skin, the eyes that cross for a second. When you are not sure, asking is never overreacting. That is what your pediatrician is there for.",
+    know:[
+      {h:"Spit-up, hiccups, and sneezes are usually fine", b:"Most babies spit up, hiccup often, and sneeze to clear their tiny noses. As long as baby is feeding, having wet diapers, and gaining weight, these are normal. Spit-up that shoots out forcefully every feed, or a baby who seems in pain, is worth a call."},
+      {h:"A little yellow is common in the first days", b:"More than half of newborns look slightly yellow in the first week as their liver catches up. This is called jaundice. It usually shows up day 2 to 4 and fades on its own, but every baby should be checked for it, and some need a quick follow-up after leaving the hospital."},
+      {h:"Trust the pattern, not one odd moment", b:"One weird-looking diaper or a single fussy evening rarely means something is wrong. What matters is the overall pattern: feeding, wet diapers, weight, and how baby seems day to day. If that pattern shifts, call."},
+    ],
+    knowSource:"AAP and CDC guidance",
+    outlinks:[
+      {title:"Jaundice in newborns: what to watch for", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/Pages/jaundice.aspx"},
+      {title:"Jaundice in newborns: symptoms and treatment", source:"Cleveland Clinic", url:"https://my.clevelandclinic.org/health/diseases/22263-jaundice-in-newborns"},
+      {title:"Newborn jaundice, explained for parents", source:"Nemours KidsHealth", url:"https://kidshealth.org/en/parents/jaundice.html"},
+      {title:"When to call your pediatrician", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"},
+    ],
+    safety:"Call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
+    safetyTop:"Most of the time, none of this applies, and you can read on with an easy mind. But call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
+    verse:{label:"When you are worried", ref:"1 Peter 5:7", text:"Cast all your anxiety on him because he cares for you."},
+    resCat:"Doctors",
+    church:{head:"From your church family", body:"The worry of these early weeks is real, and you do not have to sit with it alone. Shepherd of the Hill can connect you with mothers who remember exactly how this feels.", button:"Ask to be paired with a mentor mom"},
+    next:{note:"A lot of the worry in these weeks is really about feeding and sleep, so those pages might answer the next question. And if it is your own mind that feels loud, there is a page for that too.", paths:[{label:"Feeding your baby", go:"feeding"},{label:"How are you doing?", go:"support"}]},
+  },
+  sleep24: {
+    band:"2_4", tint:C.plumBg, ink:C.plum,
+    kicker:"2 to 4 months",
+    title:"Sleep, 2 to 4 months",
+    reassure:"If sleep got harder right when you thought it would get easier, you are not imagining it and you have not undone anything. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
+    know:[
+      {h:"Real sleep cycles arrive around 4 months", b:"Newborn sleep is chaotic by design. Around 4 months, babies start moving through sleep cycles more like adults do, which is why many wake more between cycles for a few weeks. It usually settles. It is a sign of growth, not a setback."},
+      {h:"Longer stretches start to show up", b:"Many babies this age begin sleeping one longer stretch at night, often 4 to 6 hours, with naps during the day. Every baby is different, and some, especially breastfed babies, still wake to feed. That is still within normal."},
+      {h:"Safe sleep rules do not change", b:"Back to sleep, every time. Firm flat surface, fitted sheet, nothing else in the space. As babies start to roll, keep placing them on their back to start, and keep the space bare."},
+    ],
+    knowSource:"AAP and National Sleep Foundation guidance",
+    outlinks:[
+      {title:"Getting your baby to sleep", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx"},
+      {title:"Sleep for 4- to 7-month-olds", source:"Nemours KidsHealth", url:"https://kidshealth.org/en/parents/sleep47m.html"},
+      {title:"How to keep your sleeping baby safe", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"},
+      {title:"Safe sleep tips for tired parents", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Safe-Sleep-Tips-for-Sleep-Deprived-Parents.aspx"},
+    ],
+    safety:"Keep placing baby on their back for every sleep, on a firm flat surface with nothing else in it. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is very hard to wake, will not feed, or seems unusually drowsy.",
+    verse:{label:"For the in-between nights", ref:"Psalm 121:3", text:"He who watches over you will not slumber."},
+    resCat:"Groups & classes",
+    church:{head:"From your church family", body:"A rough sleep stretch wears a person down. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest, even briefly.", button:"Ask the care group for help"},
+    next:{note:"Around this age, solid food starts to come up as a question, even if you are not there yet. And if the broken sleep is wearing on you, checking in with yourself is never the wrong move.", paths:[{label:"Starting solid foods", go:"solids"},{label:"How are you doing?", go:"support"}]},
+  },
+  solids: {
+    band:"4_6", tint:C.blueBg, ink:C.blue,
+    kicker:"4 to 6 months",
+    title:"Starting solid foods",
+    reassure:"There is no race to the first bite, and no perfect first food. Around 6 months, when your baby can hold their head steady and sit with support, you can begin. The early weeks of solids are messy practice, not real nutrition. Breast milk or formula is still doing the heavy lifting.",
+    know:[
+      {h:"Watch for readiness, usually around 6 months", b:"Look for the signs, not just the calendar: baby can hold their head up, sit with support, and shows interest in your food. Starting much before 4 months is too early. Breast milk or formula stays the main source of nutrition through the first year."},
+      {h:"One new food at a time", b:"Start with simple single foods like iron-fortified infant cereal, or a smooth puree of vegetable, fruit, or meat. Try one new food at a time and wait about 3 days before the next, so if there is a reaction you know the cause."},
+      {h:"Offer common allergens early, on purpose", b:"Newer guidance is to introduce foods like peanut and egg early, in baby-safe forms, rather than holding off. Early, regular exposure can lower allergy risk. If your baby has severe eczema or a known food allergy, talk to your pediatrician about how to do this safely."},
+    ],
+    knowSource:"AAP guidance",
+    outlinks:[
+      {title:"Starting solid foods: signs of readiness", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"},
+      {title:"When to introduce peanut, egg, and other allergens", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/healthy-living/nutrition/Pages/when-to-introduce-egg-peanut-butter-and-other-common-food-allergens-to-your-baby-food-allergy-prevention-tips.aspx"},
+      {title:"Breastfeeding and solid foods, working together", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Working-Together-Breastfeeding-and-Solid-Foods.aspx"},
+      {title:"Baby food and feeding basics", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/healthy-living/growing-healthy/Pages/baby-food-and-feeding.aspx"},
+    ],
+    safety:"Always feed solids with baby sitting upright, never lying back, and stay with them while they eat. Skip choking hazards like whole nuts, popcorn, whole grapes, and chunks of hard food. Honey is not safe before 12 months. Stop a new food and call your pediatrician if you see a rash, vomiting, or diarrhea.",
+    verse:{label:"At the table", ref:"Psalm 34:8", text:"Taste and see that the Lord is good."},
+    resCat:"Feeding",
+    church:{head:"From your church family", body:"New stages bring new questions. Shepherd of the Hill can pair you with mothers a little further down the road who have been through this one.", button:"Ask to be paired with a mentor mom"},
+    next:{note:"If returning to work is on the horizon, that page covers pumping and childcare. Otherwise, there is no rush. The next bite can wait until tomorrow.", paths:[{label:"Going back to work", go:"backToWork"},{label:"Wondering about development", go:"wondering"}]},
+  },
+  backToWork: {
+    band:"4_6", tint:C.tealBg, ink:C.teal,
+    kicker:"4 to 6 months",
+    title:"Going back to work",
+    reassure:"Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. Whatever you are feeling about it, you are not a worse mother for it. A plan helps, and so does knowing your rights.",
+    know:[
+      {h:"You have the right to pump at work", b:"Federal law (the PUMP Act) requires most employers to give you reasonable break time and a private space that is not a bathroom to pump, for up to one year after birth. Talk with your employer before you return so the logistics are settled in writing."},
+      {h:"A little preparation goes a long way", b:"Practice with your pump before your first day, build a small stash of milk (a few days is plenty, not a freezer full), and introduce a bottle once breastfeeding is going well so baby is used to it. Plan when and where you will pump during the day."},
+      {h:"Childcare takes time to choose", b:"Whether it is a center, a home provider, or family, start looking early since good spots fill up. Visit, ask questions, and trust how a place feels. Babies often adjust faster than parents expect."},
+    ],
+    knowSource:"CDC, Office on Women's Health, and AAP guidance",
+    outlinks:[
+      {title:"Breastfeeding and returning to your workplace", source:"CDC", url:"https://www.cdc.gov/infant-toddler-nutrition/breastfeeding/returning-to-your-workplace.html"},
+      {title:"Breastfeeding and going back to work", source:"Office on Women's Health", url:"https://womenshealth.gov/breastfeeding/breastfeeding-home-work-and-public/breastfeeding-and-going-back-work"},
+      {title:"Returning to work while breastfeeding", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Returning-to-Work.aspx"},
+      {title:"Breast milk storage and handling", source:"CDC", url:"https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"},
+    ],
+    safety:"Follow safe storage for pumped milk: clean hands and parts, label with the date, refrigerate or freeze promptly, and use older milk first. If pumping causes pain, redness, or you feel feverish, call your doctor or a lactation consultant.",
+    verse:{label:"For the hard goodbyes", ref:"Deuteronomy 31:8", text:"The Lord himself goes before you and will be with you."},
+    resCat:"Feeding",
+    church:{head:"From your church family", body:"This transition is harder than people admit. Shepherd of the Hill can connect you with mothers who have gone back to work and come out the other side.", button:"Ask to be paired with a mentor mom"},
+    next:{note:"If feeding logistics are the worry, the feeding page has the storage and pumping basics. If it is the goodbye that sits heavy, that part is real too, and worth tending to, not pushing past.", paths:[{label:"Feeding your baby", go:"feeding"},{label:"How are you doing?", go:"support"}]},
+  },
+  movingAround: {
+    band:"6_9", tint:C.plumBg, ink:C.plum,
+    kicker:"6 to 9 months",
+    title:"Moving around",
+    reassure:"Once your baby starts to move, the whole house looks different, and so does your day. Rolling, scooting, crawling, pulling up: babies get there in their own order and their own time, and some skip steps entirely. Your job is not to rush it. It is to make the space around them safe enough to explore.",
+    know:[
+      {h:"There is a wide normal for moving", b:"Many babies crawl somewhere between 7 and 10 months, and some scoot, roll, or bottom-shuffle instead. How a baby moves matters far less than that they are moving and using both sides of their body. Pulling up to stand usually comes by around 12 months."},
+      {h:"Babyproof in stages, at their level", b:"Get down on the floor and look at what your baby can reach. Use gates at stairs, anchor heavy furniture to the wall, cover outlets, and move anything sharp, small, or breakable. You do not need to do the whole house at once: start with the rooms they are in daily."},
+      {h:"Make one easy yes-space", b:"A safe area where baby can move freely without hearing no every minute helps both of you. A clear floor, stable furniture, and a basket of safe toys lets them explore and lowers your stress at the same time."},
+    ],
+    knowSource:"AAP and CDC guidance",
+    outlinks:[
+      {title:"Safety for your child: 6 to 12 months", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/Pages/Safety-for-Your-Child-6-to-12-Months.aspx"},
+      {title:"Movement milestones: 8 to 12 months", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-8-to-12-Months.aspx"},
+      {title:"Important milestones: your baby by nine months", source:"CDC", url:"https://www.cdc.gov/act-early/milestones/9-months.html"},
+      {title:"Developmental milestones: 12 months", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-12-Months.aspx"},
+    ],
+    safety:"Do not use a baby walker, which the AAP advises against because of falls and burns. Keep stairs gated, heavy furniture anchored, and hot drinks far from edges. Talk to your pediatrician if your baby is not moving at all by around 9 months, is very stiff or very floppy, or seems to use only one side of the body.",
+    verse:{label:"As they explore", ref:"Psalm 37:23", text:"The Lord makes firm the steps of the one who delights in him."},
+    resCat:"Neurodivergence & development",
+    church:{head:"From your church family", body:"Watching your baby grow is joyful, and sometimes it raises questions. Shepherd of the Hill walks alongside families at every stage, however development unfolds.", button:"Ask the care group for help"},
+    next:{note:"The first birthday is coming up faster than it seems. That page covers the year-one visit and what changes. If a question about development is nagging at you, there is a gentle page for exactly that.", paths:[{label:"Almost one", go:"almostOne"},{label:"Wondering about development", go:"wondering"}]},
+  },
+  wondering: {
+    band:"6_9", tint:C.tealBg, ink:C.teal,
+    kicker:"Any age",
+    title:"When you are wondering about development",
+    reassure:"If you have started to wonder whether your baby is growing a little differently, you are not being paranoid, and you are not a bad mother for noticing. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. There is no wrong time to ask, and asking never makes anything worse.",
+    know:[
+      {h:"Milestones are a range, not a finish line", b:"The ages on a checklist are averages, which means half of all babies reach a given milestone later than the listed age and are perfectly fine. Checklists are a way to start a conversation with your child's doctor, not a test your baby passes or fails. Watch the whole picture over time, not one box on one day."},
+      {h:"You do not need a diagnosis to get help", b:"In Arizona, you can contact the Early Intervention Program (AzEIP) yourself if you have a concern, before any diagnosis and without a doctor's referral. It serves children from birth up to age 3, and the evaluation is free. You do not have to be sure something is wrong. A question is enough of a reason to call."},
+      {h:"Asking early helps, and waiting costs more than calling", b:"When there is a delay, the single biggest thing that helps is starting support early, while the brain is growing fastest. If everything turns out typical, you have lost nothing but a phone call. If it does not, you will be so glad you did not wait. Trusting your gut is not overreacting."},
+    ],
+    knowSource:"AAP and CDC guidance",
+    outlinks:[
+      {title:"Concerned about your child's development? Start here", source:"CDC Learn the Signs. Act Early.", url:"https://www.cdc.gov/act-early/families/concerned.html"},
+      {title:"Free milestone checklists and tracker app", source:"CDC Learn the Signs. Act Early.", url:"https://www.cdc.gov/act-early/milestones/index.html"},
+      {title:"Developmental delays: parents do not cause them", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/toddler/Pages/Assessing-Developmental-Delays.aspx"},
+      {title:"How to refer your child to Arizona Early Intervention", source:"Arizona DES (AzEIP)", url:"https://des.az.gov/services/developmental-disabilities/early-intervention/refer-a-child-to-azeip"},
+    ],
+    safety:"Some signs are worth a call to your pediatrician sooner rather than later, not as an emergency, just a conversation: your child loses a skill they once had, does not respond to their name or to sounds, does not make eye contact or share smiles, or is not babbling, pointing, or using gestures by around their first birthday. You can also call Arizona Early Intervention directly with any concern. Trust what you are seeing.",
+    verse:{label:"Held as they are", ref:"Psalm 139:14", text:"I am fearfully and wonderfully made."},
+    resCat:"Neurodivergence & development",
+    church:{head:"You are not walking this alone", body:"Whatever you are noticing or wondering, Shepherd of the Hill walks alongside families at every stage and every ability. We can sit with you, pray with you, and help you find the next step, on your timeline, not anyone else's.", button:"Reach out to the care group"},
+    next:{note:"If you are ready for a next step, the local listings here include Arizona's free early intervention program and parent-to-parent support from families who have been exactly where you are. And if you just need a minute to sit with this, that is alright too.", paths:[{label:"Find support near you", go:"dir:Neurodivergence & development"},{label:"How are you doing?", go:"support"}]},
+  },
+  almostOne: {
+    band:"9_12", tint:C.blueBg, ink:C.blue,
+    kicker:"9 to 12 months",
+    title:"Almost one",
+    reassure:"You made it to the edge of the first year. That is no small thing, for your baby or for you. Around now you may see first words, first steps, and a baby with strong opinions about food. There is a one-year checkup ahead, and a few changes to know about. None of it has to be perfect.",
+    know:[
+      {h:"Milestones come in their own order", b:"By their first birthday many babies pull to stand, cruise along furniture, wave, point, and say a word or two beyond mama and dada. Every baby is on their own timeline. Share what you are seeing, and any concerns, with your pediatrician."},
+      {h:"The 12-month checkup covers a lot", b:"At the one-year visit the doctor checks growth and development, updates vaccines, and may test for anemia or lead. It is a good time to ask about tantrums, feeding, sleep, and anything that has been on your mind. Bring your questions."},
+      {h:"New foods and a switch to whole milk", b:"Around 12 months most babies can move from formula to whole milk (keep it whole, not low-fat, until age 2 unless your doctor says otherwise) and eat more of what the family eats. Skip sugary drinks. Offer water and plain milk."},
+    ],
+    knowSource:"AAP and CDC guidance",
+    outlinks:[
+      {title:"Checkup checklist: first birthday (12 months)", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/Your-Checkup-Checklist-12-Months-Old.aspx"},
+      {title:"Developmental milestones: 12 months", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-12-Months.aspx"},
+      {title:"Milestones by 1 year (Learn the Signs)", source:"CDC", url:"https://www.cdc.gov/act-early/milestones/1-year.html"},
+      {title:"The 1-year well-child checkup, explained", source:"Nemours KidsHealth", url:"https://kidshealth.org/en/parents/checkup-1-yr.html"},
+    ],
+    safety:"Keep whole milk, not low-fat, until age 2 unless your pediatrician advises otherwise, and avoid sugary drinks. Tell your doctor if your baby has lost skills they once had, or is not pointing, babbling, or trying to stand by their first birthday. Early questions are always worth asking.",
+    verse:{label:"At the first year", ref:"1 Samuel 1:27", text:"For this child I prayed, and the Lord granted what I asked."},
+    resCat:"Doctors",
+    church:{head:"From your church family", body:"A first birthday is worth celebrating, and so is everything you carried to get here. Shepherd of the Hill would love to mark this milestone with your family.", button:"Ask the care group for help"},
+    next:{note:"You have reached the far edge of what these pages cover, which means you have come a long way. If a question about how your little one is growing is on your mind, there is a gentle page for that. So is a moment to just be proud.", paths:[{label:"Wondering about development", go:"wondering"},{label:"How are you doing?", go:"support"}]},
   },
 };
+
+// Search index for topics: maps the words a mother actually types to a topic page.
+// title + kicker are auto-included; `kw` adds the natural synonyms search would otherwise miss.
+const TOPIC_SEARCH = [
+  { key:"feeding",      kw:"feed breast bottle nurse nursing latch formula milk hungry cluster spit pump" },
+  { key:"sleep",        kw:"sleep nap night waking wakes awake bassinet crib swaddle safe sleep tired 3am" },
+  { key:"recovery",     kw:"recovery healing bleeding lochia stitches c-section cesarean postpartum sore body pad cramps" },
+  { key:"gettingReady", kw:"prepare prep nursery car seat carseat hospital bag essentials before baby expecting due gear registry" },
+  { key:"isThisNormal", kw:"normal jaundice yellow spit up hiccup hiccups sneeze rash blotchy worried scared eyes cross poop diaper" },
+  { key:"sleep24",      kw:"sleep regression 4 month four month longer stretch schedule cycles nap" },
+  { key:"solids",       kw:"solids solid food eating puree spoon cereal allergen peanut egg starting first foods six months" },
+  { key:"backToWork",   kw:"work job pump pumping daycare childcare leave return maternity care provider" },
+  { key:"movingAround", kw:"crawl crawling roll rolling scoot pull up stand cruise babyproof baby proof gate move moving" },
+  { key:"wondering",    kw:"development developmental milestone milestones delay autism asd neurodivergent neurodivergence behind concern concerned early intervention azeip diagnosis speech not talking" },
+  { key:"almostOne",    kw:"one year first birthday twelve month 12 month whole milk first words walking checkup vaccines toddler" },
+];
 
 // Topic cards shown per band
 const BAND_TOPICS = {
   otw: [
-    {icon:"home", title:"Getting ready at home", desc:"What you actually need before baby arrives. And what you can wait on.", go:null},
+    {icon:"home", title:"Getting ready at home", desc:"What you actually need before baby arrives. And what you can wait on.", go:"gettingReady"},
     {icon:"stethoscope", title:"Finding a doctor", desc:"Prenatal care and pediatricians near you in Flagstaff.", go:"dir:Birth & prenatal"},
   ],
   "0_2": [
     {icon:"droplet", title:"Feeding your baby", desc:"How often, how much, and what to do when latching is hard.", go:"feeding"},
-    {icon:"moon", title:"Sleep", desc:"Safe sleep and why waking every few hours is normal right now.", go:"sleep"},
+    {icon:"moon", title:"Sleep in the early weeks", desc:"Safe sleep and why waking every few hours is normal right now.", go:"sleep"},
     {icon:"pulse", title:"Your body after birth", desc:"Bleeding, soreness, and when to call your doctor.", go:"recovery"},
-    {icon:"question", title:"Is this normal?", desc:"Spitting up, hiccups, sneezes, odd colors. Most of it is.", go:null},
+    {icon:"question", title:"Is this normal?", desc:"Spitting up, hiccups, sneezes, odd colors. Most of it is.", go:"isThisNormal"},
   ],
   "2_4": [
-    {icon:"moon", title:"Sleep", desc:"What longer stretches look like and what is realistic to expect.", go:null},
+    {icon:"moon", title:"Sleep", desc:"What longer stretches look like and what is realistic to expect.", go:"sleep24"},
     {icon:"heart", title:"How are you doing?", desc:"Checking in with yourself a few weeks after birth.", go:"support"},
   ],
   "4_6": [
-    {icon:"bowl", title:"Starting solid foods", desc:"When to begin, what is safe, and how to go slowly.", go:null},
-    {icon:"briefcase", title:"Going back to work", desc:"Pumping, childcare, and the feelings that come with it.", go:null},
-    {icon:"hands", title:"Development & milestones", desc:"How your baby is growing, and where to turn if something feels off.", go:"dir:Neurodivergence & development"},
+    {icon:"bowl", title:"Starting solid foods", desc:"When to begin, what is safe, and how to go slowly.", go:"solids"},
+    {icon:"briefcase", title:"Going back to work", desc:"Pumping, childcare, and the feelings that come with it.", go:"backToWork"},
+    {icon:"hands", title:"Wondering about development", desc:"If something feels different, a gentle place to start and where to turn.", go:"wondering"},
   ],
   "6_9": [
-    {icon:"sprout", title:"Moving around", desc:"Crawling, babyproofing, and exploring safely.", go:null},
-    {icon:"hands", title:"Development & milestones", desc:"How your baby is growing, and where to turn if something feels off.", go:"dir:Neurodivergence & development"},
+    {icon:"sprout", title:"Moving around", desc:"Crawling, babyproofing, and exploring safely.", go:"movingAround"},
+    {icon:"hands", title:"Wondering about development", desc:"If something feels different, a gentle place to start and where to turn.", go:"wondering"},
   ],
   "9_12": [
-    {icon:"sprout", title:"Almost one", desc:"New foods, first words, and what the year-one visit covers.", go:null},
-    {icon:"hands", title:"Development & milestones", desc:"How your baby is growing, and where to turn if something feels off.", go:"dir:Neurodivergence & development"},
+    {icon:"sprout", title:"Almost one", desc:"New foods, first words, and what the year-one visit covers.", go:"almostOne"},
+    {icon:"hands", title:"Wondering about development", desc:"If something feels different, a gentle place to start and where to turn.", go:"wondering"},
   ],
 };
 
@@ -272,7 +476,6 @@ const I = {
   book:<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM19 3v18"/>,
   shield:<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>,
   hands:<path d="M11 13V5a2 2 0 014 0v8M7 13V7a2 2 0 014 0M3 13v5a6 6 0 006 6h2a8 8 0 008-8v-3"/>,
-  trail:<><path d="M5 21h14"/><path d="M12 21V8"/><path d="M9 8h6l-1.5-2.5L15 3H9z"/></>,
 };
 function Glyph({ name, size = 22, color = C.ink, stroke = 1.6 }) {
   return (
@@ -300,14 +503,13 @@ function P({ children, large, muted, style }) {
   return <p style={{ fontFamily: BODY, fontSize: large ? 18 : 16, lineHeight: 1.7, color: muted ? C.ink3 : C.ink2, margin: "0 0 14px", ...style }}>{children}</p>;
 }
 function Btn({ children, onClick, secondary }) {
-  const [h, setH] = useState(false);
   return (
-    <button onClick={onClick} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{
-      fontFamily: LABEL, fontSize: 14, fontWeight: 600, padding: "13px 24px", borderRadius: 8, cursor: "pointer",
+    <button onClick={onClick} className={secondary ? "ms-btn ms-btn--secondary" : "ms-btn"} style={{
+      fontFamily: LABEL, fontSize: 14, fontWeight: 600, padding: "13px 28px", borderRadius: 999, cursor: "pointer",
       border: secondary ? `1.5px solid ${C.borderStr}` : "none",
-      background: secondary ? (h ? C.card : "transparent") : (h ? C.blueDk : C.blue),
+      background: secondary ? "transparent" : C.blue,
       color: secondary ? C.ink2 : "#fff",
-      transition: "all .2s", letterSpacing: 0.2,
+      letterSpacing: 0.2,
     }}>{children}</button>
   );
 }
@@ -328,16 +530,14 @@ function SectionBreak({ label }) {
 
 // ── Card primitives ─────────────────────────────────────────────────────
 function Hoverable({ children, style, onClick }) {
-  const [h, setH] = useState(false);
   return (
     <div onClick={onClick} role={onClick ? "button" : undefined} tabIndex={onClick ? 0 : undefined}
-      onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}
+      className={onClick ? "ms-card" : ""}
       style={{
-        background: C.card, border: `1px solid ${h ? C.borderStr : C.border}`, borderRadius: 12,
+        background: C.card, border: `1px solid ${C.border}`, borderRadius: 18,
         cursor: onClick ? "pointer" : "default",
-        transform: h && onClick ? "translateY(-2px)" : "none",
-        boxShadow: h && onClick ? "0 8px 24px rgba(44,40,36,.07)" : "0 1px 0 rgba(44,40,36,.02)",
-        transition: "all .25s cubic-bezier(.22,1,.36,1)", ...style,
+        boxShadow: "0 2px 10px rgba(44,40,36,0.04)",
+        ...style,
       }}>{children}</div>
   );
 }
@@ -346,13 +546,13 @@ function TopicCard({ icon, tint, ink, title, desc, soon, onClick }) {
   return (
     <Hoverable onClick={onClick} style={{ padding: "22px 22px", opacity: soon ? 0.72 : 1 }}>
       <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-        <div style={{ width: 44, height: 44, borderRadius: 10, background: tint, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <div style={{ width: 44, height: 44, borderRadius: 14, background: tint, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <Glyph name={icon} color={ink} />
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
             <span style={{ fontFamily: DISPLAY, fontSize: 18, fontWeight: 500, color: C.ink }}>{title}</span>
-            {soon && <span style={{ fontFamily: LABEL, fontSize: 9.5, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: C.ink4, border: `1px solid ${C.border}`, borderRadius: 4, padding: "2px 6px" }}>Writing this now</span>}
+            {soon && <span style={{ fontFamily: LABEL, fontSize: 9.5, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: C.ink4, border: `1px solid ${C.border}`, borderRadius: 999, padding: "2px 8px" }}>Writing this now</span>}
           </div>
           <div style={{ fontFamily: BODY, fontSize: 14.5, color: C.ink3, lineHeight: 1.55 }}>{desc}</div>
         </div>
@@ -368,7 +568,7 @@ function ResourceCard({ r, onCall }) {
     <Hoverable style={{ padding: "18px 20px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", marginBottom: 6 }}>
         <span style={{ fontFamily: DISPLAY, fontSize: 17, fontWeight: 500, color: C.ink, lineHeight: 1.25 }}>{r.name}</span>
-        <span style={{ fontFamily: LABEL, fontSize: 10.5, fontWeight: 600, color: b.c, background: b.bg, borderRadius: 5, padding: "3px 8px", whiteSpace: "nowrap", flexShrink: 0 }}>{b.t}</span>
+        <span style={{ fontFamily: LABEL, fontSize: 10.5, fontWeight: 600, color: b.c, background: b.bg, borderRadius: 999, padding: "3px 10px", whiteSpace: "nowrap", flexShrink: 0 }}>{b.t}</span>
       </div>
       <P style={{ fontSize: 14, margin: "0 0 10px", color: C.ink2 }}>{r.desc}</P>
       <div style={{ fontFamily: BODY, fontSize: 12.5, color: C.ink4, marginBottom: r.note ? 4 : 0 }}>{r.addr}</div>
@@ -384,7 +584,7 @@ function ResourceCard({ r, onCall }) {
 
 function Verse({ label, ref: vref, text }) {
   return (
-    <div style={{ background: C.blueBg, borderRadius: 12, padding: "26px 28px", textAlign: "center" }}>
+    <div style={{ background: C.blueBg, borderRadius: 18, padding: "26px 28px", textAlign: "center" }}>
       {label && <div style={{ fontFamily: LABEL, fontSize: 11, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: C.blue, marginBottom: 12 }}>{label}</div>}
       <div style={{ fontFamily: DISPLAY, fontSize: 22, fontWeight: 500, fontStyle: "italic", color: C.ink, lineHeight: 1.4, marginBottom: 10 }}>“{text}”</div>
       <div style={{ fontFamily: LABEL, fontSize: 13, fontWeight: 600, color: C.ink3 }}>{vref}</div>
@@ -394,8 +594,8 @@ function Verse({ label, ref: vref, text }) {
 
 function ChurchBlock({ head, body, button }) {
   return (
-    <div style={{ background: C.plumBg, borderRadius: 12, padding: "24px 26px", display: "flex", gap: 16, alignItems: "flex-start" }}>
-      <div style={{ width: 40, height: 40, borderRadius: 10, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+    <div style={{ background: C.plumBg, borderRadius: 18, padding: "24px 26px", display: "flex", gap: 16, alignItems: "flex-start" }}>
+      <div style={{ width: 40, height: 40, borderRadius: 14, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
         <Glyph name="hands" color={C.plum} />
       </div>
       <div>
@@ -409,38 +609,10 @@ function ChurchBlock({ head, body, button }) {
 
 function SafetyLine({ children }) {
   return (
-    <div style={{ display: "flex", gap: 11, alignItems: "flex-start", background: C.amberBg, borderRadius: 10, padding: "14px 16px", border: `1px solid #E8D9B8` }}>
+    <div style={{ display: "flex", gap: 11, alignItems: "flex-start", background: C.amberBg, borderRadius: 16, padding: "16px 18px", border: `1px solid #E8D9B8` }}>
       <span style={{ flexShrink: 0, marginTop: 1 }}><Glyph name="shield" size={18} color={C.amber} /></span>
       <span style={{ fontFamily: BODY, fontSize: 14, color: "#6E5212", lineHeight: 1.55 }}>{children}</span>
     </div>
-  );
-}
-
-// Sister-site handoff to MOEx. Appears only where a parent is already wondering
-// about development. MOEx's lavender-purple signals "this is the sister site,"
-// but the words stay in Mama Shepherd's quiet voice.
-const MOEX_PURPLE = "#8B5CC8";
-const MOEX_PURPLE_BG = "#F1EBFA";
-function SisterCard() {
-  return (
-    <a href="https://ilovemoe.com" target="_blank" rel="noreferrer" style={{ textDecoration: "none", display: "block" }}>
-      <div style={{
-        background: MOEX_PURPLE_BG, borderRadius: 12, padding: "20px 22px",
-        border: `1px solid #E4D9F4`, display: "flex", gap: 15, alignItems: "flex-start",
-      }}>
-        <div style={{ width: 40, height: 40, borderRadius: 10, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <Glyph name="trail" color={MOEX_PURPLE} />
-        </div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontFamily: LABEL, fontSize: 10.5, fontWeight: 600, letterSpacing: 1.2, textTransform: "uppercase", color: MOEX_PURPLE, marginBottom: 5 }}>Our sister guide</div>
-          <div style={{ fontFamily: DISPLAY, fontSize: 17, fontWeight: 500, color: C.ink, marginBottom: 6 }}>If you've started to wonder how your child is growing</div>
-          <P style={{ fontSize: 14, margin: "0 0 10px" }}>Noticing is not paranoia. It is the first good step. MOEx is made for families a little further down this same trail, with guides for kids who think and feel differently.</P>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: LABEL, fontSize: 13, fontWeight: 600, color: MOEX_PURPLE }}>
-            Visit MOEx <Glyph name="arrow" size={15} color={MOEX_PURPLE} />
-          </span>
-        </div>
-      </div>
-    </a>
   );
 }
 
@@ -454,12 +626,21 @@ const TABS = [
   { id:"support", label:"Support", icon:"heart" },
 ];
 
+function Wordmark({ size = 21 }) {
+  return (
+    <span style={{ fontFamily: DISPLAY, fontSize: size, letterSpacing: -0.3 }}>
+      <span style={{ fontWeight: 300, color: C.ink }}>Mama</span>{" "}
+      <span style={{ fontWeight: 600, color: C.teal }}>Shepherd</span>
+    </span>
+  );
+}
+
 function TopBar({ go }) {
   return (
     <div style={{ background: C.card, borderBottom: `1px solid ${C.border}`, position: "sticky", top: 0, zIndex: 30 }}>
       <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 24px", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div onClick={() => go("home")} style={{ cursor: "pointer" }}>
-          <span style={{ fontFamily: DISPLAY, fontSize: 21, fontWeight: 500, color: C.ink, letterSpacing: -0.2 }}>Mama Shepherd</span>
+          <Wordmark />
         </div>
         <span style={{ fontFamily: LABEL, fontSize: 11.5, color: C.ink4, letterSpacing: 0.3 }}>Flagstaff, AZ</span>
       </div>
@@ -474,7 +655,7 @@ function BottomNav({ tab, go }) {
         {TABS.map(t => {
           const on = tab === t.id;
           return (
-            <button key={t.id} onClick={() => go(t.id)} style={{
+            <button key={t.id} onClick={() => go(t.id)} className="ms-nav" style={{
               flex: 1, border: "none", background: "none", cursor: "pointer",
               padding: "10px 0 12px", display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
             }}>
@@ -495,28 +676,67 @@ function SearchBar({ go }) {
   const [q, setQ] = useState("");
   const ql = q.trim().toLowerCase();
   const distress = ql && DISTRESS.some(w => ql.includes(w));
-  const hits = ql.length > 1
-    ? DIR.filter(r => (r.name + " " + r.desc + " " + r.cat).toLowerCase().includes(ql)).slice(0, 4)
+  const topicHits = ql.length > 1
+    ? TOPIC_SEARCH
+        .map(t => {
+          const tp = TOPICS[t.key];
+          const hay = (tp.title + " " + tp.kicker + " " + t.kw).toLowerCase();
+          const words = ql.split(/\s+/).filter(w => w.length > 1);
+          let wordHits = 0;
+          for (const w of words) if (hay.includes(w)) wordHits += 1;
+          const phrase = words.length > 1 && hay.includes(ql);
+          // score: phrase match dominates; otherwise count of matching words
+          const score = (phrase ? 10 : 0) + wordHits;
+          // pass if: single-word query with a hit, OR phrase match, OR most words land
+          const pass = words.length <= 1
+            ? wordHits >= 1
+            : phrase || wordHits >= Math.ceil(words.length * 0.6);
+          return { t, score, pass };
+        })
+        .filter(x => x.pass)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
+        .map(x => x.t)
     : [];
+  const hits = ql.length > 1
+    ? DIR.filter(r => (r.name + " " + r.desc + " " + r.cat).toLowerCase().includes(ql)).slice(0, 3)
+    : [];
+  const anyResult = distress || topicHits.length > 0 || hits.length > 0;
   return (
     <div style={{ position: "relative" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: `1.5px solid ${C.border}`, borderRadius: 12, padding: "13px 16px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: `1.5px solid ${C.border}`, borderRadius: 18, padding: "13px 16px" }}>
         <Glyph name="search" size={18} color={C.ink4} />
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: feeding, sleep, a rough night…"
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: feeding, a rough night, milestones…"
           style={{ flex: 1, border: "none", outline: "none", background: "transparent", fontFamily: BODY, fontSize: 15.5, color: C.ink }} />
       </div>
-      {(distress || hits.length > 0) && (
-        <div style={{ marginTop: 8, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, overflow: "hidden" }}>
+      {anyResult && (
+        <div style={{ marginTop: 8, background: C.card, border: `1px solid ${C.border}`, borderRadius: 18, overflow: "hidden" }}>
           {distress && (
-            <button onClick={() => go("support")} style={{ width: "100%", textAlign: "left", border: "none", borderBottom: hits.length ? `1px solid ${C.border}` : "none", background: C.blueBg, cursor: "pointer", padding: "16px 18px" }}>
+            <button onClick={() => go("support")} style={{ width: "100%", textAlign: "left", border: "none", borderBottom: (topicHits.length || hits.length) ? `1px solid ${C.border}` : "none", background: C.blueBg, cursor: "pointer", padding: "16px 18px" }}>
               <div style={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 500, color: C.ink, marginBottom: 3 }}>Some days need a real voice.</div>
-              <div style={{ fontFamily: BODY, fontSize: 13.5, color: C.ink2 }}>The Support page has people who understand. →</div>
+              <div style={{ fontFamily: BODY, fontSize: 13.5, color: C.ink2 }}>The Support page has people who understand. &rarr;</div>
             </button>
           )}
+          {topicHits.map((t, i) => {
+            const tp = TOPICS[t.key];
+            const last = i === topicHits.length - 1 && hits.length === 0;
+            return (
+              <button key={"t" + i} onClick={() => go("topic:" + t.key)} style={{ width: "100%", textAlign: "left", border: "none", borderBottom: last ? "none" : `1px solid ${C.border}`, background: "transparent", cursor: "pointer", padding: "13px 18px", display: "flex", alignItems: "center", gap: 11 }}>
+                <span style={{ flexShrink: 0 }}><Glyph name="book" size={15} color={tp.ink} /></span>
+                <span>
+                  <span style={{ display: "block", fontFamily: BODY, fontSize: 14.5, fontWeight: 600, color: C.ink }}>{tp.title}</span>
+                  <span style={{ display: "block", fontFamily: BODY, fontSize: 12.5, color: C.ink4 }}>Read &middot; {tp.kicker}</span>
+                </span>
+              </button>
+            );
+          })}
           {hits.map((r, i) => (
-            <button key={i} onClick={() => go("local")} style={{ width: "100%", textAlign: "left", border: "none", borderBottom: i < hits.length - 1 ? `1px solid ${C.border}` : "none", background: "transparent", cursor: "pointer", padding: "13px 18px" }}>
-              <div style={{ fontFamily: BODY, fontSize: 14.5, fontWeight: 600, color: C.ink }}>{r.name}</div>
-              <div style={{ fontFamily: BODY, fontSize: 12.5, color: C.ink4 }}>{r.cat} · Flagstaff</div>
+            <button key={"d" + i} onClick={() => go("local")} style={{ width: "100%", textAlign: "left", border: "none", borderBottom: i < hits.length - 1 ? `1px solid ${C.border}` : "none", background: "transparent", cursor: "pointer", padding: "13px 18px", display: "flex", alignItems: "center", gap: 11 }}>
+              <span style={{ flexShrink: 0 }}><Glyph name="pin" size={15} color={C.blue} /></span>
+              <span>
+                <span style={{ display: "block", fontFamily: BODY, fontSize: 14.5, fontWeight: 600, color: C.ink }}>{r.name}</span>
+                <span style={{ display: "block", fontFamily: BODY, fontSize: 12.5, color: C.ink4 }}>{r.cat} &middot; Flagstaff</span>
+              </span>
             </button>
           ))}
         </div>
@@ -526,7 +746,7 @@ function SearchBar({ go }) {
 }
 
 // Which bands have real content built
-const BAND_READY = { otw: false, "0_2": true, "2_4": false, "4_6": false, "6_9": false, "9_12": false };
+const BAND_READY = { otw: true, "0_2": true, "2_4": true, "4_6": true, "6_9": true, "9_12": true };
 
 // =========================================================================
 // AGE BAND SELECTOR — 2-column tap grid
@@ -547,11 +767,12 @@ function BandRow({ active, onPick, compact }) {
           <button
             key={b.id}
             onClick={() => onPick(b.id)}
+            className="ms-band"
             style={{
               border: `1.5px solid ${on ? C.blue : C.border}`,
               background: on ? C.blueBg : C.card,
               cursor: "pointer",
-              borderRadius: 12,
+              borderRadius: 16,
               padding: "14px 16px",
               textAlign: "left",
               transition: "all .2s",
@@ -597,9 +818,6 @@ function BandRow({ active, onPick, compact }) {
 function Home({ go, setBand }) {
   // Time-aware greeting — three states, same pattern
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning, mama."
-                 : hour < 17 ? "Good afternoon, mama."
-                 : "Good evening, mama.";
 
   // Verse rotates gently with the time of day
   const verse = hour < 12
@@ -612,7 +830,12 @@ function Home({ go, setBand }) {
     { icon:"droplet", ink:C.blue, tint:C.blueBg, label:"Feeding", desc:"How much, how often, what's normal.", go:() => go("topic:feeding") },
     { icon:"moon", ink:C.plum, tint:C.plumBg, label:"Sleep", desc:"Safe sleep and why babies wake.", go:() => go("topic:sleep") },
     { icon:"pulse", ink:C.teal, tint:C.tealBg, label:"Your body", desc:"Recovery, healing, what to watch for.", go:() => go("topic:recovery") },
+    { icon:"hands", ink:C.blue, tint:C.blueBg, label:"Is my baby okay?", desc:"When something feels different and you're not sure why.", go:() => go("topic:wondering") },
   ];
+
+  const greetWord = hour < 12 ? "Good morning"
+                 : hour < 17 ? "Good afternoon"
+                 : "Good evening";
 
   return (
     <Wrap>
@@ -620,24 +843,24 @@ function Home({ go, setBand }) {
       <Section style={{ paddingTop: 52, paddingBottom: 0 }}>
         <Reveal>
           <div style={{ textAlign: "center" }}>
-            <H1 style={{ fontSize: 32, marginBottom: 8, letterSpacing: -0.3 }}>{greeting}</H1>
-            <P muted style={{ fontSize: 13.5, margin: 0 }}>Shepherd of the Hill · Flagstaff</P>
+            <H1 style={{ fontSize: 32, marginBottom: 8, letterSpacing: -0.3 }}>{greetWord}, <span style={{ fontWeight: 300 }}>mama.</span></H1>
+            <P muted style={{ fontSize: 13.5, margin: 0 }}><span style={{ color: C.teal, fontWeight: 500 }}>Shepherd</span> of the Hill · Flagstaff</P>
           </div>
         </Reveal>
       </Section>
 
-      {/* PATHS — single column, one per line */}
+      {/* PATHS — single column, fast to scan */}
       <Section style={{ paddingTop: 28, paddingBottom: 0 }}>
         <div style={{ maxWidth: 420, margin: "0 auto", display: "grid", gap: 10 }}>
           {paths.map((p, i) => (
             <Reveal key={i} delay={0.06 + i * 0.04}>
-              <Hoverable onClick={p.go} style={{ padding: "15px 18px" }}>
+              <Hoverable onClick={p.go} style={{ padding: "16px 20px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   <div style={{
-                    width: 36, height: 36, borderRadius: 9, background: p.tint,
+                    width: 44, height: 44, borderRadius: 14, background: p.tint,
                     display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                   }}>
-                    <Glyph name={p.icon} color={p.ink} size={18} />
+                    <Glyph name={p.icon} color={p.ink} size={20} />
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 500, color: C.ink }}>{p.label}</div>
@@ -649,18 +872,18 @@ function Home({ go, setBand }) {
             </Reveal>
           ))}
 
-          {/* NEED SOMEONE — always fourth, lavender */}
+          {/* NEED SOMEONE — always last, lavender */}
           <Reveal delay={0.22}>
             <Hoverable onClick={() => go("support")} style={{
-              padding: "15px 18px",
+              padding: "16px 20px",
               background: C.plumBg, border: `1px solid ${C.border}`,
             }}>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{
-                  width: 36, height: 36, borderRadius: 9, background: "#fff",
+                  width: 44, height: 44, borderRadius: 14, background: "rgba(255,255,255,0.65)",
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                 }}>
-                  <Glyph name="heart" color={C.plum} size={18} />
+                  <Glyph name="heart" color={C.plum} size={20} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 500, color: C.ink }}>Need someone?</div>
@@ -671,6 +894,16 @@ function Home({ go, setBand }) {
             </Hoverable>
           </Reveal>
         </div>
+      </Section>
+
+      {/* SEARCH — lifted above the fold: the universal shortcut */}
+      <Section style={{ paddingTop: 20, paddingBottom: 0 }}>
+        <Reveal delay={0.26}>
+          <div style={{ maxWidth: 420, margin: "0 auto" }}>
+            <div style={{ fontFamily: LABEL, fontSize: 11, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: C.ink4, marginBottom: 8 }}>Looking for something specific?</div>
+            <SearchBar go={go} />
+          </div>
+        </Reveal>
       </Section>
 
       {/* VERSE — ambient presence, not a section */}
@@ -686,15 +919,7 @@ function Home({ go, setBand }) {
         </Reveal>
       </Section>
 
-      {/* BELOW THE FOLD — for returning users who know what they want */}
-      <Section style={{ paddingTop: 32, paddingBottom: 8 }}>
-        <Reveal>
-          <div style={{ maxWidth: 420, margin: "0 auto" }}>
-            <SearchBar go={go} />
-          </div>
-        </Reveal>
-      </Section>
-
+      {/* BELOW THE FOLD — browse by age + local help */}
       <Section style={{ paddingTop: 8, paddingBottom: 8 }}>
         <Reveal>
           <div style={{ maxWidth: 420, margin: "0 auto" }}>
@@ -707,13 +932,13 @@ function Home({ go, setBand }) {
       <Section style={{ paddingTop: 8, paddingBottom: 8 }}>
         <Reveal>
           <div style={{ maxWidth: 420, margin: "0 auto" }}>
-            <Hoverable onClick={() => go("local")} style={{ padding: "14px 18px" }}>
+            <Hoverable onClick={() => go("local")} style={{ padding: "16px 20px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{
-                  width: 36, height: 36, borderRadius: 9, background: C.blueBg,
+                  width: 44, height: 44, borderRadius: 14, background: C.blueBg,
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                 }}>
-                  <Glyph name="pin" color={C.blue} size={18} />
+                  <Glyph name="pin" color={C.blue} size={20} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 500, color: C.ink }}>Local help</div>
@@ -763,7 +988,7 @@ function Explore({ go, band, setBand }) {
               />
             </Reveal>
           ))}
-          {cards.length === 0 && <P muted>More topics for this stage are coming soon.</P>}
+          {cards.length === 0 && <P muted>More for this stage is on the way. We are writing as fast as we can.</P>}
         </div>
       </Section>
     </Wrap>
@@ -772,21 +997,24 @@ function Explore({ go, band, setBand }) {
 
 function Topic({ topicId, go }) {
   const t = TOPICS[topicId];
-  if (!t) return <Wrap><Section><P>This topic is being written now.</P><Btn onClick={() => go("explore")}>Back to topics</Btn></Section></Wrap>;
+  if (!t) return <Wrap><Section><P>We are still writing this one. It will be here soon.</P><Btn onClick={() => go("explore")}>Take me back</Btn></Section></Wrap>;
   const local = DIR.filter(r => r.cat === t.resCat).slice(0, 3);
   return (
     <Wrap>
       <Section style={{ paddingTop: 36, paddingBottom: 0 }}>
         <Reveal>
-          <button onClick={() => go("explore")} style={{ border: "none", background: "none", cursor: "pointer", fontFamily: LABEL, fontSize: 13, fontWeight: 600, color: C.ink3, padding: 0, marginBottom: 18 }}>Back to topics</button>
-          <Kicker>{t.kicker}</Kicker>
-          <H1 style={{ marginTop: 12 }}>{t.title}</H1>
+          <button onClick={() => go("explore")} style={{ border: "none", background: "none", cursor: "pointer", fontFamily: LABEL, fontSize: 13, fontWeight: 600, color: C.ink3, padding: 0, marginBottom: 16, display: "block" }}>Take me back</button>
+          <Kicker style={{ display: "block", marginBottom: 10 }}>{t.kicker}</Kicker>
+          <H1 style={{ marginTop: 0 }}>{t.title}</H1>
         </Reveal>
         <Reveal delay={0.06}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 21, fontWeight: 500, lineHeight: 1.45, color: C.ink, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 26px", marginBottom: 8 }}>
-            {t.reassure}
+          <div style={{ borderLeft: `3px solid ${t.ink}`, paddingLeft: 20, marginBottom: 8 }}>
+            <p style={{ fontFamily: BODY, fontSize: 16.5, fontWeight: 400, lineHeight: 1.7, color: C.ink2, margin: 0 }}>
+              {t.reassure}
+            </p>
           </div>
         </Reveal>
+        {t.safetyTop && <Reveal delay={0.1}><div style={{ marginTop: 16 }}><SafetyLine>{t.safetyTop}</SafetyLine></div></Reveal>}
       </Section>
 
       <Section style={{ paddingTop: 28, paddingBottom: 8 }}>
@@ -795,13 +1023,16 @@ function Topic({ topicId, go }) {
             <H2 style={{ margin: 0, fontSize: 22 }}>What to know</H2>
             <span style={{ fontFamily: LABEL, fontSize: 11, color: C.ink4, fontStyle: "italic" }}>{t.knowSource}</span>
           </div>
-          <div style={{ display: "grid", gap: 12 }}>
+          <div style={{ display: "grid", gap: 14 }}>
             {t.know.map((k, i) => (
-              <div key={i} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 20px" }}>
-                <div style={{ fontFamily: DISPLAY, fontSize: 17, fontWeight: 500, color: C.ink, marginBottom: 5 }}>{k.h}</div>
+              <div key={i} style={{ background: t.tint, borderRadius: 18, padding: "22px 24px", borderLeft: `3px solid ${t.ink}`, boxShadow: "0 2px 10px rgba(44,40,36,0.03)" }}>
+                <div style={{ fontFamily: DISPLAY, fontSize: 17, fontWeight: 500, color: C.ink, marginBottom: 6 }}>{k.h}</div>
                 <P style={{ fontSize: 14.5, margin: 0 }}>{k.b}</P>
               </div>
             ))}
+          </div>
+          <div style={{ marginTop: 16, fontFamily: LABEL, fontSize: 12, fontWeight: 600, color: t.ink, opacity: 0.7 }}>
+            Expert sources below
           </div>
         </Reveal>
       </Section>
@@ -845,6 +1076,32 @@ function Topic({ topicId, go }) {
       </Section>
 
       <Section style={{ paddingTop: 16, paddingBottom: 56 }}><Reveal><ChurchBlock {...t.church} /></Reveal></Section>
+
+      {t.next && (
+        <Section style={{ paddingTop: 0, paddingBottom: 64 }}>
+          <Reveal>
+            <div style={{ borderTop: `1px solid ${C.border}`, paddingTop: 32 }}>
+              <Kicker color={C.ink4}>What next?</Kicker>
+              <P style={{ fontSize: 16, lineHeight: 1.65, color: C.ink2, margin: "12px 0 18px" }}>{t.next.note}</P>
+              <div style={{ display: "grid", gap: 8 }}>
+                {t.next.paths.map((p, i) => (
+                  <Hoverable key={i} onClick={() => {
+                    if (p.go.startsWith("dir:")) go("local:" + p.go.slice(4));
+                    else if (p.go === "support") go("support");
+                    else go("topic:" + p.go);
+                  }} style={{ padding: "14px 18px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+                    <span style={{ fontFamily: BODY, fontSize: 15, fontWeight: 600, color: C.ink }}>{p.label}</span>
+                    <Glyph name="arrow" size={17} color={C.blue} />
+                  </Hoverable>
+                ))}
+              </div>
+              <button onClick={() => go("explore")} style={{ marginTop: 18, border: "none", background: "none", cursor: "pointer", fontFamily: LABEL, fontSize: 13.5, fontWeight: 600, color: C.ink3, padding: 0 }}>
+                Or take me back to all topics
+              </button>
+            </div>
+          </Reveal>
+        </Section>
+      )}
     </Wrap>
   );
 }
@@ -865,7 +1122,7 @@ function Local({ go, initialCat = "All" }) {
           <Kicker>Local help · Coconino County</Kicker>
           <H1 style={{ marginTop: 12 }}>Real help, close to home</H1>
           <P muted large style={{ marginBottom: 18 }}>Every listing is a real Coconino County resource. Cost is marked on each one.</P>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: `1.5px solid ${C.border}`, borderRadius: 12, padding: "12px 15px", marginBottom: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: `1.5px solid ${C.border}`, borderRadius: 16, padding: "12px 15px", marginBottom: 14 }}>
             <Glyph name="search" size={17} color={C.ink4} />
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search local listings…"
               style={{ flex: 1, border: "none", outline: "none", background: "transparent", fontFamily: BODY, fontSize: 15, color: C.ink }} />
@@ -874,7 +1131,7 @@ function Local({ go, initialCat = "All" }) {
             {CATS.map(c => {
               const on = cat === c;
               return (
-                <button key={c} onClick={() => setCat(c)} style={{
+                <button key={c} onClick={() => setCat(c)} className="ms-pill" style={{
                   border: `1.5px solid ${on ? C.blue : C.border}`, background: on ? C.blue : C.card,
                   color: on ? "#fff" : C.ink2, cursor: "pointer", borderRadius: 999, padding: "7px 14px",
                   fontFamily: LABEL, fontSize: 12.5, fontWeight: 600, transition: "all .2s",
@@ -885,16 +1142,11 @@ function Local({ go, initialCat = "All" }) {
         </Reveal>
       </Section>
       <Section style={{ paddingTop: 4, paddingBottom: 56 }}>
-        {cat === "Neurodivergence & development" && (
-          <Reveal style={{ marginBottom: 16 }}>
-            <SisterCard />
-          </Reveal>
-        )}
         <div style={{ display: "grid", gap: 12 }}>
           {list.map((r, i) => (
             <Reveal key={r.name} delay={Math.min(i, 6) * 0.03}><ResourceCard r={r} /></Reveal>
           ))}
-          {list.length === 0 && <P muted>Nothing found for that. Try a different category or clear the search.</P>}
+          {list.length === 0 && <P muted>Nothing here, but that's okay. Try a different category, or clear the search and start fresh.</P>}
         </div>
       </Section>
     </Wrap>
@@ -917,13 +1169,13 @@ function Support({ go }) {
       {/* CRISIS LINES FIRST — structural, never reordered */}
       <Section style={{ paddingTop: 8, paddingBottom: 8 }}>
         <Reveal>
-          <div style={{ background: C.card, border: `1.5px solid ${C.blue}`, borderRadius: 14, padding: "24px 26px" }}>
+          <div style={{ background: C.card, border: `1.5px solid ${C.blue}`, borderRadius: 18, padding: "24px 26px" }}>
             <div style={{ fontFamily: DISPLAY, fontSize: 20, fontWeight: 500, color: C.ink, marginBottom: 6 }}>{s.crisisHead}</div>
             <P style={{ fontSize: 14.5, marginBottom: 16 }}>{s.crisisBody}</P>
             <div style={{ display: "grid", gap: 10 }}>
               {s.crisisLines.map((c, i) => (
                 <a key={i} href={`tel:${c.phone}`} style={{ textDecoration: "none" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: C.blueBg, borderRadius: 10, padding: "14px 18px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: C.blueBg, borderRadius: 16, padding: "14px 18px" }}>
                     <div>
                       <div style={{ fontFamily: BODY, fontSize: 14.5, fontWeight: 600, color: C.ink }}>{c.label}</div>
                       <div style={{ fontFamily: LABEL, fontSize: 13, color: C.blueDk, marginTop: 2 }}>{c.phone.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3")}</div>
@@ -980,6 +1232,12 @@ export default function MamaShepherd() {
       <TopBar go={go} />
 
       <div ref={scroller} style={{ flex: 1, overflowY: "auto" }}>
+        {/* prototype flag — soften/remove before going live */}
+        <div style={{ background: C.amberBg, borderBottom: `1px solid #E8D9B8`, textAlign: "center", padding: "7px 16px" }}>
+          <span style={{ fontFamily: LABEL, fontSize: 11.5, color: "#6E5212", letterSpacing: 0.3 }}>
+            Still being reviewed before launch
+          </span>
+        </div>
 
         {route === "home"    && <Home go={go} setBand={setBand} />}
         {route === "explore" && <Explore go={go} band={band} setBand={setBand} />}
@@ -988,19 +1246,22 @@ export default function MamaShepherd() {
         {route.startsWith("topic:") && <Topic topicId={route.split(":")[1]} go={go} />}
 
         <footer style={{ borderTop: `1px solid ${C.border}`, padding: "32px 24px 36px", textAlign: "center" }}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 500, color: C.ink3, marginBottom: 14 }}>Mama Shepherd</div>
+          <div style={{ marginBottom: 14 }}><Wordmark size={16} /></div>
           <P muted style={{ fontSize: 12.5, maxWidth: 460, margin: "0 auto 16px", color: C.ink4, lineHeight: 1.7 }}>
-            A ministry of Shepherd of the Hill, Flagstaff AZ.<br />
+            A ministry of <span style={{ color: C.teal, fontWeight: 500 }}>Shepherd</span> of the Hill, Flagstaff AZ.<br />
             This app shares information. It is not medical advice.<br />
             For a medical emergency, call 911.
           </P>
-          <P muted style={{ fontSize: 12.5, maxWidth: 460, margin: "0 auto 16px", color: C.ink4, lineHeight: 1.7 }}>
-            A companion to <a href="https://ilovemoe.com" target="_blank" rel="noreferrer" style={{ color: MOEX_PURPLE, textDecoration: "none", fontWeight: 600 }}>MOEx</a>, for families a little further down the trail.
-          </P>
           <div style={{ borderTop: `1px solid ${C.border}`, maxWidth: 280, margin: "0 auto", paddingTop: 16 }}>
-            <div style={{ fontFamily: BODY, fontSize: 13, color: C.ink3 }}>
+            <div style={{ fontFamily: BODY, fontSize: 13, color: C.ink3, marginBottom: 6 }}>
               Made with <span style={{ color: "#C0645A" }}>&#9829;</span> in Flagstaff
             </div>
+            <a href="https://www.sothflagstaff.org/WP/" target="_blank" rel="noreferrer" style={{
+              fontFamily: LABEL, fontSize: 11.5, fontWeight: 600, letterSpacing: 0.5,
+              color: C.ink4, textDecoration: "none",
+            }}>
+              Shepherd of the Hill · Flagstaff
+            </a>
           </div>
         </footer>
       </div>
