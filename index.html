@@ -2819,6 +2819,40 @@ function Topic({
     }
   }, /*#__PURE__*/React.createElement(SafetyLine, null, t.safetyTop)))), /*#__PURE__*/React.createElement(Section, {
     style: {
+      paddingTop: 24,
+      paddingBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement(Reveal, {
+    delay: 0.12
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      flexWrap: "wrap"
+    }
+  }, [{ id: "ms-know", label: "What to know" }, { id: "ms-experts", label: "From the experts" }, { id: "ms-local", label: t.resCat + " help" }].map(function (s) {
+    return /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      key: s.id,
+      onClick: function () {
+        var el = document.getElementById(s.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      },
+      style: {
+        background: C.blueBg,
+        border: "1px solid " + C.border,
+        borderRadius: 999,
+        padding: "8px 16px",
+        fontFamily: LABEL,
+        fontSize: 13,
+        fontWeight: 600,
+        color: C.blueDk,
+        cursor: "pointer",
+        letterSpacing: 0.2
+      }
+    }, s.label);
+  })))), /*#__PURE__*/React.createElement(Section, {
+    style: {
       paddingTop: 28,
       paddingBottom: 8
     }
@@ -3278,73 +3312,6 @@ function Support({
 
 // =========================================================================
 // APP
-// =========================================================================
-// Sticky quick-nav. After each route change it scans the scroll area for the
-// page's section headings (h2) and renders a chip per section. Auto-adapts to
-// any page; hides itself when there are fewer than two sections (home, short
-// pages) so it never adds clutter where it isn't useful.
-function JumpBar({
-  scroller,
-  route
-}) {
-  const [items, setItems] = useState([]);
-  useEffect(() => {
-    const el = scroller.current;
-    if (!el) return;
-    var tid = requestAnimationFrame(function () {
-      var heads = Array.prototype.slice.call(el.querySelectorAll('h2[id^="ms-"]'));
-      var next = heads.map(function (h) {
-        return { id: h.getAttribute("id"), label: (h.textContent || "").trim() };
-      }).filter(function (x) { return x.label.length > 0; });
-      setItems(next.length >= 2 ? next : []);
-    });
-    return function () { cancelAnimationFrame(tid); };
-  }, [route, scroller]);
-  if (items.length === 0) return null;
-  var jump = function (targetId) {
-    var el = document.getElementById(targetId);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "sticky",
-      top: 0,
-      zIndex: 35,
-      background: C.card,
-      borderBottom: `1px solid ${C.border}`,
-      pointerEvents: "auto"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth: 720,
-      margin: "0 auto",
-      padding: "10px 16px",
-      display: "flex",
-      gap: 8,
-      overflowX: "auto",
-      touchAction: "pan-x",
-      WebkitOverflowScrolling: "touch"
-    }
-  }, items.map(it => /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    key: it.id,
-    onClick: function () { jump(it.id); },
-    style: {
-      flex: "0 0 auto",
-      background: C.blueBg,
-      border: `1px solid ${C.border}`,
-      borderRadius: 999,
-      padding: "7px 15px",
-      fontFamily: LABEL,
-      fontSize: 12.5,
-      fontWeight: 600,
-      color: C.blueDk,
-      whiteSpace: "nowrap",
-      cursor: "pointer",
-      letterSpacing: 0.2
-    }
-  }, it.label))));
-}
 function MamaShepherd() {
   const [route, setRoute] = useState("home"); // "home" | "explore" | "local" | "support" | "topic:feeding"
   const [band, setBand] = useState("0_2");
@@ -3384,10 +3351,7 @@ function MamaShepherd() {
       flex: 1,
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement(JumpBar, {
-    scroller: scroller,
-    route: route
-  }), route === "home" && /*#__PURE__*/React.createElement(Home, {
+  }, route === "home" && /*#__PURE__*/React.createElement(Home, {
     go: go,
     setBand: setBand
   }), route === "explore" && /*#__PURE__*/React.createElement(Explore, {
