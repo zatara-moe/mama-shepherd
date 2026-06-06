@@ -256,7 +256,7 @@ const TOPICS = {
     safety: "Call your pediatrician if baby has fewer than 6 wet diapers a day, will not wake to feed, or seems to be losing weight.",
     verse: {
       label: "For the night feeds",
-      ref: "Isaiah 40:11",
+      cite: "Isaiah 40:11",
       text: "He gently leads those that have young."
     },
     resCat: "Feeding",
@@ -308,7 +308,7 @@ const TOPICS = {
     safety: "Babies should always sleep alone, on their back, in a bare crib or bassinet. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is hard to wake, will not feed, or seems unusually drowsy.",
     verse: {
       label: "For the long nights",
-      ref: "Psalm 4:8",
+      cite: "Psalm 4:8",
       text: "In peace I will lie down and sleep."
     },
     resCat: "Groups & classes",
@@ -356,7 +356,7 @@ const TOPICS = {
     safety: "Some symptoms need care right away. Call your doctor now, or go to the ER, if you soak more than one pad an hour, pass clots bigger than a golf ball, have a fever, a bad headache that will not go away, changes in your vision, trouble breathing, chest pain, or swelling and pain in one leg. Always mention you gave birth recently. Trust your gut: if something feels wrong, get help.",
     verse: {
       label: "While you heal",
-      ref: "Psalm 147:3",
+      cite: "Psalm 147:3",
       text: "He heals the brokenhearted and binds up their wounds."
     },
     resCat: "Mental health",
@@ -466,7 +466,7 @@ const SUPPORT = {
     phone: "8884346667"
   }],
   verse: {
-    ref: "Psalm 34:18",
+    cite: "Psalm 34:18",
     text: "The Lord is near to the brokenhearted."
   },
   resCat: "Mental health",
@@ -1249,7 +1249,7 @@ function ResourceCard({
 }
 function Verse({
   label,
-  ref: vref,
+  cite: vref,
   text
 }) {
   return /*#__PURE__*/React.createElement("div", {
@@ -1751,13 +1751,13 @@ function Home({
   // Verse rotates gently with the time of day
   const verse = hour < 12 ? {
     text: "He gently leads those that have young.",
-    ref: "Isaiah 40:11"
+    cite: "Isaiah 40:11"
   } : hour < 17 ? {
     text: "The Lord is your keeper.",
-    ref: "Psalm 121:5"
+    cite: "Psalm 121:5"
   } : {
     text: "In peace I will lie down and sleep.",
-    ref: "Psalm 4:8"
+    cite: "Psalm 4:8"
   };
   const paths = [{
     icon: "droplet",
@@ -1953,7 +1953,7 @@ function Home({
       color: C.ink4,
       marginTop: 6
     }
-  }, verse.ref)))), /*#__PURE__*/React.createElement(Section, {
+  }, verse.cite)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 32,
       paddingBottom: 8
