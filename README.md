@@ -26,7 +26,7 @@ Replace `index.html` with a new version and commit the change. Vercel updates th
 
 ## A note on the address
 
-The meta tags and sitemap currently use `https://mamashepherd.org` as a placeholder. If the final web address is different, update it in `index.html` (the lines with `og:url`, `og:image`, and `canonical`), in `robots.txt`, and in `sitemap.xml`.
+The meta tags, sitemap, and robots.txt use `https://mamashepherd.com`. If the address ever changes, update it in `index.html` (the `og:url`, `og:image`, `twitter:image`, and `canonical` lines), `robots.txt`, and `sitemap.xml`.
 
 ## Important
 
