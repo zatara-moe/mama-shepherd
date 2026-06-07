@@ -1,12 +1,8 @@
 <!DOCTYPE html>
-<!-- build: 2026-06-05-inline-jumplinks-v1 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
 
   <title>Mama Shepherd</title>
   <meta name="description" content="A gentle place for new mothers in Flagstaff to find help, and to feel a little less alone in the early days. A ministry of Shepherd of the Hill." />
@@ -42,113 +38,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ── Design tokens ──────────────────────────────────────────────── */
-    :root {
-      --blue: #5783A8; --blue-bg: #EEF2F6; --blue-dk: #476D8E;
-      --plum: #736FA8; --plum-bg: #F0EEF5;
-      --teal: #4F8A8A; --teal-bg: #EDF3F3;
-      --bg: #F1ECE3; --card: #FBFAF6;
-      --ink: #2C2824; --ink2: #5A534A; --ink3: #7A746C; --ink4: #9E988F;
-      --border: #E6E1D8; --border-str: #D4CFC6;
-      --r-card: 18px; --r-compact: 16px; --r-icon: 14px; --r-pill: 999px;
-      --shadow: 0 2px 10px rgba(44,40,36,0.04);
-      --shadow-hover: 0 8px 24px rgba(44,40,36,0.07);
-    }
-
-    /* ── Reset ───────────────────────────────────────────────────────── */
-    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); }
+    html, body { margin: 0; padding: 0; height: 100%; background: #F1ECE3; }
     #root { height: 100%; }
-    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    #fallback { font-family: system-ui, sans-serif; color: var(--ink2); text-align: center; padding: 48px 24px; line-height: 1.6; }
+    * { -webkit-tap-highlight-color: transparent; }
+    #fallback { font-family: system-ui, sans-serif; color: #5A534A; text-align: center; padding: 48px 24px; line-height: 1.6; }
     noscript { display: block; }
-
-    /* ── Interactive card (.ms-card) ─────────────────────────────────── */
-    .ms-card {
-      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1),
-                  box-shadow 0.25s cubic-bezier(0.22,1,0.36,1),
-                  border-color 0.25s ease;
-    }
-    @media (hover: hover) {
-      .ms-card:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: var(--shadow-hover) !important;
-        border-color: var(--border-str) !important;
-      }
-    }
-    .ms-card:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
-    }
-    .ms-card:active {
-      transform: translateY(0) !important;
-      box-shadow: var(--shadow) !important;
-      transition-duration: 0.08s;
-    }
-
-    /* ── Button (.ms-btn) ────────────────────────────────────────────── */
-    .ms-btn {
-      transition: background 0.2s, transform 0.1s;
-    }
-    @media (hover: hover) {
-      .ms-btn:hover { background: var(--blue-dk) !important; }
-      .ms-btn--secondary:hover { background: var(--card) !important; }
-    }
-    .ms-btn:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
-    }
-    .ms-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* ── Band grid button ────────────────────────────────────────────── */
-    .ms-band {
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    @media (hover: hover) {
-      .ms-band:hover {
-        border-color: var(--blue) !important;
-        box-shadow: var(--shadow);
-      }
-    }
-    .ms-band:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
-    }
-
-    /* ── Filter pill ──────────────────────────────────────────────────── */
-    .ms-pill { transition: all 0.2s; }
-    .ms-pill:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
-    }
-
-    /* ── Nav tab ──────────────────────────────────────────────────────── */
-    .ms-nav:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: -2px;
-      border-radius: 4px;
-    }
-
-    /* ── Reduced motion ──────────────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ── Responsive ──────────────────────────────────────────────────── */
-    @media (max-width: 480px) {
-      .ms-section-pad { padding-left: 18px !important; padding-right: 18px !important; }
-    }
   </style>
 </head>
 <body>
-  <div id="root"><div id="fallback">Loading…</div></div>
+  <div id="root"><div id="fallback">Loading\u2026</div></div>
 
   <noscript>
     <div id="fallback">
@@ -170,14 +71,6 @@
     if (!window.React || !window.ReactDOM) { setTimeout(boot, 30); return; }
     var React = window.React, ReactDOM = window.ReactDOM;
     var useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
-    // Strip the reserved "ref" key from a verse data object so React never
-    // treats a scripture citation as a component ref (which throws and blanks
-    // the page). Maps it to "cite" instead. Safe to call on any verse object.
-    function verseProps(v) {
-      v = v || {};
-      var out = { label: v.label, text: v.text, cite: v.cite != null ? v.cite : v.ref };
-      return out;
-    }
 // =========================================================================
 // Mama Shepherd — v1 "Pathways spine" edition
 //
@@ -256,7 +149,6 @@ function Reveal({
     style: {
       opacity: visible ? 1 : 0,
       transform: visible ? "translateY(0)" : "translateY(20px)",
-      pointerEvents: visible ? "auto" : "none",
       transition: `opacity .7s cubic-bezier(.22,1,.36,1) ${delay}s, transform .7s cubic-bezier(.22,1,.36,1) ${delay}s`,
       ...style
     }
@@ -283,22 +175,22 @@ const BANDS = [{
   id: "2_4",
   short: "2 to 4 months",
   full: "2 to 4 months",
-  note: ""
+  note: "Settling in"
 }, {
   id: "4_6",
   short: "4 to 6 months",
   full: "4 to 6 months",
-  note: ""
+  note: "Finding a rhythm"
 }, {
   id: "6_9",
   short: "6 to 9 months",
   full: "6 to 9 months",
-  note: ""
+  note: "On the move"
 }, {
   id: "9_12",
   short: "9 to 12 months",
   full: "9 to 12 months",
-  note: ""
+  note: "Almost one"
 }];
 const TOPICS = {
   feeding: {
@@ -307,10 +199,10 @@ const TOPICS = {
     ink: C.blue,
     kicker: "0 to 2 months",
     title: "Feeding your baby",
-    reassure: "However you feed your baby, breast or bottle or both, you are feeding them well. The early weeks are tiring and loud. That is normal. It is not a sign you are failing.",
+    reassure: "However you feed your baby, breast or bottle or both, you are feeding them well. The early weeks are tiring and loud. That is normal. You are doing right by your baby.",
     know: [{
       h: "Newborns eat every 2 to 3 hours",
-      b: "Watch for early hunger cues: hands to the mouth, rooting, lip-smacking. Crying is a late sign. You do not have to wait for it."
+      b: "Watch for early hunger cues: hands to the mouth, rooting, lip-smacking. Crying is a late sign, so you can offer a feed before it gets there."
     }, {
       h: "Wet diapers tell you it is working",
       b: "By day 5, expect 6 or more wet diapers a day. Steady weight gain at checkups is the other sign things are going well."
@@ -340,7 +232,7 @@ const TOPICS = {
     safety: "Call your pediatrician if baby has fewer than 6 wet diapers a day, will not wake to feed, or seems to be losing weight.",
     verse: {
       label: "For the night feeds",
-      cite: "Isaiah 40:11",
+      ref: "Isaiah 40:11",
       text: "He gently leads those that have young."
     },
     resCat: "Feeding",
@@ -366,7 +258,7 @@ const TOPICS = {
     ink: C.plum,
     kicker: "0 to 2 months",
     title: "Sleep in the early weeks",
-    reassure: "If you are awake again at 3 a.m., you are not doing anything wrong. Newborns wake often because their tummies are small and they grow fast. Waking through the night is what babies this age are supposed to do.",
+    reassure: "If you are awake again at 3 a.m., take heart: this is just what these early nights look like. Newborns wake often because their tummies are small and they grow fast. Waking through the night is just what babies this age do.",
     know: [{
       h: "Newborns sleep a lot, in short pieces",
       b: "Most newborns sleep 14 to 17 hours across a whole day, but only 30 minutes to 3 hours at a time. The long stretches come later, usually not before about 3 months."
@@ -402,7 +294,7 @@ const TOPICS = {
     safety: "Babies should always sleep alone, on their back, in a bare crib or bassinet. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is hard to wake, will not feed, or seems unusually drowsy.",
     verse: {
       label: "For the long nights",
-      cite: "Psalm 4:8",
+      ref: "Psalm 4:8",
       text: "In peace I will lie down and sleep."
     },
     resCat: "Groups & classes",
@@ -428,7 +320,7 @@ const TOPICS = {
     ink: C.teal,
     kicker: "0 to 2 months",
     title: "Your body after birth",
-    reassure: "A baby was just born, and so was a healing body. Whether you delivered vaginally or by cesarean, recovery takes weeks, not days. Going slowly is not falling behind. It is exactly what your body needs.",
+    reassure: "A baby was just born, and so was a healing body. Whether you delivered vaginally or by cesarean, recovery takes weeks, not days. Going slowly is exactly what your body needs.",
     know: [{
       h: "Bleeding is normal, and it changes",
       b: "Bleeding called lochia is heaviest the first few days, then fades from red to pink to brown to a creamy color over about 4 to 6 weeks. It can last up to 8 weeks. Use pads, not tampons, while you heal."
@@ -460,7 +352,7 @@ const TOPICS = {
     safety: "Some symptoms need care right away. Call your doctor now, or go to the ER, if you soak more than one pad an hour, pass clots bigger than a golf ball, have a fever, a bad headache that will not go away, changes in your vision, trouble breathing, chest pain, or swelling and pain in one leg. Always mention you gave birth recently. Trust your gut: if something feels wrong, get help.",
     verse: {
       label: "While you heal",
-      cite: "Psalm 147:3",
+      ref: "Psalm 147:3",
       text: "He heals the brokenhearted and binds up their wounds."
     },
     resCat: "Mental health",
@@ -470,7 +362,7 @@ const TOPICS = {
       button: "Ask the care group for help"
     },
     next: {
-      note: "Healing is slow, and that is the point, not a problem. When you are ready, the local listings here can connect you with people nearby. And if your mind has felt heavy too, there is a page for that. For now, rest counts as doing something.",
+      note: "Healing is slow, and slow is how it is meant to go. When you are ready, the local listings here can connect you with people nearby. And if your mind has felt heavy too, there is a page for that. For now, rest counts as doing something.",
       paths: [{
         label: "Find support near you",
         go: "dir:Mental health"
@@ -486,7 +378,7 @@ const TOPICS = {
     ink: C.teal,
     kicker: "Before baby",
     title: "Getting ready at home",
-    reassure: "You do not need everything the lists tell you to buy. A baby needs a safe place to sleep, a way to ride home, food, diapers, and you. The rest you can sort out as you go. If your house is not picture-perfect when baby comes, that is alright. Babies do not notice.",
+    reassure: "A baby needs far less than the lists suggest: a safe place to sleep, a way to ride home, food, diapers, and you. The rest you can sort out as you go. Your home can be a mess the day baby comes, and that is perfectly fine. Babies only need you.",
     know: [{
       h: "A safe sleep space comes first",
       b: "Have one spot ready before baby arrives: a crib, bassinet, or play yard with a firm, flat mattress and a fitted sheet, and nothing else inside. No pillows, blankets, bumpers, or toys. This is the one setup worth getting right ahead of time."
@@ -518,7 +410,7 @@ const TOPICS = {
     safety: "Set up the car seat and a safe sleep space before baby comes home. A rear-facing seat goes in the back, never in front of an active airbag. The sleep space stays bare: firm flat mattress, fitted sheet, nothing else.",
     verse: {
       label: "While you wait",
-      cite: "Psalm 139:13",
+      ref: "Psalm 139:13",
       text: "You knit me together in my mother's womb."
     },
     resCat: "Birth & prenatal",
@@ -544,7 +436,7 @@ const TOPICS = {
     ink: C.blue,
     kicker: "0 to 2 months",
     title: "Is this normal?",
-    reassure: "If you are here because something worried you, that instinct is a good one, not a silly one. Here is the reassuring part: most of what a newborn does looks strange and turns out to be nothing. The hiccups, sneezes, spit-up, squeaks, blotchy skin, the eyes that cross for a second. When you are not sure, asking is never overreacting. That is what your pediatrician is there for.",
+    reassure: "If you are here because something worried you, that instinct is a good one to trust. Here is the reassuring part: most of what a newborn does looks strange and turns out to be nothing. The hiccups, sneezes, spit-up, squeaks, blotchy skin, the eyes that cross for a second. When you are not sure, asking is always the right call. That is what your pediatrician is there for.",
     know: [{
       h: "Spit-up, hiccups, and sneezes are usually fine",
       b: "Most babies spit up, hiccup often, and sneeze to clear their tiny noses. As long as baby is feeding, having wet diapers, and gaining weight, these are normal. Spit-up that shoots out forcefully every feed, or a baby who seems in pain, is worth a call."
@@ -577,13 +469,13 @@ const TOPICS = {
     safetyTop: "Most of the time, none of this applies, and you can read on with an easy mind. But call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
     verse: {
       label: "When you are worried",
-      cite: "1 Peter 5:7",
+      ref: "1 Peter 5:7",
       text: "Cast all your anxiety on him because he cares for you."
     },
     resCat: "Doctors",
     church: {
       head: "From your church family",
-      body: "The worry of these early weeks is real, and you do not have to sit with it alone. Shepherd of the Hill can connect you with mothers who remember exactly how this feels.",
+      body: "The worry of these early weeks is real, and there are people ready to share it with you. Shepherd of the Hill can connect you with mothers who remember exactly how this feels.",
       button: "Ask to be paired with a mentor mom"
     },
     next: {
@@ -597,16 +489,481 @@ const TOPICS = {
       }]
     }
   },
+  mentalHealth02: {
+    band: "0_2",
+    tint: C.plumBg,
+    ink: C.plum,
+    kicker: "0 to 2 months",
+    title: "How are you doing?",
+    reassure: "Maybe you love the baby and still cry in the shower. Maybe a thought flashed through your mind that scared you, and you have not said it out loud to anyone. Most mothers have some version of this in the early weeks. You can love your baby with your whole heart and still feel this. It means you are a person whose body and whole life changed at once.",
+    know: [{
+      h: "The baby blues are common, and they lift",
+      b: "For the first couple of weeks, tears that come from nowhere, moods that swing, feeling raw and weepy. Most new mothers feel some of this, and it usually eases by about two weeks. If it does not lift, or it sinks deeper, that is worth a call."
+    }, {
+      h: "It does not always look like sadness",
+      b: "Depression and anxiety after birth can show up as anger, numbness, racing worry, a pounding need to check on the baby, or trouble sleeping even when the baby finally sleeps. Struggling wears many faces, and tears are only one of them."
+    }, {
+      h: "Scary thoughts are more common than anyone admits",
+      b: "A sudden image of dropping the baby, or a what-if that horrifies you. For most mothers these are intrusive thoughts: unwanted, upsetting, and the opposite of what you want. The horror you feel about the thought is the very sign of how deeply you love your baby. They tend to loosen their grip once you stop facing them alone."
+    }, {
+      h: "Getting help does not mean stopping nursing",
+      b: "Many treatments for depression and anxiety can be used while breastfeeding. You can tend to your own mind and keep feeding your baby, both at once. Your doctor can help you weigh what fits."
+    }, {
+      h: "It can arrive later, or only this time",
+      b: "This can begin any time in the first year, not only the first weeks, and it can happen after one baby and not another. If this birth feels different in a way that worries you, that difference is worth saying out loud to someone."
+    }, {
+      h: "There is a rarer kind that needs help today",
+      b: "Now and then, a mother feels unable to sleep for days, deeply confused, certain of things that are not true, or feels the thoughts as commands. That is a medical emergency, and like any emergency it is treatable. The note below has the numbers to call right away."
+    }],
+    knowSource: "AAP HealthyChildren.org and Postpartum Support International",
+    outlinks: [{
+      title: "Depression during and after pregnancy: you are not alone",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx"
+    }, {
+      title: "Talking postpartum depression: short videos from real mothers",
+      source: "Office on Women's Health",
+      url: "https://www.womenshealth.gov/TalkingPPD"
+    }, {
+      title: "Free helpline, online support groups, and a provider directory",
+      source: "Postpartum Support International",
+      url: "https://postpartum.net/get-help/"
+    }, {
+      title: "Connect by PSI: a free app with support and crisis numbers in one tap",
+      source: "Postpartum Support International",
+      url: "https://postpartum.net/get-help/connect-by-psi/"
+    }, {
+      title: "Mom and Mind: a gentle podcast on maternal mental health",
+      source: "Dr. Katayune Kaeni, PMH-C",
+      url: "https://www.momandmind.com/"
+    }, {
+      title: "The Speak the Secret project, for the thoughts moms keep hidden",
+      source: "The Postpartum Stress Center, Instagram @postpartumstress",
+      url: "https://www.instagram.com/postpartumstress/"
+    }, {
+      title: "Good Moms Have Scary Thoughts (illustrated guide)",
+      source: "Karen Kleiman and Molly McIntyre. Ask for it free at Flagstaff City-Coconino County Public Library",
+      url: "https://www.postpartumstress.com/books"
+    }, {
+      title: "Postpartum depression and breastfeeding: you can do both",
+      source: "HealthyChildren.org (AAP)",
+      url: "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Postpartum-Depression-Breastfeeding.aspx"
+    }],
+    safety: "Call your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262 (free, day or night), if low mood, anxiety, or scary thoughts last more than two weeks, get worse, or make it hard to care for yourself or the baby. Some signs need help the same day: not sleeping at all for several days, seeing or hearing things others do not, believing things that are not true, thoughts that feel like commands, or any thought of harming yourself or the baby. For those, call or text 988, or call the Flagstaff Guidance Center crisis line at 877-756-4090, or go to the emergency room. The people who answer these lines hear from new mothers every day and are trained for exactly this.",
+    verse: {
+      label: "For the thoughts you have not said out loud",
+      ref: "Psalm 139:12",
+      text: "Even the darkness is not dark to you; the night shines like the day."
+    },
+    resCat: "Mental health",
+    church: {
+      head: "From your church family",
+      body: "Shepherd of the Hill can quietly connect you with a mother who has come through postpartum depression herself, or arrange a few simple meals left at your door while you find your feet again.",
+      button: "Ask about postpartum support"
+    },
+    next: {
+      note: "If reading this stirred something up, the support page holds the lines that answer day or night, and the listings here can point you to people nearby. And if your body has felt as worn as your mind, there is a page for that too.",
+      paths: [{
+        label: "Find support near you",
+        go: "dir:Mental health"
+      }, {
+        label: "Your body after birth",
+        go: "recovery"
+      }]
+    }
+  },
+  findingYourPeople: {
+    band: "2_4",
+    tint: C.tealBg,
+    ink: C.teal,
+    kicker: "For you",
+    title: "Finding your people",
+    reassure: "You can be holding the baby you wanted, in a house full of noise, and still feel more alone than you ever have. The long afternoons go quiet in a way that aches. Close to half of new mothers feel this, often. The loneliness is about the world we mother in now, and you are doing this just fine. The old way of mothering, inside a circle of other women, mostly disappeared, and no one warned you that you would have to go looking for your people on purpose.",
+    know: [{
+      h: "The village does not come built in",
+      b: "For most of history, mothers raised babies inside a busy circle of other women. That circle is mostly gone now, and finding it again takes deliberate effort. Having to go looking is simply the water we all swim in now."
+    }, {
+      h: "This is worth taking seriously",
+      b: "Isolation is one of the strongest risk factors for postpartum depression and anxiety. Tending your connections is part of staying well, for you and for the baby."
+    }, {
+      h: "Start smaller than you think",
+      b: "Start as small as you like. A library lap-time, a stroller walk, one text to someone whose number you already have. Showing up once, even quietly, even leaving early, is the whole thing."
+    }, {
+      h: "Some old friendships will change",
+      b: "Friends on different paths may not understand the new shape of your days. Some will fade and some will deepen, and both are part of this. You are allowed to grieve the ones that drift without it meaning you failed them."
+    }, {
+      h: "Flagstaff has more doors than it looks",
+      b: "The library runs free baby lap-time and family storytime. MomCo, the group once called MOPS, meets at local churches with childcare. Parents as Teachers, Healthy Families, and the Flagstaff Mom Collective all gather mothers in exactly your season. The listings below have the days and numbers."
+    }, {
+      h: "On a housebound day, a screen is still a hand",
+      b: "When you cannot get out, an online group or an app like Peanut can be a real thread to other mothers. It counts, fully. Some weeks it is the thing that holds you."
+    }],
+    knowSource: "Postpartum Support International and perinatal mental health research",
+    outlinks: [{
+      title: "Free online support groups, led by trained facilitators",
+      source: "Postpartum Support International",
+      url: "https://postpartum.net/get-help/"
+    }, {
+      title: "Peanut: an app for meeting local mom friends (free)",
+      source: "Peanut",
+      url: "https://play.google.com/store/apps/details?id=com.teampeanut.peanut"
+    }, {
+      title: "Flagstaff Mom Collective: local guides, events, and a community of moms",
+      source: "Flagstaff Mom Collective",
+      url: "https://flagstaffmom.com/"
+    }],
+    safety: "Loneliness that lifts when you connect is normal. But if the low feeling does not move even on a good day, if things you used to enjoy have gone flat, or if you find yourself pulling away from everyone on purpose for more than two weeks, that can be depression rather than isolation. Call your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262. The how-are-you-doing page has the local mental-health listings too.",
+    verse: {
+      label: "For the lonely afternoons",
+      ref: "Psalm 68:6",
+      text: "God sets the lonely in families."
+    },
+    resCat: "Groups & classes",
+    church: {
+      head: "From your church family",
+      body: "Shepherd of the Hill has a gathering for mothers where you can show up without explaining yourself, baby in tow, and leave whenever you need to.",
+      button: "Find the mothers' gathering"
+    },
+    next: {
+      note: "If the loneliness sits next to a feeling of having lost yourself, the link between them is real. The listings here hold the local groups, and the how-are-you-doing page is always one tap away.",
+      paths: [{
+        label: "Find groups near you",
+        go: "dir:Groups & classes"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  yourIdentity: {
+    band: "2_4",
+    tint: C.plumBg,
+    ink: C.plum,
+    kicker: "For you",
+    title: "Your identity",
+    reassure: "You keep waiting to feel like yourself again, and quietly you have started to wonder if she is gone for good. You can love the baby and miss your old life at the very same time, and both are allowed. There is a name for this, and a shape to it. The shift into motherhood is its own developmental season, as real as adolescence, and like adolescence it is awkward and slow and eventually settles. You are still you, and you are becoming someone more.",
+    know: [{
+      h: "There is a word for this: matrescence",
+      b: "Matrescence is the transition into motherhood, and it works like adolescence. Body, hormones, relationships, and sense of self all shift at once. Naming it does not fix it, but it can loosen the grip of feeling like the only one it happened to."
+    }, {
+      h: "Two true things at once",
+      b: "Adoring your baby and grieving your freedom can live side by side. Feeling both is part of being a loving mother. Dr. Alexandra Sacks, who popularized the term, describes it as a push and pull, like a rowboat going forward and back. The pull backward is simply human."
+    }, {
+      h: "This is not the same as depression",
+      b: "Many mothers who feel unmoored do not have postpartum depression. Matrescence is a transition that talking and time tend to ease. Depression tends to flatten everything and stay. If the low feeling does not move, the how-are-you-doing page is there. But feeling in-between is not, by itself, an illness."
+    }, {
+      h: "Mom brain is a feature, not a fault",
+      b: "Your brain physically rewires in pregnancy and early motherhood, sharpening how attuned you are to the baby. The forgetfulness and fog are part of that remodeling, and they settle."
+    }, {
+      h: "You are not losing her, you are adding to her",
+      b: "The person you were is still here, folded into someone larger. The parts of your old life that matter most tend to come back, often in new shapes. Keeping one small thread that is yours, a walk, a book, a friend, is how you stay whole."
+    }, {
+      h: "Caring for yourself is part of mothering",
+      b: "A mother who has one hour, one friend, or one thing that is hers usually has more to give, not less. If guilt makes that hard to believe, you are in good company, and it is still true."
+    }],
+    knowSource: "Alexandra Sacks, MD, and matrescence research",
+    outlinks: [{
+      title: "The ambivalence of new motherhood: loving your baby and missing your old life",
+      source: "Alexandra Sacks, MD, for TED",
+      url: "https://ideas.ted.com/i-love-my-baby-but-sometimes-i-wish-i-had-my-own-life-back-the-ambivalence-of-new-motherhood/"
+    }, {
+      title: "Matrescence: the name for the becoming-a-mother transition",
+      source: "The Conversation",
+      url: "https://theconversation.com/its-hard-to-describe-what-it-feels-like-to-become-a-mum-but-it-has-a-name-matrescence-267108"
+    }, {
+      title: "What No One Tells You: a guide to the emotions of new motherhood (book)",
+      source: "Alexandra Sacks and Catherine Birndorf, Simon & Schuster. Ask for it free at Flagstaff City-Coconino County Public Library",
+      url: "https://www.simonandschuster.com/books/What-No-One-Tells-You/Alexandra-Sacks/9781501112560"
+    }, {
+      title: "Her TED talk, the Motherhood Sessions podcast, and her essays in one place",
+      source: "alexandrasacksmd.com",
+      url: "https://www.alexandrasacksmd.com/"
+    }],
+    safety: "Feeling unmoored, ambivalent, or not-yourself is part of this season, and it usually eases as you talk about it and time passes. But if the low feeling does not lift even on a good day, if you cannot feel pleasure in anything, if you are pulling away from everyone, or if you have any thought of harming yourself or the baby, that is past matrescence and worth a call. Reach your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262. The how-are-you-doing page has more.",
+    verse: {
+      label: "For when you cannot find yourself",
+      ref: "Isaiah 43:1",
+      text: "I have called you by name; you are mine."
+    },
+    resCat: "Groups & classes",
+    church: {
+      head: "From your church family",
+      body: "Shepherd of the Hill has a women's circle that is not about the baby at all, a place to be known as yourself for an hour. Ask whether childcare is on offer so you can actually go.",
+      button: "Ask about the women's circle"
+    },
+    next: {
+      note: "Identity and loneliness travel together, so finding your people is a natural next step. And if the not-yourself feeling has tipped into something heavier, the how-are-you-doing page is one tap away.",
+      paths: [{
+        label: "Finding your people",
+        go: "findingYourPeople"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  moneyLoad: {
+    band: "2_4",
+    tint: C.blueBg,
+    ink: C.blue,
+    kicker: "For you",
+    title: "Money and the mental load",
+    reassure: "You are the one who knows when the diapers run low, when the next appointment is, and what is left in the account after rent. You carry a running list in your head that never fully closes, and the math underneath it rarely adds up the way you hoped. Both of those are real weights, and both are mostly invisible. Being tired in a way that sleep does not fix often has more to do with this than anyone says out loud.",
+    know: [{
+      h: "The load you carry has a name",
+      b: "Being the one who tracks everything, the appointments, the supplies, the small decisions, is real labor even though no one can see it. You are not disorganized or ungrateful. You are running a second full-time job in the background. Naming it is the first step to sharing it."
+    }, {
+      h: "You may qualify for more than you think",
+      b: "WIC, AHCCCS health coverage, KidsCare, SNAP, and cash assistance are not only for families in crisis. Many working families qualify and never apply. In Arizona you can apply for several at once through Health-e-Arizona Plus, and one call to 211 can tell you what fits your household."
+    }, {
+      h: "WIC is built for exactly this season",
+      b: "WIC supports pregnant, breastfeeding, and postpartum mothers, and children under five, with food, formula, breastfeeding help, and referrals. Eligibility is based on income alone. The Coconino County office can do it by phone or in person. The listings below have the number."
+    }, {
+      h: "Sharing the load starts with making it visible",
+      b: "If a partner is in the picture, the load tends to rebalance only after the invisible parts are named out loud and written down, not just felt. Eve Rodsky's Fair Play gives a concrete way to do that without it turning into a fight. If you are parenting solo, naming the load still helps you decide what you are allowed to drop."
+    }, {
+      h: "The strain is not only about money",
+      b: "Financial pressure and the mental load feed each other, and both raise the risk of depression and anxiety. Easing the practical weight, even a little, is part of caring for your mind. Asking for help here is strategy, plain and simple."
+    }, {
+      h: "You do not have to figure out the maze alone",
+      b: "The benefit system is genuinely confusing, by design more than by accident. 211 Arizona and the county office exist to walk you through it. You can bring your questions messy and half-formed. That is what they are there for."
+    }],
+    knowSource: "AHCCCS, Coconino County Health and Human Services, and 211 Arizona",
+    outlinks: [{
+      title: "Apply once for AHCCCS health coverage, KidsCare, SNAP, and cash assistance",
+      source: "Health-e-Arizona Plus (State of Arizona)",
+      url: "https://www.healthearizonaplus.gov/"
+    }, {
+      title: "Free help finding any local program by your ZIP code (dial 2-1-1)",
+      source: "211 Arizona",
+      url: "https://211arizona.org/"
+    }, {
+      title: "Fair Play: making the invisible mental load visible and shared",
+      source: "Eve Rodsky. Ask for it free at Flagstaff City-Coconino County Public Library",
+      url: "https://www.goodreads.com/book/show/52530690"
+    }],
+    safety: "If money worries have you skipping meals so the baby can eat, or you are out of formula or food right now, that is something you can solve today: call 211, or reach the Flagstaff Family Food Center in the listings below, and ask about WIC and emergency food. And if the weight has tipped into feeling hopeless, numb, or like the people you love would be better off without you, that is depression speaking, not truth. Call or text the National Maternal Mental Health Hotline at 833-852-6262, or 988. You are worth helping.",
+    verse: {
+      label: "For the weight you carry",
+      ref: "Psalm 55:22",
+      text: "Cast your burden on the Lord, and he will sustain you."
+    },
+    resCat: "Food & money",
+    church: {
+      head: "From your church family",
+      body: "Shepherd of the Hill can sit with you and help sort out which benefits to apply for, and sometimes help with a practical need while you wait for things to come through.",
+      button: "Ask for a hand sorting it out"
+    },
+    next: {
+      note: "The local listings here gather the food, benefits, and emergency help in one place. And if the load is straining things with a partner, that is worth its own care, and the how-are-you-doing page is here whenever you need it.",
+      paths: [{
+        label: "Find local help",
+        go: "dir:Food & money"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  bodyLongArc: {
+    band: "2_4",
+    tint: C.tealBg,
+    ink: C.teal,
+    kicker: "For you",
+    title: "Your body, the long arc",
+    reassure: "Months in, you may catch yourself in the mirror and not quite recognize the body looking back. Softer, scarred, leaking when you sneeze, or just not yours in the old way. The six-week check told you that you were cleared, and somehow that got heard as healed, which is not the same thing. Bodies take far longer than six weeks, and a lot of what feels off is both common and treatable. You are allowed to want to feel at home in your own skin again.",
+    know: [{
+      h: "Cleared is not the same as healed",
+      b: "The six-week visit is one snapshot. Tissues, core, and pelvic floor keep recovering for many months, sometimes a year or more. If something still hurts or feels wrong well past six weeks, that is worth raising, not pushing through."
+    }, {
+      h: "Leaking and painful sex are common, not your new normal",
+      b: "Bladder leaks, a feeling of heaviness or pressure, and pain during sex are common after birth, and they are also treatable. Pelvic floor physical therapy helps, often a great deal, even months or years later. You can ask your provider about it directly. The links below help you find a therapist near you."
+    }, {
+      h: "If your belly still domes or looks pregnant",
+      b: "The abdominal muscles separate in nearly every pregnancy, and for many they knit back together over months. If you see a ridge or doming when you sit up, that is diastasis recti. It is common and harmless, and pelvic floor PT can help it close. Go easy on hard crunches and twisting until then."
+    }, {
+      h: "The hair, the dryness, the missing libido",
+      b: "Around three to five months, many mothers lose hair in handfuls. Estrogen drops, especially while breastfeeding, which can bring vaginal dryness and a libido gone quiet. These are hormonal, they are usually temporary, and they pass."
+    }, {
+      h: "When the exhaustion is medical, not just newborn life",
+      b: "Bone-deep fatigue, hair loss, feeling cold, low mood, or a racing heart can point to thyroid trouble or anemia, both common after birth and both easy to test. If rest does not touch the tiredness, ask for bloodwork. You deserve more than being told it is just motherhood."
+    }, {
+      h: "Making peace with a body that changed",
+      b: "The goal is feeling strong and at home in the body you have now. Try to be as gentle with it as you would be with a friend who had just been through what you have. Slow counts. Showing up counts."
+    }],
+    knowSource: "ACOG and APTA Pelvic Health",
+    outlinks: [{
+      title: "Exercise after pregnancy: when it is safe and how to begin",
+      source: "ACOG",
+      url: "https://www.acog.org/womens-health/faqs/exercise-after-pregnancy"
+    }, {
+      title: "Find a pelvic floor physical therapist near you",
+      source: "APTA Pelvic Health PT Locator",
+      url: "https://www.aptapelvichealth.org/ptlocator"
+    }, {
+      title: "Diastasis recti: what it is and how therapy helps it close",
+      source: "University of Utah Health",
+      url: "https://healthcare.utah.edu/womens-health/postpartum/pelvic-floor-disorders/diastasis-recti"
+    }],
+    safety: "Some symptoms need a call, not a wait: bleeding that soaks a pad an hour, a fever, a hot or painful spot in your breast or leg, a cesarean or tear scar that reopens or oozes, or a feeling that something is falling or bulging out of you, which can be a sign of prolapse. And if pain or leaking is keeping you from daily life, that alone is reason enough to be seen. Call your doctor for these. For an emergency, call 911.",
+    verse: {
+      label: "For the body in the mirror",
+      ref: "Psalm 139:14",
+      text: "I am fearfully and wonderfully made."
+    },
+    resCat: "Doctors",
+    church: {
+      head: "From your church family",
+      body: "Healing takes appointments and a little time to yourself, which is hard to find with a baby in arms. Shepherd of the Hill can help with a ride or an hour of childcare so you can get to the ones that matter.",
+      button: "Ask for help getting to appointments"
+    },
+    next: {
+      note: "How you feel about your body and how you feel about yourself are tangled together, so the identity page is a gentle next step. And if you are still in the early weeks, the recovery page covers what to expect first.",
+      paths: [{
+        label: "Your identity",
+        go: "yourIdentity"
+      }, {
+        label: "Your body after birth",
+        go: "recovery"
+      }]
+    }
+  },
+  yourPartner: {
+    band: "2_4",
+    tint: C.plumBg,
+    ink: C.plum,
+    kicker: "For you",
+    title: "You and your partner",
+    reassure: "By nine at night you can be a flawless team at keeping a small human alive and near strangers to each other. The conversations shrank down to logistics. Someone is keeping a quiet tally of who is more tired, and someone is quietly resentful, and it might be both of you. If becoming parents pulled the two of you apart instead of closer, you have landed in the season that strains nearly every couple, and there are real ways through it.",
+    know: [{
+      h: "Most couples hit this, and most come through",
+      b: "In the Gottman research, about two thirds of couples grew unhappy with each other in the first years after a baby. That is the strain of a hard season, and it is workable. The couples who came through did it on purpose, protecting the friendship in small ways while everything around them was loud."
+    }, {
+      h: "You are both working harder and feeling less seen",
+      b: "After a baby, both partners usually do more and feel thanked less, and resentment grows in that gap. Naming what each of you is actually carrying, out loud and specifically, does more than any silent scorekeeping ever will."
+    }, {
+      h: "Small repairs beat the big talk",
+      b: "You will not fix this in one exhausted midnight conversation. What helps is small and frequent: a real thank you, a long hug, ten minutes a day about anything other than the baby. Turning toward each other in little moments is what the research found sets apart the couples who make it."
+    }, {
+      h: "Closeness may look different for a while",
+      b: "Desire often drops in the first year, especially with nursing and broken sleep, and that is physiology, plain and simple. Closeness can be a hand on the back, a shared laugh, five minutes sitting together. The rest tends to return as sleep and your own sense of self come back."
+    }, {
+      h: "If there is no partner in the picture",
+      b: "Maybe you are parenting solo, or your partner is more weight than help right now. This season can be even lonelier for you. Your friends, your family, a counselor, and your church can be the team instead. Finding your people, and the how-are-you-doing page, are both here for you."
+    }, {
+      h: "Conflict is normal; fear is not",
+      b: "Arguing more is part of this season. Feeling afraid of your partner is not. If conflict has turned into control, threats, or anything that makes you feel unsafe, that is a different thing, and the note below has a confidential line you can call any hour."
+    }],
+    knowSource: "The Gottman Institute",
+    outlinks: [{
+      title: "Why most couples hit a rough patch after baby, and what protects the ones who do not",
+      source: "The Gottman Institute",
+      url: "https://www.gottman.com/blog/bringing-baby-home-the-research/"
+    }, {
+      title: "And Baby Makes Three: keeping your bond through the transition (book)",
+      source: "John and Julie Gottman. Ask for it free at Flagstaff City-Coconino County Public Library",
+      url: "https://www.goodreads.com/book/show/1222665"
+    }, {
+      title: "Balancing the parent role with your relationship needs",
+      source: "University of Missouri Extension",
+      url: "https://extension.missouri.edu/news/balancing-the-parent-role-with-relationship-needs"
+    }],
+    safety: "Disagreeing more in this season is normal. Being afraid of your partner is not. If your partner controls the money or where you go, threatens you, or hurts you, or if you simply are not sure whether what is happening counts, you can talk it through confidentially, any hour, with the National Domestic Violence Hotline at 1-800-799-7233 (or text START to 88788). In immediate danger, call 911. Postpartum can be a time when this begins or worsens, and reaching out is never an overreaction.",
+    verse: {
+      label: "On not carrying it alone",
+      ref: "Ecclesiastes 4:9-10",
+      text: "Two are better than one. If either falls, one can help the other up."
+    },
+    resCat: "Mental health",
+    church: {
+      head: "From your church family",
+      body: "Shepherd of the Hill can point you toward marriage support, couples who have weathered the new-baby strain, or simply a counselor if that is what you need. You are welcome to reach out long before anything feels like a crisis.",
+      button: "Ask about couples support"
+    },
+    next: {
+      note: "So much of the strain is really the invisible labor piling up, so the money-and-load page sits right next to this one. And if you are carrying it without a partner, finding your people and the how-are-you-doing page are here.",
+      paths: [{
+        label: "Money and the mental load",
+        go: "moneyLoad"
+      }, {
+        label: "How are you doing?",
+        go: "support"
+      }]
+    }
+  },
+  olderKids: {
+    band: "2_4",
+    tint: C.blueBg,
+    ink: C.blue,
+    kicker: "For you",
+    title: "If there are older kids",
+    reassure: "You wanted this baby, and you still find yourself grieving the way it used to be with your first. The undivided afternoons. The version of you that had two hands for one child. Now you are splitting yourself into pieces and feeling like no one gets a whole one of you, least of all you. That guilt is one of the quietest, heaviest parts of a second baby, and almost no one says it out loud. Loving the new one does not erase the missing of how it was.",
+    know: [{
+      h: "You are allowed to grieve the way it was",
+      b: "Missing the one-on-one closeness you had with your first is not ingratitude toward your second. Two true things at once again: joy at the new baby, grief for the old rhythm. Naming it quietly, even just to yourself, takes some of the weight off it."
+    }, {
+      h: "The older one falling apart is normal",
+      b: "Potty accidents, baby talk, extra clinginess, new defiance. Regression is how a young child says this is a lot. It is common, it is part of how young children adjust, and it usually eases as they find their footing in the new shape of the family."
+    }, {
+      h: "Let the big feelings be said",
+      b: "Wanting the baby gone, even saying they hate the baby, is normal for an older child to feel. Feelings allowed out loud tend to do less damage than feelings pushed down. You can hold the limit, we are gentle with the baby, while welcoming the feeling, you wish he would go back, and I get it."
+    }, {
+      h: "A few minutes alone with each is worth more than hours together",
+      b: "Even ten minutes of undivided attention, where the older one has you all to themselves, refills something the new baby has been draining. It does not have to be elaborate. It just has to be theirs."
+    }, {
+      h: "You do not have to love them the same",
+      b: "Trying to be perfectly equal exhausts you and convinces no one. Children feel more secure loved uniquely, each for who they are, than measured against each other. You can put down the scorekeeping."
+    }, {
+      h: "Some days everyone gets a piece of you, and that is enough",
+      b: "You will not give either child your undivided best every day, and that is simply the math of more than one. Good enough, spread thin, returned to with tenderness, is what raises secure kids. Try to be as gentle with yourself as you are trying to be with them."
+    }],
+    knowSource: "Adele Faber and Elaine Mazlish, and child development guidance",
+    outlinks: [{
+      title: "Helping your older child adjust to a new sibling",
+      source: "Michigan State University Extension",
+      url: "https://www.canr.msu.edu/news/helping_children_adjust_to_a_new_sibling"
+    }, {
+      title: "Siblings Without Rivalry: conflicting feelings and loving each child uniquely (book)",
+      source: "Adele Faber and Elaine Mazlish. Ask for it free at Flagstaff City-Coconino County Public Library",
+      url: "https://www.goodreads.com/book/show/12816644-siblings-without-rivalry"
+    }, {
+      title: "Helping your kids adjust to life with the new baby",
+      source: "Janet Lansbury",
+      url: "https://www.janetlansbury.com/2013/04/helping-kids-adjust-to-life-with-the-new-baby/"
+    }],
+    safety: "A little rough handling is common, but a young child should not be left alone with the baby, even for a minute, until you are sure. If an older child's aggression toward the baby is intense or constant, or a usually-steady child becomes withdrawn, stops eating or sleeping, or talks about hurting themselves or the baby, check in with your pediatrician. And if you feel your own anger spike in the chaos in a way that scares you, that is worth a call too, to your doctor or the National Maternal Mental Health Hotline at 833-852-6262. Stretched thin is normal. Frightened of your own reactions is a signal to reach for support.",
+    verse: {
+      label: "For the days you are stretched thin",
+      ref: "Matthew 11:28",
+      text: "Come to me, all who are weary, and I will give you rest."
+    },
+    resCat: "Groups & classes",
+    church: {
+      head: "From your church family",
+      body: "Sometimes the older one just needs somewhere to be a kid for an hour while you tend the baby. Shepherd of the Hill can help with childcare, or a familiar face to give your first some attention that is all theirs.",
+      button: "Ask about help with the older one"
+    },
+    next: {
+      note: "Splitting yourself between children wears on your own sense of self, so the identity and how-are-you-doing pages are close by. And other mothers of more than one are some of the best company there is, which is what finding your people is for.",
+      paths: [{
+        label: "Your identity",
+        go: "yourIdentity"
+      }, {
+        label: "Finding your people",
+        go: "findingYourPeople"
+      }]
+    }
+  },
   sleep24: {
     band: "2_4",
     tint: C.plumBg,
     ink: C.plum,
     kicker: "2 to 4 months",
     title: "Sleep, 2 to 4 months",
-    reassure: "If sleep got harder right when you thought it would get easier, you are not imagining it and you have not undone anything. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
+    reassure: "If sleep got harder right when you thought it would get easier, trust what you are seeing, and know your good work still holds. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
     know: [{
       h: "Real sleep cycles arrive around 4 months",
-      b: "Newborn sleep is chaotic by design. Around 4 months, babies start moving through sleep cycles more like adults do, which is why many wake more between cycles for a few weeks. It usually settles. It is a sign of growth, not a setback."
+      b: "Newborn sleep is chaotic by design. Around 4 months, babies start moving through sleep cycles more like adults do, which is why many wake more between cycles for a few weeks. It usually settles. It is a sign of growth."
     }, {
       h: "Longer stretches start to show up",
       b: "Many babies this age begin sleeping one longer stretch at night, often 4 to 6 hours, with naps during the day. Every baby is different, and some, especially breastfed babies, still wake to feed. That is still within normal."
@@ -635,7 +992,7 @@ const TOPICS = {
     safety: "Keep placing baby on their back for every sleep, on a firm flat surface with nothing else in it. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is very hard to wake, will not feed, or seems unusually drowsy.",
     verse: {
       label: "For the in-between nights",
-      cite: "Psalm 121:3",
+      ref: "Psalm 121:3",
       text: "He who watches over you will not slumber."
     },
     resCat: "Groups & classes",
@@ -645,7 +1002,7 @@ const TOPICS = {
       button: "Ask the care group for help"
     },
     next: {
-      note: "Around this age, solid food starts to come up as a question, even if you are not there yet. And if the broken sleep is wearing on you, checking in with yourself is never the wrong move.",
+      note: "Around this age, solid food starts to come up as a question, even if you are not there yet. And if the broken sleep is wearing on you, checking in with yourself is always worth it.",
       paths: [{
         label: "Starting solid foods",
         go: "solids"
@@ -661,7 +1018,7 @@ const TOPICS = {
     ink: C.blue,
     kicker: "4 to 6 months",
     title: "Starting solid foods",
-    reassure: "There is no race to the first bite, and no perfect first food. Around 6 months, when your baby can hold their head steady and sit with support, you can begin. The early weeks of solids are messy practice, not real nutrition. Breast milk or formula is still doing the heavy lifting.",
+    reassure: "The first bite can come in its own time, and any gentle first food is a fine one. Around 6 months, when your baby can hold their head steady and sit with support, you can begin. The early weeks of solids are messy practice more than real nutrition. Breast milk or formula is still doing the heavy lifting.",
     know: [{
       h: "Watch for readiness, usually around 6 months",
       b: "Look for the signs, not just the calendar: baby can hold their head up, sit with support, and shows interest in your food. Starting much before 4 months is too early. Breast milk or formula stays the main source of nutrition through the first year."
@@ -693,7 +1050,7 @@ const TOPICS = {
     safety: "Always feed solids with baby sitting upright, never lying back, and stay with them while they eat. Skip choking hazards like whole nuts, popcorn, whole grapes, and chunks of hard food. Honey is not safe before 12 months. Stop a new food and call your pediatrician if you see a rash, vomiting, or diarrhea.",
     verse: {
       label: "At the table",
-      cite: "Psalm 34:8",
+      ref: "Psalm 34:8",
       text: "Taste and see that the Lord is good."
     },
     resCat: "Feeding",
@@ -719,7 +1076,7 @@ const TOPICS = {
     ink: C.teal,
     kicker: "4 to 6 months",
     title: "Going back to work",
-    reassure: "Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. Whatever you are feeling about it, you are not a worse mother for it. A plan helps, and so does knowing your rights.",
+    reassure: "Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. Whatever you are feeling about it, you are a good mother through all of it. A plan helps, and so does knowing your rights.",
     know: [{
       h: "You have the right to pump at work",
       b: "Federal law (the PUMP Act) requires most employers to give you reasonable break time and a private space that is not a bathroom to pump, for up to one year after birth. Talk with your employer before you return so the logistics are settled in writing."
@@ -751,7 +1108,7 @@ const TOPICS = {
     safety: "Follow safe storage for pumped milk: clean hands and parts, label with the date, refrigerate or freeze promptly, and use older milk first. If pumping causes pain, redness, or you feel feverish, call your doctor or a lactation consultant.",
     verse: {
       label: "For the hard goodbyes",
-      cite: "Deuteronomy 31:8",
+      ref: "Deuteronomy 31:8",
       text: "The Lord himself goes before you and will be with you."
     },
     resCat: "Feeding",
@@ -777,7 +1134,7 @@ const TOPICS = {
     ink: C.plum,
     kicker: "6 to 9 months",
     title: "Moving around",
-    reassure: "Once your baby starts to move, the whole house looks different, and so does your day. Rolling, scooting, crawling, pulling up: babies get there in their own order and their own time, and some skip steps entirely. Your job is not to rush it. It is to make the space around them safe enough to explore.",
+    reassure: "Once your baby starts to move, the whole house looks different, and so does your day. Rolling, scooting, crawling, pulling up: babies get there in their own order and their own time, and some skip steps entirely. Your job is simply to make the space around them safe enough to explore.",
     know: [{
       h: "There is a wide normal for moving",
       b: "Many babies crawl somewhere between 7 and 10 months, and some scoot, roll, or bottom-shuffle instead. How a baby moves matters far less than that they are moving and using both sides of their body. Pulling up to stand usually comes by around 12 months."
@@ -809,7 +1166,7 @@ const TOPICS = {
     safety: "Do not use a baby walker, which the AAP advises against because of falls and burns. Keep stairs gated, heavy furniture anchored, and hot drinks far from edges. Talk to your pediatrician if your baby is not moving at all by around 9 months, is very stiff or very floppy, or seems to use only one side of the body.",
     verse: {
       label: "As they explore",
-      cite: "Psalm 37:23",
+      ref: "Psalm 37:23",
       text: "The Lord makes firm the steps of the one who delights in him."
     },
     resCat: "Neurodivergence & development",
@@ -835,16 +1192,16 @@ const TOPICS = {
     ink: C.teal,
     kicker: "Any age",
     title: "When you are wondering about development",
-    reassure: "If you have started to wonder whether your baby is growing a little differently, you are not being paranoid, and you are not a bad mother for noticing. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. There is no wrong time to ask, and asking never makes anything worse.",
+    reassure: "If you have started to wonder whether your baby is growing a little differently, noticing is good mothering, and trusting that instinct is wise. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. Any time is a good time to ask, and asking only ever helps.",
     know: [{
       h: "Milestones are a range, not a finish line",
-      b: "The ages on a checklist are averages, which means half of all babies reach a given milestone later than the listed age and are perfectly fine. Checklists are a way to start a conversation with your child's doctor, not a test your baby passes or fails. Watch the whole picture over time, not one box on one day."
+      b: "The ages on a checklist are averages, which means half of all babies reach a given milestone later than the listed age and are doing beautifully. Checklists are a way to start a conversation with your child's doctor, more compass than scorecard. Watch the whole picture over time, more than any one box on one day."
     }, {
       h: "You do not need a diagnosis to get help",
-      b: "In Arizona, you can contact the Early Intervention Program (AzEIP) yourself if you have a concern, before any diagnosis and without a doctor's referral. It serves children from birth up to age 3, and the evaluation is free. You do not have to be sure something is wrong. A question is enough of a reason to call."
+      b: "In Arizona, you can contact the Early Intervention Program (AzEIP) yourself if you have a concern, before any diagnosis and without a doctor's referral. It serves children from birth up to age 3, and the evaluation is free. A question is reason enough to call."
     }, {
       h: "Asking early helps, and waiting costs more than calling",
-      b: "When there is a delay, the single biggest thing that helps is starting support early, while the brain is growing fastest. If everything turns out typical, you have lost nothing but a phone call. If it does not, you will be so glad you did not wait. Trusting your gut is not overreacting."
+      b: "When there is a delay, the single biggest thing that helps is starting support early, while the brain is growing fastest. If everything turns out typical, you have lost nothing but a phone call. If it does not, you will be so glad you did not wait. Trusting your gut is exactly the right instinct."
     }],
     knowSource: "AAP and CDC guidance",
     outlinks: [{
@@ -867,7 +1224,7 @@ const TOPICS = {
     safety: "Some signs are worth a call to your pediatrician sooner rather than later, not as an emergency, just a conversation: your child loses a skill they once had, does not respond to their name or to sounds, does not make eye contact or share smiles, or is not babbling, pointing, or using gestures by around their first birthday. You can also call Arizona Early Intervention directly with any concern. Trust what you are seeing.",
     verse: {
       label: "Held as they are",
-      cite: "Psalm 139:14",
+      ref: "Psalm 139:14",
       text: "I am fearfully and wonderfully made."
     },
     resCat: "Neurodivergence & development",
@@ -925,7 +1282,7 @@ const TOPICS = {
     safety: "Keep whole milk, not low-fat, until age 2 unless your pediatrician advises otherwise, and avoid sugary drinks. Tell your doctor if your baby has lost skills they once had, or is not pointing, babbling, or trying to stand by their first birthday. Early questions are always worth asking.",
     verse: {
       label: "At the first year",
-      cite: "1 Samuel 1:27",
+      ref: "1 Samuel 1:27",
       text: "For this child I prayed, and the Lord granted what I asked."
     },
     resCat: "Doctors",
@@ -982,6 +1339,30 @@ const TOPIC_SEARCH = [{
 }, {
   key: "almostOne",
   kw: "one year first birthday twelve month 12 month whole milk first words walking checkup vaccines toddler"
+},
+// For you — the mother-centered pages. These are not tied to an age band, so
+// without these lines a search for how she feels would never reach them.
+{
+  key: "mentalHealth02",
+  kw: "postpartum depression ppd baby blues anxiety scary thoughts intrusive thoughts mood numb angry rage racing worry psychosis mental health emotions feelings struggling not okay"
+}, {
+  key: "findingYourPeople",
+  kw: "lonely loneliness alone isolated isolation friends mom friends making friends village community support group meet other moms peanut connection no one"
+}, {
+  key: "yourIdentity",
+  kw: "identity matrescence lost myself who am i mom brain forgetful old life miss my old self becoming changed don't recognize myself unmoored"
+}, {
+  key: "moneyLoad",
+  kw: "money tight broke afford benefits wic snap food stamps bills mental load invisible labor chores who does more division of labor budget overwhelmed"
+}, {
+  key: "bodyLongArc",
+  kw: "pelvic floor leaking incontinence painful sex diastasis recti ab separation hair loss dryness libido thyroid anemia exhausted body changed prolapse months out"
+}, {
+  key: "yourPartner",
+  kw: "partner husband wife spouse relationship marriage couple resentment fighting arguing conflict intimacy distant roommates solo single parent"
+}, {
+  key: "olderKids",
+  kw: "older kids sibling siblings second baby toddler jealousy regression dividing attention guilt new baby adjustment two kids firstborn"
 }];
 
 // Topic cards shown per band
@@ -1012,6 +1393,11 @@ const BAND_TOPICS = {
     title: "Your body after birth",
     desc: "Bleeding, soreness, and when to call your doctor.",
     go: "recovery"
+  }, {
+    icon: "heart",
+    title: "How are you doing?",
+    desc: "Baby blues, the harder days, and the scary thoughts no one warns you about.",
+    go: "mentalHealth02"
   }, {
     icon: "question",
     title: "Is this normal?",
@@ -1068,27 +1454,82 @@ const BAND_TOPICS = {
     go: "wondering"
   }]
 };
+
+// For you — mother-centered topics, persistent across the whole journey.
+// These do not belong to a single age band; the bands point into them.
+const FOR_YOU = [{
+  icon: "heart",
+  ink: C.plum,
+  tint: C.plumBg,
+  label: "How are you doing?",
+  desc: "Baby blues, the harder days, and the scary thoughts no one warns you about.",
+  go: "mentalHealth02"
+}, {
+  icon: "hands",
+  ink: C.teal,
+  tint: C.tealBg,
+  label: "Finding your people",
+  desc: "The loneliness no one warns you about, and where mothers meet in Flagstaff.",
+  go: "findingYourPeople"
+}, {
+  icon: "sprout",
+  ink: C.plum,
+  tint: C.plumBg,
+  label: "Your identity",
+  desc: "The you that feels lost, and the season that has a name: matrescence.",
+  go: "yourIdentity"
+}, {
+  icon: "shield",
+  ink: C.blue,
+  tint: C.blueBg,
+  label: "Money and the mental load",
+  desc: "The invisible weight you carry, and the help you may not know you qualify for.",
+  go: "moneyLoad"
+}, {
+  icon: "pulse",
+  ink: C.teal,
+  tint: C.tealBg,
+  label: "Your body, the long arc",
+  desc: "Months out and still not quite yours. What is normal, what is treatable, and where to turn.",
+  go: "bodyLongArc"
+}, {
+  icon: "home",
+  ink: C.plum,
+  tint: C.plumBg,
+  label: "You and your partner",
+  desc: "The team that stopped talking about anything but the baby, and how couples find each other again.",
+  go: "yourPartner"
+}, {
+  icon: "people",
+  ink: C.blue,
+  tint: C.blueBg,
+  label: "If there are older kids",
+  desc: "Dividing yourself, the guilt no one admits, and helping the older one land.",
+  go: "olderKids"
+}];
+const FOR_YOU_KEYS = FOR_YOU.map(p => p.go);
 const SUPPORT = {
   kicker: "Support",
   title: "You don't have to carry this alone",
-  lede: "There is no wrong reason to be here. Whatever kind of day it is.",
+  lede: "You belong here, whatever kind of day it is.",
   crisisHead: "If you need someone right now",
   crisisBody: "Both lines are free, confidential, and answered by people who understand this specific season.",
   crisisLines: [{
     label: "Maternal Mental Health Hotline",
-    phone: "8334435746"
+    phone: "8338526262"
   }, {
     label: "Arizona Postpartum Warmline",
     phone: "8884346667"
   }],
   verse: {
-    cite: "Psalm 34:18",
+    label: "When your heart is heavy",
+    ref: "Psalm 34:18",
     text: "The Lord is near to the brokenhearted."
   },
   resCat: "Mental health",
   church: {
     head: "Your church is here",
-    body: "Shepherd of the Hill has a care group for mothers. You do not have to explain yourself to show up.",
+    body: "Shepherd of the Hill has a care group for mothers. Come exactly as you are.",
     button: "Reach the care group"
   }
 };
@@ -1126,7 +1567,8 @@ const DIR = [{
   desc: "Northern Arizona's only non-profit lactation center. Consults for latch, bottle, returning to work, plus a donor milk depot.",
   addr: "Flagstaff Birth Collective",
   phone: "",
-  note: "Weekly support group & group classes."
+  note: "Weekly support group & group classes.",
+  url: "https://highcountrylactation.org/"
 }, {
   name: "Lactation Solutions of N. AZ",
   cat: "Feeding",
@@ -1134,15 +1576,17 @@ const DIR = [{
   desc: "In-home lactation consults with an IBCLC; many insurance plans cover 100% through The Lactation Network.",
   addr: "In-home · within 10 mi of Flagstaff",
   phone: "",
-  note: "Prenatal and follow-up consults available."
+  note: "Prenatal and follow-up consults available.",
+  url: "https://www.lactationsolutionsnaz.com/"
 }, {
   name: "Native Americans for Community Action",
   cat: "Feeding",
   badge: "free",
   desc: "WIC services and holistic family health programs serving Native families in the Flagstaff area.",
   addr: "1500 E Cedar Ave, Flagstaff",
-  phone: "",
-  note: "Family-centered, culturally grounded care."
+  phone: "9285262968",
+  note: "Family-centered, culturally grounded care.",
+  url: "https://nacainc.org/"
 }, {
   name: "North Country Postpartum Group",
   cat: "Mental health",
@@ -1150,7 +1594,7 @@ const DIR = [{
   desc: "Free pregnancy & postpartum support class. Share your story, listen, or just be with others who understand.",
   addr: "2920 N 4th St, Flagstaff",
   phone: "9286396157",
-  note: "2nd Wednesday monthly, 5:30–6:30 PM. Babies welcome."
+  note: "2nd Wednesday monthly, 5:30 to 6:30 PM. Babies welcome."
 }, {
   name: "AZ Postpartum Warmline",
   cat: "Mental health",
@@ -1181,8 +1625,24 @@ const DIR = [{
   badge: "free",
   desc: "Local peer support group facilitated by mothers trained in perinatal mental health, including Health Start.",
   addr: "Flagstaff",
-  phone: "",
-  note: "Peer-led; you are not alone in this."
+  phone: "9286459400",
+  note: "Free weekly group, Wednesdays 1:30 to 3 PM at North Country Healthcare. Reach it through the Health Start program. Please confirm the current time."
+}, {
+  name: "The Guidance Center Crisis Line",
+  cat: "Mental health",
+  badge: "free",
+  desc: "A 24-hour crisis line and walk-in stabilization for anyone in Coconino County in mental health distress, new mothers included. Free, day or night.",
+  addr: "2187 N Vickey St, Flagstaff",
+  phone: "8777564090",
+  note: "Answered 24/7. A mobile crisis team can come to you."
+}, {
+  name: "National Maternal Mental Health Hotline",
+  cat: "Mental health",
+  badge: "free",
+  desc: "Free, confidential support for pregnant and new mothers by call or text, in English and Spanish, with interpreters in many languages.",
+  addr: "Phone & text · nationwide",
+  phone: "8338526262",
+  note: "Call or text 24/7. Also known as 1-833-TLC-MAMA."
 }, {
   name: "Flagstaff Birth Collective",
   cat: "Birth & prenatal",
@@ -1190,7 +1650,8 @@ const DIR = [{
   desc: "Midwifery, prenatal & postpartum care, lactation, acupuncture, chiropractic, and pelvic-floor PT under one roof.",
   addr: "2717 N Steves Blvd #11, Flagstaff",
   phone: "",
-  note: "Holistic, family-centered care team."
+  note: "Holistic, family-centered care team.",
+  url: "https://flagbirthcollective.com/"
 }, {
   name: "Womancare Birth & Breastfeeding",
   cat: "Birth & prenatal",
@@ -1224,7 +1685,7 @@ const DIR = [{
   phone: "9282143600",
   note: "Call ahead to confirm they take your plan."
 }, {
-  name: "North Country HealthCare – Pediatrics",
+  name: "North Country HealthCare, Pediatrics",
   cat: "Doctors",
   badge: "slide",
   desc: "Primary and pediatric care regardless of ability to pay; same-day appointments may be available.",
@@ -1248,13 +1709,21 @@ const DIR = [{
   phone: "9287797851",
   note: "Medicare & Medicaid accepted; call to confirm your plan."
 }, {
+  name: "WIC (Women, Infants & Children)",
+  cat: "Food & money",
+  badge: "free",
+  desc: "Food, infant formula, breastfeeding support, and referrals for pregnant, breastfeeding, and postpartum mothers and children under five. Eligibility is based on income alone.",
+  addr: "2625 N King St, Flagstaff (and Page, Williams, Grand Canyon)",
+  phone: "9286797250",
+  note: "Call to schedule a phone, virtual, or in-person appointment."
+}, {
   name: "Flagstaff Family Food Center",
   cat: "Food & money",
   badge: "free",
   desc: "Food bank, free hot meals daily, food boxes twice a month, and home delivery if you can't get there.",
   addr: "Flagstaff",
   phone: "9285262211",
-  note: "Hot meals daily 4:00–5:30 PM; boxes Tue–Sat."
+  note: "Hot meals daily 4:00 to 5:30 PM; boxes Tue to Sat."
 }, {
   name: "County Financial Assistance",
   cat: "Food & money",
@@ -1272,7 +1741,7 @@ const DIR = [{
   phone: "9286797425",
   note: "Eligibility based on household income."
 }, {
-  name: "Catholic Charities – Flagstaff",
+  name: "Catholic Charities, Flagstaff",
   cat: "Food & money",
   badge: "free",
   desc: "Help that can range from food and shelter to gas vouchers and grocery gift cards.",
@@ -1299,10 +1768,11 @@ const DIR = [{
   name: "Library Baby Laptime",
   cat: "Groups & classes",
   badge: "free",
-  desc: "Songs, stories, fingerplays, and knee bounces for ages 0–2. A gentle way to get out of the house and meet other parents.",
+  desc: "Songs, stories, fingerplays, and knee bounces for ages 0 to 2. A gentle way to get out of the house and meet other parents.",
   addr: "300 W Aspen Ave, Flagstaff",
   phone: "",
-  note: "Mondays 9:15 AM during sessions."
+  note: "Mondays 9:15 AM during sessions.",
+  url: "https://www.flagstaffpubliclibrary.org/services/youth/storytimes"
 }, {
   name: "Family Storytime",
   cat: "Groups & classes",
@@ -1310,15 +1780,17 @@ const DIR = [{
   desc: "All-ages storytime with songs, puppets, and books at the public library. Bring the whole family.",
   addr: "300 W Aspen Ave, Flagstaff",
   phone: "",
-  note: "Thursdays 10:00 AM during sessions."
+  note: "Thursdays 10:00 AM during sessions.",
+  url: "https://www.flagstaffpubliclibrary.org/services/youth/storytimes"
 }, {
   name: "Coconino Coalition for Children & Youth",
   cat: "Groups & classes",
   badge: "free",
   desc: "Local resource guides, webinars, and a mailing list to help families find what their kids need across the county.",
   addr: "Coconino County",
-  phone: "",
-  note: "Resource guides for Flagstaff & beyond."
+  phone: "9286797318",
+  note: "Resource guides for Flagstaff & beyond.",
+  url: "https://coconinokids.org/"
 },
 // ---- Childcare & groups (expanded) ----
 {
@@ -1336,17 +1808,28 @@ const DIR = [{
   desc: "Early childhood support: child care quality, family resources, and developmental guidance for children birth to age 5.",
   addr: "Coconino Region",
   phone: "",
-  note: "Statewide early-childhood agency."
+  note: "Statewide early-childhood agency.",
+  url: "https://www.firstthingsfirst.org/regions/coconino/"
 }, {
-  name: "MOPS (Mothers of Preschoolers)",
+  name: "MomCo (formerly MOPS)",
   cat: "Groups & classes",
   badge: "slide",
-  desc: "A faith-based group for mothers of young children that meets at local churches. Childcare is provided during meetings.",
+  desc: "A faith-based group for mothers of young children that meets at local churches, with childcare during meetings. All mothers are welcome, whatever you believe.",
   addr: "Local churches, Flagstaff",
   phone: "",
-  note: "Small annual membership; ask your church about a local group."
+  note: "A Flagstaff group meets regularly. Small annual membership; ask about the local group.",
+  url: "https://www.themom.co/groups/flagstaffmopsmomsnextthursday"
 }, {
-  name: "Safe Kids Coconino – Car Seat Checkups",
+  name: "Flagstaff Mom Collective",
+  cat: "Groups & classes",
+  badge: "free",
+  desc: "A local community of Flagstaff moms, with neighborhood guides, family events, and a way to find others in your same season.",
+  addr: "Flagstaff · online & local events",
+  phone: "",
+  note: "Free to follow. Local events posted year-round.",
+  url: "https://flagstaffmom.com/"
+}, {
+  name: "Safe Kids Coconino, Car Seat Checkups",
   cat: "Groups & classes",
   badge: "free",
   desc: "Certified technicians check that your car seat is the right fit and installed correctly, and can help if you need a seat. By appointment.",
@@ -1380,7 +1863,7 @@ const DIR = [{
   phone: "9284448834",
   note: "English & Español. Also at 800-237-3007."
 }, {
-  name: "Mountain View Pediatrics – Early Signs",
+  name: "Mountain View Pediatrics, Early Signs",
   cat: "Neurodivergence & development",
   badge: "ins",
   desc: "Pediatric developmental screening and an early-intervention toolkit for families noticing early signs of autism or delay.",
@@ -1394,7 +1877,8 @@ const DIR = [{
   desc: "Diagnostic assessments and ABA, occupational, and speech therapy for children with autism or developmental delay, starting around 15 months.",
   addr: "Flagstaff",
   phone: "",
-  note: "Ask whether your insurance plan is accepted."
+  note: "Ask whether your insurance plan is accepted.",
+  url: "https://www.hopebridge.com/centers/flagstaff-az/"
 }, {
   name: "The Treetop ABA Therapy",
   cat: "Neurodivergence & development",
@@ -1404,13 +1888,14 @@ const DIR = [{
   phone: "",
   note: "Requires a medical diagnosis and prescription."
 }, {
-  name: "Arizona Center for Disability Law",
+  name: "Disability Rights Arizona",
   cat: "Neurodivergence & development",
   badge: "free",
   desc: "A nonprofit public-interest law firm protecting the rights of people with disabilities, including help with school and IEP questions.",
   addr: "Flagstaff · statewide",
-  phone: "",
-  note: "Free legal help; email center@azdisabilitylaw.org."
+  phone: "6022746287",
+  note: "Free legal help, including school and IEP questions. Formerly the Arizona Center for Disability Law.",
+  url: "https://disabilityrightsaz.org/"
 }, {
   name: "Learn the Signs. Act Early. (CDC)",
   cat: "Neurodivergence & development",
@@ -1418,7 +1903,8 @@ const DIR = [{
   desc: "Free CDC milestone checklists and a tracker app to help you see how your child is growing and know when to ask about a concern.",
   addr: "Online · CDC",
   phone: "",
-  note: "Trusted milestone tool. Free, no account."
+  note: "Trusted milestone tool. Free, no account.",
+  url: "https://www.cdc.gov/act-early/milestones/index.html"
 }];
 const CATS = ["All", "Feeding", "Mental health", "Neurodivergence & development", "Birth & prenatal", "Doctors", "Food & money", "Groups & classes"];
 const BADGE = {
@@ -1509,7 +1995,18 @@ const I = {
   }),
   hands: /*#__PURE__*/React.createElement("path", {
     d: "M11 13V5a2 2 0 014 0v8M7 13V7a2 2 0 014 0M3 13v5a6 6 0 006 6h2a8 8 0 008-8v-3"
-  })
+  }),
+  people: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
+    cx: "9",
+    cy: "9",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M3.5 20a5.5 5.5 0 0111 0"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M16 7.2a3 3 0 010 5.6"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M18.8 20a5.5 5.5 0 00-2.8-4.8"
+  }))
 };
 function Glyph({
   name,
@@ -1834,7 +2331,15 @@ function ResourceCard({
       fontStyle: "italic",
       marginBottom: 10
     }
-  }, r.note), r.phone && /*#__PURE__*/React.createElement("a", {
+  }, r.note), (r.phone || r.url) && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 16,
+      marginTop: 2
+    }
+  }, r.phone && /*#__PURE__*/React.createElement("a", {
     href: `tel:${r.phone}`,
     style: {
       display: "inline-flex",
@@ -1850,25 +2355,29 @@ function ResourceCard({
     name: "phone",
     size: 15,
     color: C.blue
-  }), " ", r.phone.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3")));
+  }), " ", r.phone.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3")), r.url && /*#__PURE__*/React.createElement("a", {
+    href: r.url,
+    target: "_blank",
+    rel: "noreferrer",
+    style: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: 6,
+      fontFamily: LABEL,
+      fontSize: 13,
+      fontWeight: 600,
+      color: C.blue,
+      textDecoration: "none"
+    }
+  }, "Visit site ", /*#__PURE__*/React.createElement(Glyph, {
+    name: "arrow",
+    size: 14,
+    color: C.blue
+  }))));
 }
-// Guardrail: "ref" is reserved by React and is stripped from props before a
-// component ever runs, so a verse object using { ref: "Psalm ..." } would crash
-// every page that renders it. This wrapper sanitizes incoming props — it lifts
-// any stray "ref" into "cite" — so verse data can use either key and can never
-// break rendering again.
-function Verse(props) {
-  var p = props || {};
-  var cite = p.cite != null ? p.cite : p.ref;
-  return /*#__PURE__*/React.createElement(VerseImpl, {
-    label: p.label,
-    cite: cite,
-    text: p.text
-  });
-}
-function VerseImpl({
+function Verse({
   label,
-  cite: vref,
+  ref: vref,
   text
 }) {
   return /*#__PURE__*/React.createElement("div", {
@@ -1995,6 +2504,10 @@ const TABS = [{
   id: "explore",
   label: "Topics",
   icon: "book"
+}, {
+  id: "foryou",
+  label: "For you",
+  icon: "sprout"
 }, {
   id: "local",
   label: "Local help",
@@ -2375,13 +2888,13 @@ function Home({
   // Verse rotates gently with the time of day
   const verse = hour < 12 ? {
     text: "He gently leads those that have young.",
-    cite: "Isaiah 40:11"
+    ref: "Isaiah 40:11"
   } : hour < 17 ? {
     text: "The Lord is your keeper.",
-    cite: "Psalm 121:5"
+    ref: "Psalm 121:5"
   } : {
     text: "In peace I will lie down and sleep.",
-    cite: "Psalm 4:8"
+    ref: "Psalm 4:8"
   };
   const paths = [{
     icon: "droplet",
@@ -2408,7 +2921,7 @@ function Home({
     icon: "hands",
     ink: C.blue,
     tint: C.blueBg,
-    label: "Is my baby okay?",
+    label: "Wondering about your baby",
     desc: "When something feels different and you're not sure why.",
     go: () => go("topic:wondering")
   }];
@@ -2611,14 +3124,74 @@ function Home({
       color: C.ink4,
       lineHeight: 1.55
     }
-  }, "\"", verse.text, "\""), /*#__PURE__*/React.createElement("div", {
+  }, "\u201C", verse.text, "\u201D"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: LABEL,
       fontSize: 11,
       color: C.ink4,
       marginTop: 6
     }
-  }, verse.cite)))), /*#__PURE__*/React.createElement(Section, {
+  }, verse.ref)))), /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: 8,
+      paddingBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 420,
+      margin: "0 auto"
+    }
+  }, /*#__PURE__*/React.createElement(Hoverable, {
+    onClick: () => go("foryou"),
+    style: {
+      padding: "16px 20px",
+      background: C.plumBg,
+      border: `1px solid ${C.border}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 44,
+      height: 44,
+      borderRadius: 14,
+      background: "rgba(255,255,255,0.65)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(Glyph, {
+    name: "sprout",
+    color: C.plum,
+    size: 20
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: DISPLAY,
+      fontSize: 16,
+      fontWeight: 500,
+      color: C.ink
+    }
+  }, "For you"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: BODY,
+      fontSize: 12.5,
+      color: C.ink3,
+      marginTop: 2
+    }
+  }, "Your mind, your people, and who you are becoming.")), /*#__PURE__*/React.createElement(Glyph, {
+    name: "arrow",
+    size: 16,
+    color: C.ink4
+  })))))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 8,
       paddingBottom: 8
@@ -2834,28 +3407,38 @@ function Topic({
       gap: 8,
       flexWrap: "wrap"
     }
-  }, [{ id: "ms-know", label: "What to know" }, { id: "ms-experts", label: "From the experts" }, { id: "ms-local", label: t.resCat + " help" }].map(function (s) {
-    return /*#__PURE__*/React.createElement("button", {
-      type: "button",
-      key: s.id,
-      onClick: function () {
-        var el = document.getElementById(s.id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      },
-      style: {
-        background: C.blueBg,
-        border: "1px solid " + C.border,
-        borderRadius: 999,
-        padding: "8px 16px",
-        fontFamily: LABEL,
-        fontSize: 13,
-        fontWeight: 600,
-        color: C.blueDk,
-        cursor: "pointer",
-        letterSpacing: 0.2
-      }
-    }, s.label);
-  })))), /*#__PURE__*/React.createElement(Section, {
+  }, [{
+    id: "ms-know",
+    label: "What to know"
+  }, {
+    id: "ms-experts",
+    label: "From the experts"
+  }, {
+    id: "ms-local",
+    label: t.resCat + " help"
+  }].map(s => /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    key: s.id,
+    onClick: () => {
+      const el = document.getElementById(s.id);
+      if (el) el.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    },
+    style: {
+      background: C.blueBg,
+      border: `1px solid ${C.border}`,
+      borderRadius: 999,
+      padding: "8px 16px",
+      fontFamily: LABEL,
+      fontSize: 13,
+      fontWeight: 600,
+      color: C.blueDk,
+      cursor: "pointer",
+      letterSpacing: 0.2
+    }
+  }, s.label))))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 28,
       paddingBottom: 8
@@ -2983,7 +3566,7 @@ function Topic({
       paddingTop: 16,
       paddingBottom: 8
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, verseProps(t.verse)))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, t.verse))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 16,
       paddingBottom: 8
@@ -3275,7 +3858,7 @@ function Support({
       paddingTop: 12,
       paddingBottom: 8
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, verseProps(s.verse)))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, s.verse))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 12,
       paddingBottom: 8
@@ -3315,7 +3898,148 @@ function Support({
 }
 
 // =========================================================================
+// FOR YOU — the mother-centered layer, a destination of its own
+// =========================================================================
+function ForYou({
+  go
+}) {
+  return /*#__PURE__*/React.createElement(Wrap, null, /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: 52,
+      paddingBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: "center",
+      maxWidth: 460,
+      margin: "0 auto"
+    }
+  }, /*#__PURE__*/React.createElement(Kicker, {
+    color: C.plum
+  }, "For you"), /*#__PURE__*/React.createElement(H1, {
+    style: {
+      fontSize: 30,
+      margin: "12px 0 10px",
+      letterSpacing: -0.3
+    }
+  }, "This part is about ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 300
+    }
+  }, "you.")), /*#__PURE__*/React.createElement(P, {
+    muted: true,
+    style: {
+      fontSize: 14,
+      margin: 0,
+      lineHeight: 1.65
+    }
+  }, "Not the baby, not the feeding schedule. You. The mind, the friendships, and the self that all of this is reshaping.")))), /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: 28,
+      paddingBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 420,
+      margin: "0 auto",
+      display: "grid",
+      gap: 10
+    }
+  }, FOR_YOU.map((p, i) => /*#__PURE__*/React.createElement(Reveal, {
+    key: p.go,
+    delay: 0.06 + i * 0.04
+  }, /*#__PURE__*/React.createElement(Hoverable, {
+    onClick: () => go("topic:" + p.go),
+    style: {
+      padding: "16px 20px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 44,
+      height: 44,
+      borderRadius: 14,
+      background: p.tint,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(Glyph, {
+    name: p.icon,
+    color: p.ink,
+    size: 20
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: DISPLAY,
+      fontSize: 16,
+      fontWeight: 500,
+      color: C.ink
+    }
+  }, p.label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: BODY,
+      fontSize: 12.5,
+      color: C.ink3,
+      marginTop: 2
+    }
+  }, p.desc)), /*#__PURE__*/React.createElement(Glyph, {
+    name: "arrow",
+    size: 16,
+    color: C.ink4
+  }))))))), /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: 22,
+      paddingBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement(Reveal, {
+    delay: 0.2
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 420,
+      margin: "0 auto",
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 32,
+      height: 1,
+      background: C.border,
+      margin: "0 auto 16px"
+    }
+  }), /*#__PURE__*/React.createElement(P, {
+    muted: true,
+    style: {
+      fontSize: 13,
+      margin: "0 0 10px"
+    }
+  }, "If you need someone right now, you do not have to look far."), /*#__PURE__*/React.createElement("button", {
+    onClick: () => go("support"),
+    style: {
+      border: "none",
+      background: "none",
+      cursor: "pointer",
+      fontFamily: LABEL,
+      fontSize: 13.5,
+      fontWeight: 600,
+      color: C.plum,
+      padding: 0
+    }
+  }, "Go to support \u2192")))));
+}
+
+// =========================================================================
 // APP
+// =========================================================================
 function MamaShepherd() {
   const [route, setRoute] = useState("home"); // "home" | "explore" | "local" | "support" | "topic:feeding"
   const [band, setBand] = useState("0_2");
@@ -3327,7 +4051,7 @@ function MamaShepherd() {
       behavior: "instant"
     });
   }, [route]);
-  const tab = route.startsWith("topic:") ? "explore" : route.startsWith("local") ? "local" : route;
+  const tab = route.startsWith("topic:") ? FOR_YOU_KEYS.includes(route.split(":")[1]) ? "foryou" : "explore" : route.startsWith("local") ? "local" : route;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: BODY,
@@ -3362,6 +4086,8 @@ function MamaShepherd() {
     go: go,
     band: band,
     setBand: setBand
+  }), route === "foryou" && /*#__PURE__*/React.createElement(ForYou, {
+    go: go
   }), route.startsWith("local") && /*#__PURE__*/React.createElement(Local, {
     key: route,
     go: go,
@@ -3431,7 +4157,8 @@ function MamaShepherd() {
     tab: tab,
     go: go
   }));
-}ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(MamaShepherd));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(MamaShepherd));
   document.getElementById("root").dataset.mounted = "1";
   })();
   </script>
