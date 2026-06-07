@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- build: 2026-06-06-ref-guardrail-v2 -->
+<!-- build: 2026-06-06-soth-removed-v5 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <title>Mama Shepherd</title>
-  <meta name="description" content="A gentle place for new mothers in Flagstaff to find help, and to feel a little less alone in the early days. A ministry of Shepherd of the Hill." />
+  <meta name="description" content="A gentle place for new mothers in Flagstaff to find help, and to feel a little less alone in the early days. Made with love in Flagstaff." />
   <meta name="theme-color" content="#F1ECE3" />
   <link rel="canonical" href="https://mamashepherd.com/" />
 
@@ -20,18 +20,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mama Shepherd" />
   <meta property="og:title" content="Mama Shepherd" />
-  <meta property="og:description" content="A gentle place for new mothers in Flagstaff, made with care by Shepherd of the Hill." />
+  <meta property="og:description" content="A gentle place for new mothers in Flagstaff. Made with love in Flagstaff." />
   <meta property="og:url" content="https://mamashepherd.com/" />
   <meta property="og:image" content="https://mamashepherd.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mama Shepherd, a ministry of Shepherd of the Hill in Flagstaff, Arizona" />
+  <meta property="og:image:alt" content="Mama Shepherd, made with love in Flagstaff, Arizona" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mama Shepherd" />
-  <meta name="twitter:description" content="A gentle place for new mothers in Flagstaff, made with care by Shepherd of the Hill." />
+  <meta name="twitter:description" content="A gentle place for new mothers in Flagstaff. Made with love in Flagstaff." />
   <meta name="twitter:image" content="https://mamashepherd.com/og-image.png" />
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
@@ -92,7 +92,7 @@
 // SAFETY (unchanged, deliberate):
 //   • No generative chatbot. distressWords only surface the Support card.
 //   • Support screen renders crisis lines FIRST, structurally.
-//   • Every topic = warm framing + curated outlinks + verse + local + church.
+//   • Every topic = warm framing + curated outlinks + verse + local.
 // =========================================================================
 
 // ── Palette (from Mama Shepherd CSS variables) ──────────────────────────
@@ -241,11 +241,6 @@ const TOPICS = {
       text: "He gently leads those that have young."
     },
     resCat: "Feeding",
-    church: {
-      head: "From your church family",
-      body: "Some mothers at Shepherd of the Hill have been through the hard early weeks and offered to walk alongside new moms.",
-      button: "Ask to be paired with a mentor mom"
-    },
     next: {
       note: "Some moms read about sleep next, since feeding and sleep are tangled together right now. Others just need to close the screen and feed the baby. Both are right.",
       paths: [{
@@ -303,11 +298,6 @@ const TOPICS = {
       text: "In peace I will lie down and sleep."
     },
     resCat: "Groups & classes",
-    church: {
-      head: "From your church family",
-      body: "Some weeks the exhaustion is the hardest part. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest.",
-      button: "Ask the care group for help"
-    },
     next: {
       note: "If the nights have you worn thin, it may be worth a look at how you are doing, not just the baby. Or step away from the screen and rest while you can.",
       paths: [{
@@ -361,11 +351,6 @@ const TOPICS = {
       text: "He heals the brokenhearted and binds up their wounds."
     },
     resCat: "Mental health",
-    church: {
-      head: "Your church is here",
-      body: "Healing is hard to do while caring for a newborn. Shepherd of the Hill can bring a meal, hold the baby, or simply sit with you for an afternoon.",
-      button: "Ask the care group for help"
-    },
     next: {
       note: "Healing is slow, and slow is how it is meant to go. When you are ready, the local listings here can connect you with people nearby. And if your mind has felt heavy too, there is a page for that. For now, rest counts as doing something.",
       paths: [{
@@ -419,11 +404,6 @@ const TOPICS = {
       text: "You knit me together in my mother's womb."
     },
     resCat: "Birth & prenatal",
-    church: {
-      head: "From your church family",
-      body: "Getting ready can feel like a lot, especially if money is tight. Shepherd of the Hill may be able to help with gear, a meal train for the first weeks, or just an extra set of hands.",
-      button: "Ask the care group for help"
-    },
     next: {
       note: "When baby is here, feeding and safe sleep are the two things worth knowing first. They are waiting for you. For now, the nursery does not have to be finished.",
       paths: [{
@@ -478,11 +458,6 @@ const TOPICS = {
       text: "Cast all your anxiety on him because he cares for you."
     },
     resCat: "Doctors",
-    church: {
-      head: "From your church family",
-      body: "The worry of these early weeks is real, and there are people ready to share it with you. Shepherd of the Hill can connect you with mothers who remember exactly how this feels.",
-      button: "Ask to be paired with a mentor mom"
-    },
     next: {
       note: "A lot of the worry in these weeks is really about feeding and sleep, so those pages might answer the next question. And if it is your own mind that feels loud, there is a page for that too.",
       paths: [{
@@ -561,11 +536,6 @@ const TOPICS = {
       text: "Even the darkness is not dark to you; the night shines like the day."
     },
     resCat: "Mental health",
-    church: {
-      head: "From your church family",
-      body: "Shepherd of the Hill can quietly connect you with a mother who has come through postpartum depression herself, or arrange a few simple meals left at your door while you find your feet again.",
-      button: "Ask about postpartum support"
-    },
     next: {
       note: "If reading this stirred something up, the support page holds the lines that answer day or night, and the listings here can point you to people nearby. And if your body has felt as worn as your mind, there is a page for that too.",
       paths: [{
@@ -624,11 +594,6 @@ const TOPICS = {
       text: "God sets the lonely in families."
     },
     resCat: "Groups & classes",
-    church: {
-      head: "From your church family",
-      body: "Shepherd of the Hill has a gathering for mothers where you can show up without explaining yourself, baby in tow, and leave whenever you need to.",
-      button: "Find the mothers' gathering"
-    },
     next: {
       note: "If the loneliness sits next to a feeling of having lost yourself, the link between them is real. The listings here hold the local groups, and the how-are-you-doing page is always one tap away.",
       paths: [{
@@ -691,11 +656,6 @@ const TOPICS = {
       text: "I have called you by name; you are mine."
     },
     resCat: "Groups & classes",
-    church: {
-      head: "From your church family",
-      body: "Shepherd of the Hill has a women's circle that is not about the baby at all, a place to be known as yourself for an hour. Ask whether childcare is on offer so you can actually go.",
-      button: "Ask about the women's circle"
-    },
     next: {
       note: "Identity and loneliness travel together, so finding your people is a natural next step. And if the not-yourself feeling has tipped into something heavier, the how-are-you-doing page is one tap away.",
       paths: [{
@@ -754,11 +714,6 @@ const TOPICS = {
       text: "Cast your burden on the Lord, and he will sustain you."
     },
     resCat: "Food & money",
-    church: {
-      head: "From your church family",
-      body: "Shepherd of the Hill can sit with you and help sort out which benefits to apply for, and sometimes help with a practical need while you wait for things to come through.",
-      button: "Ask for a hand sorting it out"
-    },
     next: {
       note: "The local listings here gather the food, benefits, and emergency help in one place. And if the load is straining things with a partner, that is worth its own care, and the how-are-you-doing page is here whenever you need it.",
       paths: [{
@@ -817,11 +772,6 @@ const TOPICS = {
       text: "I am fearfully and wonderfully made."
     },
     resCat: "Doctors",
-    church: {
-      head: "From your church family",
-      body: "Healing takes appointments and a little time to yourself, which is hard to find with a baby in arms. Shepherd of the Hill can help with a ride or an hour of childcare so you can get to the ones that matter.",
-      button: "Ask for help getting to appointments"
-    },
     next: {
       note: "How you feel about your body and how you feel about yourself are tangled together, so the identity page is a gentle next step. And if you are still in the early weeks, the recovery page covers what to expect first.",
       paths: [{
@@ -854,7 +804,7 @@ const TOPICS = {
       b: "Desire often drops in the first year, especially with nursing and broken sleep, and that is physiology, plain and simple. Closeness can be a hand on the back, a shared laugh, five minutes sitting together. The rest tends to return as sleep and your own sense of self come back."
     }, {
       h: "If there is no partner in the picture",
-      b: "Maybe you are parenting solo, or your partner is more weight than help right now. This season can be even lonelier for you. Your friends, your family, a counselor, and your church can be the team instead. Finding your people, and the how-are-you-doing page, are both here for you."
+      b: "Maybe you are parenting solo, or your partner is more weight than help right now. This season can be even lonelier for you. Your friends, your family, and a counselor can be the team instead. Finding your people, and the how-are-you-doing page, are both here for you."
     }, {
       h: "Conflict is normal; fear is not",
       b: "Arguing more is part of this season. Feeling afraid of your partner is not. If conflict has turned into control, threats, or anything that makes you feel unsafe, that is a different thing, and the note below has a confidential line you can call any hour."
@@ -880,11 +830,6 @@ const TOPICS = {
       text: "Two are better than one. If either falls, one can help the other up."
     },
     resCat: "Mental health",
-    church: {
-      head: "From your church family",
-      body: "Shepherd of the Hill can point you toward marriage support, couples who have weathered the new-baby strain, or simply a counselor if that is what you need. You are welcome to reach out long before anything feels like a crisis.",
-      button: "Ask about couples support"
-    },
     next: {
       note: "So much of the strain is really the invisible labor piling up, so the money-and-load page sits right next to this one. And if you are carrying it without a partner, finding your people and the how-are-you-doing page are here.",
       paths: [{
@@ -943,11 +888,6 @@ const TOPICS = {
       text: "Come to me, all who are weary, and I will give you rest."
     },
     resCat: "Groups & classes",
-    church: {
-      head: "From your church family",
-      body: "Sometimes the older one just needs somewhere to be a kid for an hour while you tend the baby. Shepherd of the Hill can help with childcare, or a familiar face to give your first some attention that is all theirs.",
-      button: "Ask about help with the older one"
-    },
     next: {
       note: "Splitting yourself between children wears on your own sense of self, so the identity and how-are-you-doing pages are close by. And other mothers of more than one are some of the best company there is, which is what finding your people is for.",
       paths: [{
@@ -1001,11 +941,6 @@ const TOPICS = {
       text: "He who watches over you will not slumber."
     },
     resCat: "Groups & classes",
-    church: {
-      head: "From your church family",
-      body: "A rough sleep stretch wears a person down. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest, even briefly.",
-      button: "Ask the care group for help"
-    },
     next: {
       note: "Around this age, solid food starts to come up as a question, even if you are not there yet. And if the broken sleep is wearing on you, checking in with yourself is always worth it.",
       paths: [{
@@ -1059,11 +994,6 @@ const TOPICS = {
       text: "Taste and see that the Lord is good."
     },
     resCat: "Feeding",
-    church: {
-      head: "From your church family",
-      body: "New stages bring new questions. Shepherd of the Hill can pair you with mothers a little further down the road who have been through this one.",
-      button: "Ask to be paired with a mentor mom"
-    },
     next: {
       note: "If returning to work is on the horizon, that page covers pumping and childcare. Otherwise, there is no rush. The next bite can wait until tomorrow.",
       paths: [{
@@ -1117,11 +1047,6 @@ const TOPICS = {
       text: "The Lord himself goes before you and will be with you."
     },
     resCat: "Feeding",
-    church: {
-      head: "From your church family",
-      body: "This transition is harder than people admit. Shepherd of the Hill can connect you with mothers who have gone back to work and come out the other side.",
-      button: "Ask to be paired with a mentor mom"
-    },
     next: {
       note: "If feeding logistics are the worry, the feeding page has the storage and pumping basics. If it is the goodbye that sits heavy, that part is real too, and worth tending to, not pushing past.",
       paths: [{
@@ -1175,11 +1100,6 @@ const TOPICS = {
       text: "The Lord makes firm the steps of the one who delights in him."
     },
     resCat: "Neurodivergence & development",
-    church: {
-      head: "From your church family",
-      body: "Watching your baby grow is joyful, and sometimes it raises questions. Shepherd of the Hill walks alongside families at every stage, however development unfolds.",
-      button: "Ask the care group for help"
-    },
     next: {
       note: "The first birthday is coming up faster than it seems. That page covers the year-one visit and what changes. If a question about development is nagging at you, there is a gentle page for exactly that.",
       paths: [{
@@ -1233,11 +1153,6 @@ const TOPICS = {
       text: "I am fearfully and wonderfully made."
     },
     resCat: "Neurodivergence & development",
-    church: {
-      head: "You are not walking this alone",
-      body: "Whatever you are noticing or wondering, Shepherd of the Hill walks alongside families at every stage and every ability. We can sit with you, pray with you, and help you find the next step, on your timeline, not anyone else's.",
-      button: "Reach out to the care group"
-    },
     next: {
       note: "If you are ready for a next step, the local listings here include Arizona's free early intervention program and parent-to-parent support from families who have been exactly where you are. And if you just need a minute to sit with this, that is alright too.",
       paths: [{
@@ -1291,11 +1206,6 @@ const TOPICS = {
       text: "For this child I prayed, and the Lord granted what I asked."
     },
     resCat: "Doctors",
-    church: {
-      head: "From your church family",
-      body: "A first birthday is worth celebrating, and so is everything you carried to get here. Shepherd of the Hill would love to mark this milestone with your family.",
-      button: "Ask the care group for help"
-    },
     next: {
       note: "You have reached the far edge of what these pages cover, which means you have come a long way. If a question about how your little one is growing is on your mind, there is a gentle page for that. So is a moment to just be proud.",
       paths: [{
@@ -1531,12 +1441,7 @@ const SUPPORT = {
     cite: "Psalm 34:18",
     text: "The Lord is near to the brokenhearted."
   },
-  resCat: "Mental health",
-  church: {
-    head: "Your church is here",
-    body: "Shepherd of the Hill has a care group for mothers. Come exactly as you are.",
-    button: "Reach the care group"
-  }
+  resCat: "Mental health"
 };
 const DISTRESS = "sad cry crying depress anxious anxiety overwhelm too much alone help cant lonely hopeless ppd hard heavy".split(" ");
 
@@ -2965,12 +2870,7 @@ function Home({
       fontSize: 13.5,
       margin: 0
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: C.teal,
-      fontWeight: 500
-    }
-  }, "Shepherd"), " of the Hill \xB7 Flagstaff")))), /*#__PURE__*/React.createElement(Section, {
+  }, "Made with love in Flagstaff")))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 28,
       paddingBottom: 0
@@ -3617,7 +3517,7 @@ function Topic({
       paddingTop: 16,
       paddingBottom: 56
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, t.church))), t.next && /*#__PURE__*/React.createElement(Section, {
+  }, t.church && /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, t.church))), t.next && /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 0,
       paddingBottom: 64
@@ -3908,7 +3808,7 @@ function Support({
       paddingTop: 12,
       paddingBottom: 56
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, s.church))));
+  }, s.church && /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, s.church))));
 }
 
 // =========================================================================
@@ -4132,12 +4032,7 @@ function MamaShepherd() {
       color: C.ink4,
       lineHeight: 1.7
     }
-  }, "A ministry of ", /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: C.teal,
-      fontWeight: 500
-    }
-  }, "Shepherd"), " of the Hill, Flagstaff AZ.", /*#__PURE__*/React.createElement("br", null), "This app shares information. It is not medical advice.", /*#__PURE__*/React.createElement("br", null), "For a medical emergency, call 911."), /*#__PURE__*/React.createElement("div", {
+  }, "This app shares information. It is not medical advice.", /*#__PURE__*/React.createElement("br", null), "For a medical emergency, call 911."), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: `1px solid ${C.border}`,
       maxWidth: 280,
@@ -4155,19 +4050,7 @@ function MamaShepherd() {
     style: {
       color: "#C0645A"
     }
-  }, "\u2665"), " in Flagstaff"), /*#__PURE__*/React.createElement("a", {
-    href: "https://www.sothflagstaff.org/WP/",
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      fontFamily: LABEL,
-      fontSize: 11.5,
-      fontWeight: 600,
-      letterSpacing: 0.5,
-      color: C.ink4,
-      textDecoration: "none"
-    }
-  }, "Shepherd of the Hill \xB7 Flagstaff")))), /*#__PURE__*/React.createElement(BottomNav, {
+  }, "\u2665"), " in Flagstaff")))), /*#__PURE__*/React.createElement(BottomNav, {
     tab: tab,
     go: go
   }));
