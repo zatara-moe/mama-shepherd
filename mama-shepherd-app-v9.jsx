@@ -106,7 +106,7 @@ const TOPICS = {
       {title:"Signs of a good latch", source:"WIC Breastfeeding Support (USDA)", url:"https://wicbreastfeeding.fns.usda.gov/steps-and-signs-good-latch"},
     ],
     safety:"Call your pediatrician if baby has fewer than 6 wet diapers a day, will not wake to feed, or seems to be losing weight.",
-    verse:{label:"For the night feeds", ref:"Isaiah 40:11", text:"He gently leads those that have young."},
+    verse:{label:"For the night feeds", cite:"Isaiah 40:11", text:"He gently leads those that have young."},
     resCat:"Feeding",
     church:{head:"From your church family", body:"Some mothers at Shepherd of the Hill have been through the hard early weeks and offered to walk alongside new moms.", button:"Ask to be paired with a mentor mom"},
     next:{note:"Some moms read about sleep next, since feeding and sleep are tangled together right now. Others just need to close the screen and feed the baby. Both are right.", paths:[{label:"Sleep in the early weeks", go:"sleep"},{label:"How are you doing?", go:"support"}]},
@@ -130,7 +130,7 @@ const TOPICS = {
       {title:"Safe sleep tips for tired parents", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Safe-Sleep-Tips-for-Sleep-Deprived-Parents.aspx"},
     ],
     safety:"Babies should always sleep alone, on their back, in a bare crib or bassinet. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is hard to wake, will not feed, or seems unusually drowsy.",
-    verse:{label:"For the long nights", ref:"Psalm 4:8", text:"In peace I will lie down and sleep."},
+    verse:{label:"For the long nights", cite:"Psalm 4:8", text:"In peace I will lie down and sleep."},
     resCat:"Groups & classes",
     church:{head:"From your church family", body:"Some weeks the exhaustion is the hardest part. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest.", button:"Ask the care group for help"},
     next:{note:"If the nights have you worn thin, it may be worth a look at how you are doing, not just the baby. Or step away from the screen and rest while you can.", paths:[{label:"How are you doing?", go:"support"},{label:"Your body after birth", go:"recovery"}]},
@@ -153,7 +153,7 @@ const TOPICS = {
       {title:"Support for after pregnancy", source:"CDC HEAR HER", url:"https://www.cdc.gov/hearher/caring/"},
     ],
     safety:"Some symptoms need care right away. Call your doctor now, or go to the ER, if you soak more than one pad an hour, pass clots bigger than a golf ball, have a fever, a bad headache that will not go away, changes in your vision, trouble breathing, chest pain, or swelling and pain in one leg. Always mention you gave birth recently. Trust your gut: if something feels wrong, get help.",
-    verse:{label:"While you heal", ref:"Psalm 147:3", text:"He heals the brokenhearted and binds up their wounds."},
+    verse:{label:"While you heal", cite:"Psalm 147:3", text:"He heals the brokenhearted and binds up their wounds."},
     resCat:"Mental health",
     church:{head:"Your church is here", body:"Healing is hard to do while caring for a newborn. Shepherd of the Hill can bring a meal, hold the baby, or simply sit with you for an afternoon.", button:"Ask the care group for help"},
     next:{note:"Healing is slow, and slow is how it is meant to go. When you are ready, the local listings here can connect you with people nearby. And if your mind has felt heavy too, there is a page for that. For now, rest counts as doing something.", paths:[{label:"Find support near you", go:"dir:Mental health"},{label:"How are you doing?", go:"support"}]},
@@ -176,7 +176,7 @@ const TOPICS = {
       {title:"A parent's guide to safe sleep", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"},
     ],
     safety:"Set up the car seat and a safe sleep space before baby comes home. A rear-facing seat goes in the back, never in front of an active airbag. The sleep space stays bare: firm flat mattress, fitted sheet, nothing else.",
-    verse:{label:"While you wait", ref:"Psalm 139:13", text:"You knit me together in my mother's womb."},
+    verse:{label:"While you wait", cite:"Psalm 139:13", text:"You knit me together in my mother's womb."},
     resCat:"Birth & prenatal",
     church:{head:"From your church family", body:"Getting ready can feel like a lot, especially if money is tight. Shepherd of the Hill may be able to help with gear, a meal train for the first weeks, or just an extra set of hands.", button:"Ask the care group for help"},
     next:{note:"When baby is here, feeding and safe sleep are the two things worth knowing first. They are waiting for you. For now, the nursery does not have to be finished.", paths:[{label:"Feeding your baby", go:"feeding"},{label:"Sleep in the early weeks", go:"sleep"}]},
@@ -200,7 +200,7 @@ const TOPICS = {
     ],
     safety:"Call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
     safetyTop:"Most of the time, none of this applies, and you can read on with an easy mind. But call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
-    verse:{label:"When you are worried", ref:"1 Peter 5:7", text:"Cast all your anxiety on him because he cares for you."},
+    verse:{label:"When you are worried", cite:"1 Peter 5:7", text:"Cast all your anxiety on him because he cares for you."},
     resCat:"Doctors",
     church:{head:"From your church family", body:"The worry of these early weeks is real, and there are people ready to share it with you. Shepherd of the Hill can connect you with mothers who remember exactly how this feels.", button:"Ask to be paired with a mentor mom"},
     next:{note:"A lot of the worry in these weeks is really about feeding and sleep, so those pages might answer the next question. And if it is your own mind that feels loud, there is a page for that too.", paths:[{label:"Feeding your baby", go:"feeding"},{label:"How are you doing?", go:"support"}]},
@@ -230,7 +230,7 @@ const TOPICS = {
       {title:"Postpartum depression and breastfeeding: you can do both", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Postpartum-Depression-Breastfeeding.aspx"},
     ],
     safety:"Call your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262 (free, day or night), if low mood, anxiety, or scary thoughts last more than two weeks, get worse, or make it hard to care for yourself or the baby. Some signs need help the same day: not sleeping at all for several days, seeing or hearing things others do not, believing things that are not true, thoughts that feel like commands, or any thought of harming yourself or the baby. For those, call or text 988, or call the Flagstaff Guidance Center crisis line at 877-756-4090, or go to the emergency room. The people who answer these lines hear from new mothers every day and are trained for exactly this.",
-    verse:{label:"For the thoughts you have not said out loud", ref:"Psalm 139:12", text:"Even the darkness is not dark to you; the night shines like the day."},
+    verse:{label:"For the thoughts you have not said out loud", cite:"Psalm 139:12", text:"Even the darkness is not dark to you; the night shines like the day."},
     resCat:"Mental health",
     church:{head:"From your church family", body:"Shepherd of the Hill can quietly connect you with a mother who has come through postpartum depression herself, or arrange a few simple meals left at your door while you find your feet again.", button:"Ask about postpartum support"},
     next:{note:"If reading this stirred something up, the support page holds the lines that answer day or night, and the listings here can point you to people nearby. And if your body has felt as worn as your mind, there is a page for that too.", paths:[{label:"Find support near you", go:"dir:Mental health"},{label:"Your body after birth", go:"recovery"}]},
@@ -255,7 +255,7 @@ const TOPICS = {
       {title:"Flagstaff Mom Collective: local guides, events, and a community of moms", source:"Flagstaff Mom Collective", url:"https://flagstaffmom.com/"},
     ],
     safety:"Loneliness that lifts when you connect is normal. But if the low feeling does not move even on a good day, if things you used to enjoy have gone flat, or if you find yourself pulling away from everyone on purpose for more than two weeks, that can be depression rather than isolation. Call your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262. The how-are-you-doing page has the local mental-health listings too.",
-    verse:{label:"For the lonely afternoons", ref:"Psalm 68:6", text:"God sets the lonely in families."},
+    verse:{label:"For the lonely afternoons", cite:"Psalm 68:6", text:"God sets the lonely in families."},
     resCat:"Groups & classes",
     church:{head:"From your church family", body:"Shepherd of the Hill has a gathering for mothers where you can show up without explaining yourself, baby in tow, and leave whenever you need to.", button:"Find the mothers' gathering"},
     next:{note:"If the loneliness sits next to a feeling of having lost yourself, the link between them is real. The listings here hold the local groups, and the how-are-you-doing page is always one tap away.", paths:[{label:"Find groups near you", go:"dir:Groups & classes"},{label:"How are you doing?", go:"support"}]},
@@ -281,7 +281,7 @@ const TOPICS = {
       {title:"Her TED talk, the Motherhood Sessions podcast, and her essays in one place", source:"alexandrasacksmd.com", url:"https://www.alexandrasacksmd.com/"},
     ],
     safety:"Feeling unmoored, ambivalent, or not-yourself is part of this season, and it usually eases as you talk about it and time passes. But if the low feeling does not lift even on a good day, if you cannot feel pleasure in anything, if you are pulling away from everyone, or if you have any thought of harming yourself or the baby, that is past matrescence and worth a call. Reach your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262. The how-are-you-doing page has more.",
-    verse:{label:"For when you cannot find yourself", ref:"Isaiah 43:1", text:"I have called you by name; you are mine."},
+    verse:{label:"For when you cannot find yourself", cite:"Isaiah 43:1", text:"I have called you by name; you are mine."},
     resCat:"Groups & classes",
     church:{head:"From your church family", body:"Shepherd of the Hill has a women's circle that is not about the baby at all, a place to be known as yourself for an hour. Ask whether childcare is on offer so you can actually go.", button:"Ask about the women's circle"},
     next:{note:"Identity and loneliness travel together, so finding your people is a natural next step. And if the not-yourself feeling has tipped into something heavier, the how-are-you-doing page is one tap away.", paths:[{label:"Finding your people", go:"findingYourPeople"},{label:"How are you doing?", go:"support"}]},
@@ -306,7 +306,7 @@ const TOPICS = {
       {title:"Fair Play: making the invisible mental load visible and shared", source:"Eve Rodsky. Ask for it free at Flagstaff City-Coconino County Public Library", url:"https://www.goodreads.com/book/show/52530690"},
     ],
     safety:"If money worries have you skipping meals so the baby can eat, or you are out of formula or food right now, that is something you can solve today: call 211, or reach the Flagstaff Family Food Center in the listings below, and ask about WIC and emergency food. And if the weight has tipped into feeling hopeless, numb, or like the people you love would be better off without you, that is depression speaking, not truth. Call or text the National Maternal Mental Health Hotline at 833-852-6262, or 988. You are worth helping.",
-    verse:{label:"For the weight you carry", ref:"Psalm 55:22", text:"Cast your burden on the Lord, and he will sustain you."},
+    verse:{label:"For the weight you carry", cite:"Psalm 55:22", text:"Cast your burden on the Lord, and he will sustain you."},
     resCat:"Food & money",
     church:{head:"From your church family", body:"Shepherd of the Hill can sit with you and help sort out which benefits to apply for, and sometimes help with a practical need while you wait for things to come through.", button:"Ask for a hand sorting it out"},
     next:{note:"The local listings here gather the food, benefits, and emergency help in one place. And if the load is straining things with a partner, that is worth its own care, and the how-are-you-doing page is here whenever you need it.", paths:[{label:"Find local help", go:"dir:Food & money"},{label:"How are you doing?", go:"support"}]},
@@ -331,7 +331,7 @@ const TOPICS = {
       {title:"Diastasis recti: what it is and how therapy helps it close", source:"University of Utah Health", url:"https://healthcare.utah.edu/womens-health/postpartum/pelvic-floor-disorders/diastasis-recti"},
     ],
     safety:"Some symptoms need a call, not a wait: bleeding that soaks a pad an hour, a fever, a hot or painful spot in your breast or leg, a cesarean or tear scar that reopens or oozes, or a feeling that something is falling or bulging out of you, which can be a sign of prolapse. And if pain or leaking is keeping you from daily life, that alone is reason enough to be seen. Call your doctor for these. For an emergency, call 911.",
-    verse:{label:"For the body in the mirror", ref:"Psalm 139:14", text:"I am fearfully and wonderfully made."},
+    verse:{label:"For the body in the mirror", cite:"Psalm 139:14", text:"I am fearfully and wonderfully made."},
     resCat:"Doctors",
     church:{head:"From your church family", body:"Healing takes appointments and a little time to yourself, which is hard to find with a baby in arms. Shepherd of the Hill can help with a ride or an hour of childcare so you can get to the ones that matter.", button:"Ask for help getting to appointments"},
     next:{note:"How you feel about your body and how you feel about yourself are tangled together, so the identity page is a gentle next step. And if you are still in the early weeks, the recovery page covers what to expect first.", paths:[{label:"Your identity", go:"yourIdentity"},{label:"Your body after birth", go:"recovery"}]},
@@ -356,7 +356,7 @@ const TOPICS = {
       {title:"Balancing the parent role with your relationship needs", source:"University of Missouri Extension", url:"https://extension.missouri.edu/news/balancing-the-parent-role-with-relationship-needs"},
     ],
     safety:"Disagreeing more in this season is normal. Being afraid of your partner is not. If your partner controls the money or where you go, threatens you, or hurts you, or if you simply are not sure whether what is happening counts, you can talk it through confidentially, any hour, with the National Domestic Violence Hotline at 1-800-799-7233 (or text START to 88788). In immediate danger, call 911. Postpartum can be a time when this begins or worsens, and reaching out is never an overreaction.",
-    verse:{label:"On not carrying it alone", ref:"Ecclesiastes 4:9-10", text:"Two are better than one. If either falls, one can help the other up."},
+    verse:{label:"On not carrying it alone", cite:"Ecclesiastes 4:9-10", text:"Two are better than one. If either falls, one can help the other up."},
     resCat:"Mental health",
     church:{head:"From your church family", body:"Shepherd of the Hill can point you toward marriage support, couples who have weathered the new-baby strain, or simply a counselor if that is what you need. You are welcome to reach out long before anything feels like a crisis.", button:"Ask about couples support"},
     next:{note:"So much of the strain is really the invisible labor piling up, so the money-and-load page sits right next to this one. And if you are carrying it without a partner, finding your people and the how-are-you-doing page are here.", paths:[{label:"Money and the mental load", go:"moneyLoad"},{label:"How are you doing?", go:"support"}]},
@@ -381,7 +381,7 @@ const TOPICS = {
       {title:"Helping your kids adjust to life with the new baby", source:"Janet Lansbury", url:"https://www.janetlansbury.com/2013/04/helping-kids-adjust-to-life-with-the-new-baby/"},
     ],
     safety:"A little rough handling is common, but a young child should not be left alone with the baby, even for a minute, until you are sure. If an older child's aggression toward the baby is intense or constant, or a usually-steady child becomes withdrawn, stops eating or sleeping, or talks about hurting themselves or the baby, check in with your pediatrician. And if you feel your own anger spike in the chaos in a way that scares you, that is worth a call too, to your doctor or the National Maternal Mental Health Hotline at 833-852-6262. Stretched thin is normal. Frightened of your own reactions is a signal to reach for support.",
-    verse:{label:"For the days you are stretched thin", ref:"Matthew 11:28", text:"Come to me, all who are weary, and I will give you rest."},
+    verse:{label:"For the days you are stretched thin", cite:"Matthew 11:28", text:"Come to me, all who are weary, and I will give you rest."},
     resCat:"Groups & classes",
     church:{head:"From your church family", body:"Sometimes the older one just needs somewhere to be a kid for an hour while you tend the baby. Shepherd of the Hill can help with childcare, or a familiar face to give your first some attention that is all theirs.", button:"Ask about help with the older one"},
     next:{note:"Splitting yourself between children wears on your own sense of self, so the identity and how-are-you-doing pages are close by. And other mothers of more than one are some of the best company there is, which is what finding your people is for.", paths:[{label:"Your identity", go:"yourIdentity"},{label:"Finding your people", go:"findingYourPeople"}]},
@@ -404,7 +404,7 @@ const TOPICS = {
       {title:"Safe sleep tips for tired parents", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Safe-Sleep-Tips-for-Sleep-Deprived-Parents.aspx"},
     ],
     safety:"Keep placing baby on their back for every sleep, on a firm flat surface with nothing else in it. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is very hard to wake, will not feed, or seems unusually drowsy.",
-    verse:{label:"For the in-between nights", ref:"Psalm 121:3", text:"He who watches over you will not slumber."},
+    verse:{label:"For the in-between nights", cite:"Psalm 121:3", text:"He who watches over you will not slumber."},
     resCat:"Groups & classes",
     church:{head:"From your church family", body:"A rough sleep stretch wears a person down. Shepherd of the Hill can arrange a meal or an hour of quiet so you can rest, even briefly.", button:"Ask the care group for help"},
     next:{note:"Around this age, solid food starts to come up as a question, even if you are not there yet. And if the broken sleep is wearing on you, checking in with yourself is always worth it.", paths:[{label:"Starting solid foods", go:"solids"},{label:"How are you doing?", go:"support"}]},
@@ -427,7 +427,7 @@ const TOPICS = {
       {title:"Baby food and feeding basics", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/healthy-living/growing-healthy/Pages/baby-food-and-feeding.aspx"},
     ],
     safety:"Always feed solids with baby sitting upright, never lying back, and stay with them while they eat. Skip choking hazards like whole nuts, popcorn, whole grapes, and chunks of hard food. Honey is not safe before 12 months. Stop a new food and call your pediatrician if you see a rash, vomiting, or diarrhea.",
-    verse:{label:"At the table", ref:"Psalm 34:8", text:"Taste and see that the Lord is good."},
+    verse:{label:"At the table", cite:"Psalm 34:8", text:"Taste and see that the Lord is good."},
     resCat:"Feeding",
     church:{head:"From your church family", body:"New stages bring new questions. Shepherd of the Hill can pair you with mothers a little further down the road who have been through this one.", button:"Ask to be paired with a mentor mom"},
     next:{note:"If returning to work is on the horizon, that page covers pumping and childcare. Otherwise, there is no rush. The next bite can wait until tomorrow.", paths:[{label:"Going back to work", go:"backToWork"},{label:"Wondering about development", go:"wondering"}]},
@@ -450,7 +450,7 @@ const TOPICS = {
       {title:"Breast milk storage and handling", source:"CDC", url:"https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"},
     ],
     safety:"Follow safe storage for pumped milk: clean hands and parts, label with the date, refrigerate or freeze promptly, and use older milk first. If pumping causes pain, redness, or you feel feverish, call your doctor or a lactation consultant.",
-    verse:{label:"For the hard goodbyes", ref:"Deuteronomy 31:8", text:"The Lord himself goes before you and will be with you."},
+    verse:{label:"For the hard goodbyes", cite:"Deuteronomy 31:8", text:"The Lord himself goes before you and will be with you."},
     resCat:"Feeding",
     church:{head:"From your church family", body:"This transition is harder than people admit. Shepherd of the Hill can connect you with mothers who have gone back to work and come out the other side.", button:"Ask to be paired with a mentor mom"},
     next:{note:"If feeding logistics are the worry, the feeding page has the storage and pumping basics. If it is the goodbye that sits heavy, that part is real too, and worth tending to, not pushing past.", paths:[{label:"Feeding your baby", go:"feeding"},{label:"How are you doing?", go:"support"}]},
@@ -473,7 +473,7 @@ const TOPICS = {
       {title:"Developmental milestones: 12 months", source:"HealthyChildren.org (AAP)", url:"https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-12-Months.aspx"},
     ],
     safety:"Do not use a baby walker, which the AAP advises against because of falls and burns. Keep stairs gated, heavy furniture anchored, and hot drinks far from edges. Talk to your pediatrician if your baby is not moving at all by around 9 months, is very stiff or very floppy, or seems to use only one side of the body.",
-    verse:{label:"As they explore", ref:"Psalm 37:23", text:"The Lord makes firm the steps of the one who delights in him."},
+    verse:{label:"As they explore", cite:"Psalm 37:23", text:"The Lord makes firm the steps of the one who delights in him."},
     resCat:"Neurodivergence & development",
     church:{head:"From your church family", body:"Watching your baby grow is joyful, and sometimes it raises questions. Shepherd of the Hill walks alongside families at every stage, however development unfolds.", button:"Ask the care group for help"},
     next:{note:"The first birthday is coming up faster than it seems. That page covers the year-one visit and what changes. If a question about development is nagging at you, there is a gentle page for exactly that.", paths:[{label:"Almost one", go:"almostOne"},{label:"Wondering about development", go:"wondering"}]},
@@ -496,7 +496,7 @@ const TOPICS = {
       {title:"How to refer your child to Arizona Early Intervention", source:"Arizona DES (AzEIP)", url:"https://des.az.gov/services/developmental-disabilities/early-intervention/refer-a-child-to-azeip"},
     ],
     safety:"Some signs are worth a call to your pediatrician sooner rather than later, not as an emergency, just a conversation: your child loses a skill they once had, does not respond to their name or to sounds, does not make eye contact or share smiles, or is not babbling, pointing, or using gestures by around their first birthday. You can also call Arizona Early Intervention directly with any concern. Trust what you are seeing.",
-    verse:{label:"Held as they are", ref:"Psalm 139:14", text:"I am fearfully and wonderfully made."},
+    verse:{label:"Held as they are", cite:"Psalm 139:14", text:"I am fearfully and wonderfully made."},
     resCat:"Neurodivergence & development",
     church:{head:"You are not walking this alone", body:"Whatever you are noticing or wondering, Shepherd of the Hill walks alongside families at every stage and every ability. We can sit with you, pray with you, and help you find the next step, on your timeline, not anyone else's.", button:"Reach out to the care group"},
     next:{note:"If you are ready for a next step, the local listings here include Arizona's free early intervention program and parent-to-parent support from families who have been exactly where you are. And if you just need a minute to sit with this, that is alright too.", paths:[{label:"Find support near you", go:"dir:Neurodivergence & development"},{label:"How are you doing?", go:"support"}]},
@@ -519,7 +519,7 @@ const TOPICS = {
       {title:"The 1-year well-child checkup, explained", source:"Nemours KidsHealth", url:"https://kidshealth.org/en/parents/checkup-1-yr.html"},
     ],
     safety:"Keep whole milk, not low-fat, until age 2 unless your pediatrician advises otherwise, and avoid sugary drinks. Tell your doctor if your baby has lost skills they once had, or is not pointing, babbling, or trying to stand by their first birthday. Early questions are always worth asking.",
-    verse:{label:"At the first year", ref:"1 Samuel 1:27", text:"For this child I prayed, and the Lord granted what I asked."},
+    verse:{label:"At the first year", cite:"1 Samuel 1:27", text:"For this child I prayed, and the Lord granted what I asked."},
     resCat:"Doctors",
     church:{head:"From your church family", body:"A first birthday is worth celebrating, and so is everything you carried to get here. Shepherd of the Hill would love to mark this milestone with your family.", button:"Ask the care group for help"},
     next:{note:"You have reached the far edge of what these pages cover, which means you have come a long way. If a question about how your little one is growing is on your mind, there is a gentle page for that. So is a moment to just be proud.", paths:[{label:"Wondering about development", go:"wondering"},{label:"How are you doing?", go:"support"}]},
@@ -606,7 +606,7 @@ const SUPPORT = {
     {label:"Maternal Mental Health Hotline", phone:"8338526262"},
     {label:"Arizona Postpartum Warmline", phone:"8884346667"},
   ],
-  verse:{label:"When your heart is heavy", ref:"Psalm 34:18", text:"The Lord is near to the brokenhearted."},
+  verse:{label:"When your heart is heavy", cite:"Psalm 34:18", text:"The Lord is near to the brokenhearted."},
   resCat:"Mental health",
   church:{head:"Your church is here", body:"Shepherd of the Hill has a care group for mothers. Come exactly as you are.", button:"Reach the care group"},
 };
@@ -800,7 +800,14 @@ function ResourceCard({ r, onCall }) {
   );
 }
 
-function Verse({ label, ref: vref, text }) {
+// Guardrail: "ref" is reserved by React. This wrapper strips it so verse
+// data can use either "ref" or "cite" and never crash rendering.
+function Verse(props) {
+  const p = props || {};
+  const cite = p.cite != null ? p.cite : p.ref;
+  return <VerseImpl label={p.label} cite={cite} text={p.text} />;
+}
+function VerseImpl({ label, cite: vref, text }) {
   return (
     <div style={{ background: C.blueBg, borderRadius: 18, padding: "26px 28px", textAlign: "center" }}>
       {label && <div style={{ fontFamily: LABEL, fontSize: 11, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: C.blue, marginBottom: 12 }}>{label}</div>}
@@ -1040,10 +1047,10 @@ function Home({ go, setBand }) {
 
   // Verse rotates gently with the time of day
   const verse = hour < 12
-    ? { text: "He gently leads those that have young.", ref: "Isaiah 40:11" }
+    ? { text: "He gently leads those that have young.", cite: "Isaiah 40:11" }
     : hour < 17
-    ? { text: "The Lord is your keeper.", ref: "Psalm 121:5" }
-    : { text: "In peace I will lie down and sleep.", ref: "Psalm 4:8" };
+    ? { text: "The Lord is your keeper.", cite: "Psalm 121:5" }
+    : { text: "In peace I will lie down and sleep.", cite: "Psalm 4:8" };
 
   const paths = [
     { icon:"droplet", ink:C.blue, tint:C.blueBg, label:"Feeding", desc:"How much, how often, what's normal.", go:() => go("topic:feeding") },
@@ -1133,7 +1140,7 @@ function Home({ go, setBand }) {
             <div style={{ fontFamily: DISPLAY, fontSize: 15, fontWeight: 500, fontStyle: "italic", color: C.ink4, lineHeight: 1.55 }}>
               “{verse.text}”
             </div>
-            <div style={{ fontFamily: LABEL, fontSize: 11, color: C.ink4, marginTop: 6 }}>{verse.ref}</div>
+            <div style={{ fontFamily: LABEL, fontSize: 11, color: C.ink4, marginTop: 6 }}>{verse.cite}</div>
           </div>
         </Reveal>
       </Section>

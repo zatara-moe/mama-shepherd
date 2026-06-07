@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- build: 2026-06-06-ref-guardrail-v2 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -71,6 +72,10 @@
     if (!window.React || !window.ReactDOM) { setTimeout(boot, 30); return; }
     var React = window.React, ReactDOM = window.ReactDOM;
     var useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
+    function verseProps(v) {
+      v = v || {};
+      return { label: v.label, text: v.text, cite: v.cite != null ? v.cite : v.ref };
+    }
 // =========================================================================
 // Mama Shepherd — v1 "Pathways spine" edition
 //
@@ -232,7 +237,7 @@ const TOPICS = {
     safety: "Call your pediatrician if baby has fewer than 6 wet diapers a day, will not wake to feed, or seems to be losing weight.",
     verse: {
       label: "For the night feeds",
-      ref: "Isaiah 40:11",
+      cite: "Isaiah 40:11",
       text: "He gently leads those that have young."
     },
     resCat: "Feeding",
@@ -294,7 +299,7 @@ const TOPICS = {
     safety: "Babies should always sleep alone, on their back, in a bare crib or bassinet. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is hard to wake, will not feed, or seems unusually drowsy.",
     verse: {
       label: "For the long nights",
-      ref: "Psalm 4:8",
+      cite: "Psalm 4:8",
       text: "In peace I will lie down and sleep."
     },
     resCat: "Groups & classes",
@@ -352,7 +357,7 @@ const TOPICS = {
     safety: "Some symptoms need care right away. Call your doctor now, or go to the ER, if you soak more than one pad an hour, pass clots bigger than a golf ball, have a fever, a bad headache that will not go away, changes in your vision, trouble breathing, chest pain, or swelling and pain in one leg. Always mention you gave birth recently. Trust your gut: if something feels wrong, get help.",
     verse: {
       label: "While you heal",
-      ref: "Psalm 147:3",
+      cite: "Psalm 147:3",
       text: "He heals the brokenhearted and binds up their wounds."
     },
     resCat: "Mental health",
@@ -410,7 +415,7 @@ const TOPICS = {
     safety: "Set up the car seat and a safe sleep space before baby comes home. A rear-facing seat goes in the back, never in front of an active airbag. The sleep space stays bare: firm flat mattress, fitted sheet, nothing else.",
     verse: {
       label: "While you wait",
-      ref: "Psalm 139:13",
+      cite: "Psalm 139:13",
       text: "You knit me together in my mother's womb."
     },
     resCat: "Birth & prenatal",
@@ -469,7 +474,7 @@ const TOPICS = {
     safetyTop: "Most of the time, none of this applies, and you can read on with an easy mind. But call your pediatrician right away if baby looks deeply yellow or the yellow reaches the legs, is hard to wake or very floppy, will not feed, has a fever, or seems to be getting worse rather than better. When something feels wrong, trust that feeling and call.",
     verse: {
       label: "When you are worried",
-      ref: "1 Peter 5:7",
+      cite: "1 Peter 5:7",
       text: "Cast all your anxiety on him because he cares for you."
     },
     resCat: "Doctors",
@@ -552,7 +557,7 @@ const TOPICS = {
     safety: "Call your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262 (free, day or night), if low mood, anxiety, or scary thoughts last more than two weeks, get worse, or make it hard to care for yourself or the baby. Some signs need help the same day: not sleeping at all for several days, seeing or hearing things others do not, believing things that are not true, thoughts that feel like commands, or any thought of harming yourself or the baby. For those, call or text 988, or call the Flagstaff Guidance Center crisis line at 877-756-4090, or go to the emergency room. The people who answer these lines hear from new mothers every day and are trained for exactly this.",
     verse: {
       label: "For the thoughts you have not said out loud",
-      ref: "Psalm 139:12",
+      cite: "Psalm 139:12",
       text: "Even the darkness is not dark to you; the night shines like the day."
     },
     resCat: "Mental health",
@@ -615,7 +620,7 @@ const TOPICS = {
     safety: "Loneliness that lifts when you connect is normal. But if the low feeling does not move even on a good day, if things you used to enjoy have gone flat, or if you find yourself pulling away from everyone on purpose for more than two weeks, that can be depression rather than isolation. Call your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262. The how-are-you-doing page has the local mental-health listings too.",
     verse: {
       label: "For the lonely afternoons",
-      ref: "Psalm 68:6",
+      cite: "Psalm 68:6",
       text: "God sets the lonely in families."
     },
     resCat: "Groups & classes",
@@ -682,7 +687,7 @@ const TOPICS = {
     safety: "Feeling unmoored, ambivalent, or not-yourself is part of this season, and it usually eases as you talk about it and time passes. But if the low feeling does not lift even on a good day, if you cannot feel pleasure in anything, if you are pulling away from everyone, or if you have any thought of harming yourself or the baby, that is past matrescence and worth a call. Reach your doctor, or call or text the National Maternal Mental Health Hotline at 833-852-6262. The how-are-you-doing page has more.",
     verse: {
       label: "For when you cannot find yourself",
-      ref: "Isaiah 43:1",
+      cite: "Isaiah 43:1",
       text: "I have called you by name; you are mine."
     },
     resCat: "Groups & classes",
@@ -745,7 +750,7 @@ const TOPICS = {
     safety: "If money worries have you skipping meals so the baby can eat, or you are out of formula or food right now, that is something you can solve today: call 211, or reach the Flagstaff Family Food Center in the listings below, and ask about WIC and emergency food. And if the weight has tipped into feeling hopeless, numb, or like the people you love would be better off without you, that is depression speaking, not truth. Call or text the National Maternal Mental Health Hotline at 833-852-6262, or 988. You are worth helping.",
     verse: {
       label: "For the weight you carry",
-      ref: "Psalm 55:22",
+      cite: "Psalm 55:22",
       text: "Cast your burden on the Lord, and he will sustain you."
     },
     resCat: "Food & money",
@@ -808,7 +813,7 @@ const TOPICS = {
     safety: "Some symptoms need a call, not a wait: bleeding that soaks a pad an hour, a fever, a hot or painful spot in your breast or leg, a cesarean or tear scar that reopens or oozes, or a feeling that something is falling or bulging out of you, which can be a sign of prolapse. And if pain or leaking is keeping you from daily life, that alone is reason enough to be seen. Call your doctor for these. For an emergency, call 911.",
     verse: {
       label: "For the body in the mirror",
-      ref: "Psalm 139:14",
+      cite: "Psalm 139:14",
       text: "I am fearfully and wonderfully made."
     },
     resCat: "Doctors",
@@ -871,7 +876,7 @@ const TOPICS = {
     safety: "Disagreeing more in this season is normal. Being afraid of your partner is not. If your partner controls the money or where you go, threatens you, or hurts you, or if you simply are not sure whether what is happening counts, you can talk it through confidentially, any hour, with the National Domestic Violence Hotline at 1-800-799-7233 (or text START to 88788). In immediate danger, call 911. Postpartum can be a time when this begins or worsens, and reaching out is never an overreaction.",
     verse: {
       label: "On not carrying it alone",
-      ref: "Ecclesiastes 4:9-10",
+      cite: "Ecclesiastes 4:9-10",
       text: "Two are better than one. If either falls, one can help the other up."
     },
     resCat: "Mental health",
@@ -934,7 +939,7 @@ const TOPICS = {
     safety: "A little rough handling is common, but a young child should not be left alone with the baby, even for a minute, until you are sure. If an older child's aggression toward the baby is intense or constant, or a usually-steady child becomes withdrawn, stops eating or sleeping, or talks about hurting themselves or the baby, check in with your pediatrician. And if you feel your own anger spike in the chaos in a way that scares you, that is worth a call too, to your doctor or the National Maternal Mental Health Hotline at 833-852-6262. Stretched thin is normal. Frightened of your own reactions is a signal to reach for support.",
     verse: {
       label: "For the days you are stretched thin",
-      ref: "Matthew 11:28",
+      cite: "Matthew 11:28",
       text: "Come to me, all who are weary, and I will give you rest."
     },
     resCat: "Groups & classes",
@@ -992,7 +997,7 @@ const TOPICS = {
     safety: "Keep placing baby on their back for every sleep, on a firm flat surface with nothing else in it. Couches, armchairs, and adult beds are not safe for sleep. Call your pediatrician if baby is very hard to wake, will not feed, or seems unusually drowsy.",
     verse: {
       label: "For the in-between nights",
-      ref: "Psalm 121:3",
+      cite: "Psalm 121:3",
       text: "He who watches over you will not slumber."
     },
     resCat: "Groups & classes",
@@ -1050,7 +1055,7 @@ const TOPICS = {
     safety: "Always feed solids with baby sitting upright, never lying back, and stay with them while they eat. Skip choking hazards like whole nuts, popcorn, whole grapes, and chunks of hard food. Honey is not safe before 12 months. Stop a new food and call your pediatrician if you see a rash, vomiting, or diarrhea.",
     verse: {
       label: "At the table",
-      ref: "Psalm 34:8",
+      cite: "Psalm 34:8",
       text: "Taste and see that the Lord is good."
     },
     resCat: "Feeding",
@@ -1108,7 +1113,7 @@ const TOPICS = {
     safety: "Follow safe storage for pumped milk: clean hands and parts, label with the date, refrigerate or freeze promptly, and use older milk first. If pumping causes pain, redness, or you feel feverish, call your doctor or a lactation consultant.",
     verse: {
       label: "For the hard goodbyes",
-      ref: "Deuteronomy 31:8",
+      cite: "Deuteronomy 31:8",
       text: "The Lord himself goes before you and will be with you."
     },
     resCat: "Feeding",
@@ -1166,7 +1171,7 @@ const TOPICS = {
     safety: "Do not use a baby walker, which the AAP advises against because of falls and burns. Keep stairs gated, heavy furniture anchored, and hot drinks far from edges. Talk to your pediatrician if your baby is not moving at all by around 9 months, is very stiff or very floppy, or seems to use only one side of the body.",
     verse: {
       label: "As they explore",
-      ref: "Psalm 37:23",
+      cite: "Psalm 37:23",
       text: "The Lord makes firm the steps of the one who delights in him."
     },
     resCat: "Neurodivergence & development",
@@ -1224,7 +1229,7 @@ const TOPICS = {
     safety: "Some signs are worth a call to your pediatrician sooner rather than later, not as an emergency, just a conversation: your child loses a skill they once had, does not respond to their name or to sounds, does not make eye contact or share smiles, or is not babbling, pointing, or using gestures by around their first birthday. You can also call Arizona Early Intervention directly with any concern. Trust what you are seeing.",
     verse: {
       label: "Held as they are",
-      ref: "Psalm 139:14",
+      cite: "Psalm 139:14",
       text: "I am fearfully and wonderfully made."
     },
     resCat: "Neurodivergence & development",
@@ -1282,7 +1287,7 @@ const TOPICS = {
     safety: "Keep whole milk, not low-fat, until age 2 unless your pediatrician advises otherwise, and avoid sugary drinks. Tell your doctor if your baby has lost skills they once had, or is not pointing, babbling, or trying to stand by their first birthday. Early questions are always worth asking.",
     verse: {
       label: "At the first year",
-      ref: "1 Samuel 1:27",
+      cite: "1 Samuel 1:27",
       text: "For this child I prayed, and the Lord granted what I asked."
     },
     resCat: "Doctors",
@@ -1523,7 +1528,7 @@ const SUPPORT = {
   }],
   verse: {
     label: "When your heart is heavy",
-    ref: "Psalm 34:18",
+    cite: "Psalm 34:18",
     text: "The Lord is near to the brokenhearted."
   },
   resCat: "Mental health",
@@ -2375,9 +2380,18 @@ function ResourceCard({
     color: C.blue
   }))));
 }
-function Verse({
+// Guardrail: "ref" is reserved by React. This wrapper strips it so verse
+// data can use either "ref" or "cite" and never crash rendering.
+function Verse(props) {
+  var p = props || {};
+  var cite = p.cite != null ? p.cite : p.ref;
+  return /*#__PURE__*/React.createElement(VerseImpl, {
+    label: p.label, cite: cite, text: p.text
+  });
+}
+function VerseImpl({
   label,
-  ref: vref,
+  cite: vref,
   text
 }) {
   return /*#__PURE__*/React.createElement("div", {
@@ -2888,13 +2902,13 @@ function Home({
   // Verse rotates gently with the time of day
   const verse = hour < 12 ? {
     text: "He gently leads those that have young.",
-    ref: "Isaiah 40:11"
+    cite: "Isaiah 40:11"
   } : hour < 17 ? {
     text: "The Lord is your keeper.",
-    ref: "Psalm 121:5"
+    cite: "Psalm 121:5"
   } : {
     text: "In peace I will lie down and sleep.",
-    ref: "Psalm 4:8"
+    cite: "Psalm 4:8"
   };
   const paths = [{
     icon: "droplet",
@@ -3131,7 +3145,7 @@ function Home({
       color: C.ink4,
       marginTop: 6
     }
-  }, verse.ref)))), /*#__PURE__*/React.createElement(Section, {
+  }, verse.cite)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 8,
       paddingBottom: 8
@@ -3566,7 +3580,7 @@ function Topic({
       paddingTop: 16,
       paddingBottom: 8
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, t.verse))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, verseProps(t.verse)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 16,
       paddingBottom: 8
@@ -3858,7 +3872,7 @@ function Support({
       paddingTop: 12,
       paddingBottom: 8
     }
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, s.verse))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Verse, verseProps(s.verse)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 12,
       paddingBottom: 8
