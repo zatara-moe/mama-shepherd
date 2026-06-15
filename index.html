@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<!-- build: 2026-06-06-soth-removed-v5 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <title>Mama Shepherd</title>
-  <meta name="description" content="A gentle place for new mothers in Flagstaff to find help, and to feel a little less alone in the early days. Made with love in Flagstaff." />
+  <meta name="description" content="A gentle place for new mothers in Flagstaff to find help, and to feel a little less alone in the early days." />
   <meta name="theme-color" content="#F1ECE3" />
   <link rel="canonical" href="https://mamashepherd.com/" />
 
@@ -20,18 +19,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mama Shepherd" />
   <meta property="og:title" content="Mama Shepherd" />
-  <meta property="og:description" content="A gentle place for new mothers in Flagstaff. Made with love in Flagstaff." />
+  <meta property="og:description" content="A gentle place for new mothers in Flagstaff." />
   <meta property="og:url" content="https://mamashepherd.com/" />
   <meta property="og:image" content="https://mamashepherd.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mama Shepherd, made with love in Flagstaff, Arizona" />
+  <meta property="og:image:alt" content="Mama Shepherd, a free guide for new mothers in Flagstaff, Arizona" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mama Shepherd" />
-  <meta name="twitter:description" content="A gentle place for new mothers in Flagstaff. Made with love in Flagstaff." />
+  <meta name="twitter:description" content="A gentle place for new mothers in Flagstaff." />
   <meta name="twitter:image" content="https://mamashepherd.com/og-image.png" />
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
@@ -72,17 +71,13 @@
     if (!window.React || !window.ReactDOM) { setTimeout(boot, 30); return; }
     var React = window.React, ReactDOM = window.ReactDOM;
     var useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
-    function verseProps(v) {
-      v = v || {};
-      return { label: v.label, text: v.text, cite: v.cite != null ? v.cite : v.ref };
-    }
 // =========================================================================
-// Mama Shepherd — v1 "Pathways spine" edition
+// Mama Shepherd - v1 "Pathways spine" edition
 //
 // Design lineage:
 //   • Component framework + motion: ported from gerah.app v13
 //     (Reveal scroll-ins, hairline rules, editorial cards, SectionBreak)
-//   • Information architecture: Pathways.org — AGE BANDS as the browse spine,
+//   • Information architecture: Pathways.org - AGE BANDS as the browse spine,
 //     a "Why trust us" credibility block, a "Popular resources" icon grid.
 //   • Voice, palette, fonts, real content: Mama Shepherd prototype v2.
 //
@@ -97,28 +92,56 @@
 
 // ── Palette (from Mama Shepherd CSS variables) ──────────────────────────
 const C = {
-  blue: "#5783A8",
-  // primary dusty blue (--sage/--clay)
-  blueBg: "#E8F0F6",
-  blueDk: "#3F6388",
-  plum: "#736FA8",
-  // soft lavender
-  plumBg: "#ECEBF5",
-  teal: "#4F8A8A",
-  // muted teal
-  tealBg: "#E4F1F0",
-  paper: "#F1ECE3",
-  // warm oat background
-  card: "#FBFAF6",
-  ink: "#2C2824",
-  ink2: "#5A534A",
-  ink3: "#857C70",
-  ink4: "#A89E8E",
-  border: "#E3DBCD",
-  borderStr: "#D2C8B4",
-  amber: "#9A6B1E",
-  amberBg: "#F4ECD9"
+  blue: "var(--ms-blue)",
+  blueBg: "var(--ms-blueBg)",
+  blueDk: "var(--ms-blueDk)",
+  plum: "var(--ms-plum)",
+  plumBg: "var(--ms-plumBg)",
+  teal: "var(--ms-teal)",
+  tealBg: "var(--ms-tealBg)",
+  paper: "var(--ms-paper)",
+  card: "var(--ms-card)",
+  ink: "var(--ms-ink)",
+  ink2: "var(--ms-ink2)",
+  ink3: "var(--ms-ink3)",
+  ink4: "var(--ms-ink4)",
+  border: "var(--ms-border)",
+  borderStr: "var(--ms-borderStr)",
+  amber: "var(--ms-amber)",
+  amberBg: "var(--ms-amberBg)",
+  onAccent: "var(--ms-onAccent)",
+  tint4: "var(--ms-tint4)",
+  noteBg: "var(--ms-noteBg)",
+  noteAccent: "var(--ms-noteAccent)",
+  noteInk: "var(--ms-noteInk)",
+  noteBorder: "var(--ms-noteBorder)"
 };
+const THEME_CSS = `
+html,body{background:var(--ms-paper);}
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --ms-blue:#5783A8; --ms-blueBg:#E6EFF7; --ms-blueDk:#3F6388;
+  --ms-plum:#736FA8; --ms-plumBg:#EBEAF4;
+  --ms-teal:#4F8A8A; --ms-tealBg:#E0F0EF;
+  --ms-paper:#F4F7FA; --ms-card:#FFFFFF;
+  --ms-ink:#232A31; --ms-ink2:#5B6570; --ms-ink3:#8A929B; --ms-ink4:#AEB4BC;
+  --ms-border:#E4E8EE; --ms-borderStr:#D5DBE3;
+  --ms-amber:#9A6B1E; --ms-amberBg:#F1E7D3;
+  --ms-onAccent:#FFFFFF; --ms-tint4:#EAEDF2;
+  --ms-noteBg:#E0F0EF; --ms-noteAccent:#3F7C78; --ms-noteInk:#37625F; --ms-noteBorder:#CFE4E1;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --ms-blue:#93B7DE; --ms-blueBg:#202F3D; --ms-blueDk:#B9D2EE;
+  --ms-plum:#A29CDB; --ms-plumBg:#2B2A3F;
+  --ms-teal:#74B4B0; --ms-tealBg:#22322F;
+  --ms-paper:#17191C; --ms-card:#212429;
+  --ms-ink:#ECEAE4; --ms-ink2:#B7B2A9; --ms-ink3:#8C887F; --ms-ink4:#6E6A63;
+  --ms-border:#2F3338; --ms-borderStr:#3A3F45;
+  --ms-amber:#D8AC63; --ms-amberBg:#312C20;
+  --ms-onAccent:#16202A; --ms-tint4:#262A2F;
+  --ms-noteBg:#22322F; --ms-noteAccent:#74B4B0; --ms-noteInk:#9FD0CC; --ms-noteBorder:#2E4744;
+}`;
 const DISPLAY = "'Fraunces', Georgia, serif"; // wordmark, titles, verse
 const LABEL = "'Libre Franklin', system-ui, sans-serif"; // kickers, nav, buttons
 const BODY = "'DM Sans', system-ui, sans-serif"; // body
@@ -161,7 +184,7 @@ function Reveal({
 }
 
 // =========================================================================
-// CONTENT — real Mama Shepherd data, restructured by AGE BAND
+// CONTENT - real Mama Shepherd data, restructured by AGE BAND
 // =========================================================================
 
 // Age bands are the spine. Each maps to topics + a directory category focus.
@@ -204,7 +227,7 @@ const TOPICS = {
     ink: C.blue,
     kicker: "0 to 2 months",
     title: "Feeding your baby",
-    reassure: "However you feed your baby, breast or bottle or both, you are feeding them well. The early weeks are tiring and loud. That is normal. You are doing right by your baby.",
+    reassure: "However you feed your baby, breast or bottle or both, you are feeding them well. The early weeks are tiring and loud, and that is normal.",
     know: [{
       h: "Newborns eat every 2 to 3 hours",
       b: "Watch for early hunger cues: hands to the mouth, rooting, lip-smacking. Crying is a late sign, so you can offer a feed before it gets there."
@@ -258,7 +281,7 @@ const TOPICS = {
     ink: C.plum,
     kicker: "0 to 2 months",
     title: "Sleep in the early weeks",
-    reassure: "If you are awake again at 3 a.m., take heart: this is just what these early nights look like. Newborns wake often because their tummies are small and they grow fast. Waking through the night is just what babies this age do.",
+    reassure: "If you are awake again at 3 a.m., this is just what these early nights look like. Newborns wake often because their tummies are small and they grow fast. Waking through the night is just what babies this age do.",
     know: [{
       h: "Newborns sleep a lot, in short pieces",
       b: "Most newborns sleep 14 to 17 hours across a whole day, but only 30 minutes to 3 hours at a time. The long stretches come later, usually not before about 3 months."
@@ -553,7 +576,7 @@ const TOPICS = {
     ink: C.teal,
     kicker: "For you",
     title: "Finding your people",
-    reassure: "You can be holding the baby you wanted, in a house full of noise, and still feel more alone than you ever have. The long afternoons go quiet in a way that aches. Close to half of new mothers feel this, often. The loneliness is about the world we mother in now, and you are doing this just fine. The old way of mothering, inside a circle of other women, mostly disappeared, and no one warned you that you would have to go looking for your people on purpose.",
+    reassure: "You can be holding the baby you wanted, in a house full of noise, and still feel more alone than you ever have. The long afternoons go quiet in a way that aches. Close to half of new mothers feel this, often. The loneliness is more about the world we mother in now than anything you are doing. The old way of mothering, inside a circle of other women, mostly disappeared, and no one warned you that you would have to go looking for your people on purpose.",
     know: [{
       h: "The village does not come built in",
       b: "For most of history, mothers raised babies inside a busy circle of other women. That circle is mostly gone now, and finding it again takes deliberate effort. Having to go looking is simply the water we all swim in now."
@@ -611,7 +634,7 @@ const TOPICS = {
     ink: C.plum,
     kicker: "For you",
     title: "Your identity",
-    reassure: "You keep waiting to feel like yourself again, and quietly you have started to wonder if she is gone for good. You can love the baby and miss your old life at the very same time, and both are allowed. There is a name for this, and a shape to it. The shift into motherhood is its own developmental season, as real as adolescence, and like adolescence it is awkward and slow and eventually settles. You are still you, and you are becoming someone more.",
+    reassure: "You keep waiting to feel like yourself again, and quietly you have started to wonder if she is gone for good. You can love the baby and miss your old life at the very same time, and both are allowed. There is a name for this, and a shape to it. The shift into motherhood is its own developmental season, as real as adolescence, and like adolescence it is awkward and slow and eventually settles.",
     know: [{
       h: "There is a word for this: matrescence",
       b: "Matrescence is the transition into motherhood, and it works like adolescence. Body, hormones, relationships, and sense of self all shift at once. Naming it does not fix it, but it can loosen the grip of feeling like the only one it happened to."
@@ -905,7 +928,7 @@ const TOPICS = {
     ink: C.plum,
     kicker: "2 to 4 months",
     title: "Sleep, 2 to 4 months",
-    reassure: "If sleep got harder right when you thought it would get easier, trust what you are seeing, and know your good work still holds. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
+    reassure: "If sleep got harder right when you thought it would get easier, there is a real reason for it. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
     know: [{
       h: "Real sleep cycles arrive around 4 months",
       b: "Newborn sleep is chaotic by design. Around 4 months, babies start moving through sleep cycles more like adults do, which is why many wake more between cycles for a few weeks. It usually settles. It is a sign of growth."
@@ -1011,7 +1034,7 @@ const TOPICS = {
     ink: C.teal,
     kicker: "4 to 6 months",
     title: "Going back to work",
-    reassure: "Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. Whatever you are feeling about it, you are a good mother through all of it. A plan helps, and so does knowing your rights.",
+    reassure: "Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. A plan helps, and so does knowing your rights.",
     know: [{
       h: "You have the right to pump at work",
       b: "Federal law (the PUMP Act) requires most employers to give you reasonable break time and a private space that is not a bathroom to pump, for up to one year after birth. Talk with your employer before you return so the logistics are settled in writing."
@@ -1117,7 +1140,7 @@ const TOPICS = {
     ink: C.teal,
     kicker: "Any age",
     title: "When you are wondering about development",
-    reassure: "If you have started to wonder whether your baby is growing a little differently, noticing is good mothering, and trusting that instinct is wise. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. Any time is a good time to ask, and asking only ever helps.",
+    reassure: "If you have started to wonder whether your baby is growing a little differently, that instinct is worth listening to. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. Any time is a good time to ask, and asking only ever helps.",
     know: [{
       h: "Milestones are a range, not a finish line",
       b: "The ages on a checklist are averages, which means half of all babies reach a given milestone later than the listed age and are doing beautifully. Checklists are a way to start a conversation with your child's doctor, more compass than scorecard. Watch the whole picture over time, more than any one box on one day."
@@ -1255,7 +1278,7 @@ const TOPIC_SEARCH = [{
   key: "almostOne",
   kw: "one year first birthday twelve month 12 month whole milk first words walking checkup vaccines toddler"
 },
-// For you — the mother-centered pages. These are not tied to an age band, so
+// For you - the mother-centered pages. These are not tied to an age band, so
 // without these lines a search for how she feels would never reach them.
 {
   key: "mentalHealth02",
@@ -1370,7 +1393,7 @@ const BAND_TOPICS = {
   }]
 };
 
-// For you — mother-centered topics, persistent across the whole journey.
+// For you - mother-centered topics, persistent across the whole journey.
 // These do not belong to a single age band; the bands point into them.
 const FOR_YOU = [{
   icon: "heart",
@@ -1929,7 +1952,10 @@ function Glyph({
     height: size,
     viewBox: "0 0 24 24",
     fill: "none",
-    stroke: color,
+    style: {
+      color
+    },
+    stroke: "currentColor",
     strokeWidth: stroke,
     strokeLinecap: "round",
     strokeLinejoin: "round"
@@ -2037,7 +2063,7 @@ function Btn({
       cursor: "pointer",
       border: secondary ? `1.5px solid ${C.borderStr}` : "none",
       background: secondary ? "transparent" : C.blue,
-      color: secondary ? C.ink2 : "#fff",
+      color: secondary ? C.ink2 : C.onAccent,
       letterSpacing: 0.2
     }
   }, children);
@@ -2285,18 +2311,22 @@ function ResourceCard({
     color: C.blue
   }))));
 }
-// Guardrail: "ref" is reserved by React. This wrapper strips it so verse
-// data can use either "ref" or "cite" and never crash rendering.
-function Verse(props) {
-  var p = props || {};
-  var cite = p.cite != null ? p.cite : p.ref;
-  return /*#__PURE__*/React.createElement(VerseImpl, {
-    label: p.label, cite: cite, text: p.text
-  });
+
+// `ref` is a reserved React prop. If verse data carries a `ref` key and that
+// object is spread onto this component, React intercepts it as a string ref on a
+// function component and the page crashes to a blank screen. verseProps() maps the
+// citation onto `cite` so the spread never carries a reserved name, and Verse reads
+// `cite`. This holds even if a future content regeneration uses `ref` in the data.
+function verseProps(v) {
+  return {
+    label: v && v.label,
+    cite: v && (v.cite || v.ref) || "",
+    text: v && v.text || ""
+  };
 }
-function VerseImpl({
+function Verse({
   label,
-  cite: vref,
+  cite,
   text
 }) {
   return /*#__PURE__*/React.createElement("div", {
@@ -2333,52 +2363,7 @@ function VerseImpl({
       fontWeight: 600,
       color: C.ink3
     }
-  }, vref));
-}
-function ChurchBlock({
-  head,
-  body,
-  button
-}) {
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: C.plumBg,
-      borderRadius: 18,
-      padding: "24px 26px",
-      display: "flex",
-      gap: 16,
-      alignItems: "flex-start"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 40,
-      height: 40,
-      borderRadius: 14,
-      background: "#fff",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0
-    }
-  }, /*#__PURE__*/React.createElement(Glyph, {
-    name: "hands",
-    color: C.plum
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: DISPLAY,
-      fontSize: 18,
-      fontWeight: 500,
-      color: C.ink,
-      marginBottom: 6
-    }
-  }, head), /*#__PURE__*/React.createElement(P, {
-    style: {
-      fontSize: 14.5,
-      margin: "0 0 14px"
-    }
-  }, body), /*#__PURE__*/React.createElement(Btn, {
-    secondary: true
-  }, button)));
+  }, cite));
 }
 function SafetyLine({
   children
@@ -2388,10 +2373,10 @@ function SafetyLine({
       display: "flex",
       gap: 11,
       alignItems: "flex-start",
-      background: C.amberBg,
+      background: C.noteBg,
       borderRadius: 16,
       padding: "16px 18px",
-      border: `1px solid #E8D9B8`
+      border: `1px solid ${C.noteBorder}`
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
@@ -2401,19 +2386,19 @@ function SafetyLine({
   }, /*#__PURE__*/React.createElement(Glyph, {
     name: "shield",
     size: 18,
-    color: C.amber
+    color: C.noteAccent
   })), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: BODY,
       fontSize: 14,
-      color: "#6E5212",
+      color: C.noteInk,
       lineHeight: 1.55
     }
   }, children));
 }
 
 // =========================================================================
-// NAV — bottom tab bar (kept from MS prototype) + top wordmark
+// NAV - bottom tab bar (kept from MS prototype) + top wordmark
 // =========================================================================
 const TABS = [{
   id: "home",
@@ -2458,7 +2443,9 @@ function Wordmark({
   }, "Shepherd"));
 }
 function TopBar({
-  go
+  go,
+  theme,
+  toggleTheme
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2483,14 +2470,59 @@ function TopBar({
     style: {
       cursor: "pointer"
     }
-  }, /*#__PURE__*/React.createElement(Wordmark, null)), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(Wordmark, null)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 14
+    }
+  }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: LABEL,
       fontSize: 11.5,
       color: C.ink4,
       letterSpacing: 0.3
     }
-  }, "Flagstaff, AZ")));
+  }, "Flagstaff, AZ"), /*#__PURE__*/React.createElement("button", {
+    onClick: toggleTheme,
+    "aria-label": theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+    className: "ms-themetoggle",
+    style: {
+      border: "none",
+      background: "transparent",
+      cursor: "pointer",
+      padding: 4,
+      display: "flex",
+      alignItems: "center",
+      color: C.ink3
+    }
+  }, theme === "dark" ? /*#__PURE__*/React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.7",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+  })) : /*#__PURE__*/React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.7",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
+  }))))));
 }
 function BottomNav({
   tab,
@@ -2544,7 +2576,7 @@ function BottomNav({
 }
 
 // =========================================================================
-// SEARCH (distress-aware, from MS prototype) — surfaces support gently
+// SEARCH (distress-aware, from MS prototype) - surfaces support gently
 // =========================================================================
 function SearchBar({
   go
@@ -2729,7 +2761,7 @@ const BAND_READY = {
 };
 
 // =========================================================================
-// AGE BAND SELECTOR — 2-column tap grid
+// AGE BAND SELECTOR - 2-column tap grid
 // =========================================================================
 function BandRow({
   active,
@@ -2801,19 +2833,19 @@ function Home({
   go,
   setBand
 }) {
-  // Time-aware greeting — three states, same pattern
+  // Time-aware greeting - three states, same pattern
   const hour = new Date().getHours();
 
   // Verse rotates gently with the time of day
   const verse = hour < 12 ? {
     text: "He gently leads those that have young.",
-    cite: "Isaiah 40:11"
+    ref: "Isaiah 40:11"
   } : hour < 17 ? {
     text: "The Lord is your keeper.",
-    cite: "Psalm 121:5"
+    ref: "Psalm 121:5"
   } : {
     text: "In peace I will lie down and sleep.",
-    cite: "Psalm 4:8"
+    ref: "Psalm 4:8"
   };
   const paths = [{
     icon: "droplet",
@@ -2870,7 +2902,12 @@ function Home({
       fontSize: 13.5,
       margin: 0
     }
-  }, "Made with love in Flagstaff")))), /*#__PURE__*/React.createElement(Section, {
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.teal,
+      fontWeight: 500
+    }
+  }, "Shepherd"), " of the Hill \xB7 Flagstaff")))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 28,
       paddingBottom: 0
@@ -3045,7 +3082,7 @@ function Home({
       color: C.ink4,
       marginTop: 6
     }
-  }, verse.cite)))), /*#__PURE__*/React.createElement(Section, {
+  }, verse.ref)))), /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 8,
       paddingBottom: 8
@@ -3199,8 +3236,8 @@ function Explore({
 }) {
   const meta = BANDS.find(b => b.id === band) || BANDS[1];
   const cards = BAND_TOPICS[band] || [];
-  const tintFor = ["#E8F0F6", "#ECEBF5", "#E4F1F0", "#EDEBE4"];
-  const inkFor = [C.blue, C.plum, C.teal, "#7A7064"];
+  const tintFor = [C.blueBg, C.plumBg, C.tealBg, C.tint4];
+  const inkFor = [C.blue, C.plum, C.teal, C.ink2];
   return /*#__PURE__*/React.createElement(Wrap, null, /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 40,
@@ -3512,12 +3549,7 @@ function Topic({
       color: C.blue,
       padding: 0
     }
-  }, "See all ", t.resCat.toLowerCase(), " resources near you \u2192"))), /*#__PURE__*/React.createElement(Section, {
-    style: {
-      paddingTop: 16,
-      paddingBottom: 56
-    }
-  }, t.church && /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, t.church))), t.next && /*#__PURE__*/React.createElement(Section, {
+  }, "See all ", t.resCat.toLowerCase(), " resources near you \u2192"))), t.next && /*#__PURE__*/React.createElement(Section, {
     style: {
       paddingTop: 0,
       paddingBottom: 64
@@ -3646,7 +3678,7 @@ function Local({
       style: {
         border: `1.5px solid ${on ? C.blue : C.border}`,
         background: on ? C.blue : C.card,
-        color: on ? "#fff" : C.ink2,
+        color: on ? C.onAccent : C.ink2,
         cursor: "pointer",
         borderRadius: 999,
         padding: "7px 14px",
@@ -3803,16 +3835,11 @@ function Support({
       color: C.blue,
       padding: 0
     }
-  }, "See all mental health resources \u2192"))), /*#__PURE__*/React.createElement(Section, {
-    style: {
-      paddingTop: 12,
-      paddingBottom: 56
-    }
-  }, s.church && /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(ChurchBlock, s.church))));
+  }, "See all mental health resources \u2192"))));
 }
 
 // =========================================================================
-// FOR YOU — the mother-centered layer, a destination of its own
+// FOR YOU - the mother-centered layer, a destination of its own
 // =========================================================================
 function ForYou({
   go
@@ -3957,6 +3984,26 @@ function ForYou({
 function MamaShepherd() {
   const [route, setRoute] = useState("home"); // "home" | "explore" | "local" | "support" | "topic:feeding"
   const [band, setBand] = useState("0_2");
+  const [theme, setTheme] = useState(function () {
+    try {
+      var s = localStorage.getItem("ms-theme");
+      if (s === "light" || s === "dark") return s;
+    } catch (e) {}
+    return "light";
+  });
+  useEffect(function () {
+    try {
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+    try {
+      localStorage.setItem("ms-theme", theme);
+    } catch (e) {}
+  }, [theme]);
+  const toggleTheme = function () {
+    setTheme(function (t) {
+      return t === "dark" ? "light" : "dark";
+    });
+  };
   const scroller = useRef(null);
   const go = r => setRoute(r);
   useEffect(() => {
@@ -3967,6 +4014,7 @@ function MamaShepherd() {
   }, [route]);
   const tab = route.startsWith("topic:") ? FOR_YOU_KEYS.includes(route.split(":")[1]) ? "foryou" : "explore" : route.startsWith("local") ? "local" : route;
   return /*#__PURE__*/React.createElement("div", {
+    "data-theme": theme,
     style: {
       fontFamily: BODY,
       background: C.paper,
@@ -3975,7 +4023,7 @@ function MamaShepherd() {
       display: "flex",
       flexDirection: "column"
     }
-  }, /*#__PURE__*/React.createElement("link", {
+  }, /*#__PURE__*/React.createElement("style", null, THEME_CSS), /*#__PURE__*/React.createElement("link", {
     rel: "preconnect",
     href: "https://fonts.googleapis.com"
   }), /*#__PURE__*/React.createElement("link", {
@@ -3986,7 +4034,9 @@ function MamaShepherd() {
     href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap",
     rel: "stylesheet"
   }), /*#__PURE__*/React.createElement(TopBar, {
-    go: go
+    go: go,
+    theme: theme,
+    toggleTheme: toggleTheme
   }), /*#__PURE__*/React.createElement("div", {
     ref: scroller,
     style: {
@@ -4032,7 +4082,7 @@ function MamaShepherd() {
       color: C.ink4,
       lineHeight: 1.7
     }
-  }, "This app shares information. It is not medical advice.", /*#__PURE__*/React.createElement("br", null), "For a medical emergency, call 911."), /*#__PURE__*/React.createElement("div", {
+  }, "A free guide for new mothers in Flagstaff, AZ.", /*#__PURE__*/React.createElement("br", null), "This app shares information. It is not medical advice.", /*#__PURE__*/React.createElement("br", null), "For a medical emergency, call 911."), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: `1px solid ${C.border}`,
       maxWidth: 280,
@@ -4050,7 +4100,19 @@ function MamaShepherd() {
     style: {
       color: "#C0645A"
     }
-  }, "\u2665"), " in Flagstaff")))), /*#__PURE__*/React.createElement(BottomNav, {
+  }, "\u2665"), " in Flagstaff"), /*#__PURE__*/React.createElement("a", {
+    href: "https://hopeforamericans.net",
+    target: "_blank",
+    rel: "noreferrer",
+    style: {
+      fontFamily: LABEL,
+      fontSize: 11.5,
+      fontWeight: 600,
+      letterSpacing: 0.5,
+      color: C.ink4,
+      textDecoration: "none"
+    }
+  }, "A Hope for Americans project")))), /*#__PURE__*/React.createElement(BottomNav, {
     tab: tab,
     go: go
   }));

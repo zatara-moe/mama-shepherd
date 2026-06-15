@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 
 // =========================================================================
-// Mama Shepherd — v1 "Pathways spine" edition
+// Mama Shepherd - v1 "Pathways spine" edition
 //
 // Design lineage:
 //   • Component framework + motion: ported from gerah.app v13
 //     (Reveal scroll-ins, hairline rules, editorial cards, SectionBreak)
-//   • Information architecture: Pathways.org — AGE BANDS as the browse spine,
+//   • Information architecture: Pathways.org - AGE BANDS as the browse spine,
 //     a "Why trust us" credibility block, a "Popular resources" icon grid.
 //   • Voice, palette, fonts, real content: Mama Shepherd prototype v2.
 //
@@ -16,29 +16,62 @@ import { useState, useEffect, useRef } from "react";
 // SAFETY (unchanged, deliberate):
 //   • No generative chatbot. distressWords only surface the Support card.
 //   • Support screen renders crisis lines FIRST, structurally.
-//   • Every topic = warm framing + curated outlinks + verse + local + church.
+//   • Every topic = warm framing + curated outlinks + verse + local.
 // =========================================================================
 
 // ── Palette (from Mama Shepherd CSS variables) ──────────────────────────
 const C = {
-  blue:    "#5783A8",   // primary dusty blue (--sage/--clay)
-  blueBg:  "#E8F0F6",
-  blueDk:  "#3F6388",
-  plum:    "#736FA8",   // soft lavender
-  plumBg:  "#ECEBF5",
-  teal:    "#4F8A8A",   // muted teal
-  tealBg:  "#E4F1F0",
-  paper:   "#F1ECE3",   // warm oat background
-  card:    "#FBFAF6",
-  ink:     "#2C2824",
-  ink2:    "#5A534A",
-  ink3:    "#857C70",
-  ink4:    "#A89E8E",
-  border:  "#E3DBCD",
-  borderStr:"#D2C8B4",
-  amber:   "#9A6B1E",
-  amberBg: "#F4ECD9",
+  blue:    "var(--ms-blue)",
+  blueBg:  "var(--ms-blueBg)",
+  blueDk:  "var(--ms-blueDk)",
+  plum:    "var(--ms-plum)",
+  plumBg:  "var(--ms-plumBg)",
+  teal:    "var(--ms-teal)",
+  tealBg:  "var(--ms-tealBg)",
+  paper:   "var(--ms-paper)",
+  card:    "var(--ms-card)",
+  ink:     "var(--ms-ink)",
+  ink2:    "var(--ms-ink2)",
+  ink3:    "var(--ms-ink3)",
+  ink4:    "var(--ms-ink4)",
+  border:  "var(--ms-border)",
+  borderStr:"var(--ms-borderStr)",
+  amber:   "var(--ms-amber)",
+  amberBg: "var(--ms-amberBg)",
+  onAccent:"var(--ms-onAccent)",
+  tint4:   "var(--ms-tint4)",
+  noteBg:  "var(--ms-noteBg)",
+  noteAccent:"var(--ms-noteAccent)",
+  noteInk: "var(--ms-noteInk)",
+  noteBorder:"var(--ms-noteBorder)",
 };
+
+const THEME_CSS = `
+html,body{background:var(--ms-paper);}
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --ms-blue:#5783A8; --ms-blueBg:#E6EFF7; --ms-blueDk:#3F6388;
+  --ms-plum:#736FA8; --ms-plumBg:#EBEAF4;
+  --ms-teal:#4F8A8A; --ms-tealBg:#E0F0EF;
+  --ms-paper:#F4F7FA; --ms-card:#FFFFFF;
+  --ms-ink:#232A31; --ms-ink2:#5B6570; --ms-ink3:#8A929B; --ms-ink4:#AEB4BC;
+  --ms-border:#E4E8EE; --ms-borderStr:#D5DBE3;
+  --ms-amber:#9A6B1E; --ms-amberBg:#F1E7D3;
+  --ms-onAccent:#FFFFFF; --ms-tint4:#EAEDF2;
+  --ms-noteBg:#E0F0EF; --ms-noteAccent:#3F7C78; --ms-noteInk:#37625F; --ms-noteBorder:#CFE4E1;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --ms-blue:#93B7DE; --ms-blueBg:#202F3D; --ms-blueDk:#B9D2EE;
+  --ms-plum:#A29CDB; --ms-plumBg:#2B2A3F;
+  --ms-teal:#74B4B0; --ms-tealBg:#22322F;
+  --ms-paper:#17191C; --ms-card:#212429;
+  --ms-ink:#ECEAE4; --ms-ink2:#B7B2A9; --ms-ink3:#8C887F; --ms-ink4:#6E6A63;
+  --ms-border:#2F3338; --ms-borderStr:#3A3F45;
+  --ms-amber:#D8AC63; --ms-amberBg:#312C20;
+  --ms-onAccent:#16202A; --ms-tint4:#262A2F;
+  --ms-noteBg:#22322F; --ms-noteAccent:#74B4B0; --ms-noteInk:#9FD0CC; --ms-noteBorder:#2E4744;
+}`;
 
 const DISPLAY = "'Fraunces', Georgia, serif";          // wordmark, titles, verse
 const LABEL   = "'Libre Franklin', system-ui, sans-serif"; // kickers, nav, buttons
@@ -73,7 +106,7 @@ function Reveal({ children, delay = 0, style }) {
 }
 
 // =========================================================================
-// CONTENT — real Mama Shepherd data, restructured by AGE BAND
+// CONTENT - real Mama Shepherd data, restructured by AGE BAND
 // =========================================================================
 
 // Age bands are the spine. Each maps to topics + a directory category focus.
@@ -92,7 +125,7 @@ const TOPICS = {
     band:"0_2", tint:C.blueBg, ink:C.blue,
     kicker:"0 to 2 months",
     title:"Feeding your baby",
-    reassure:"However you feed your baby, breast or bottle or both, you are feeding them well. The early weeks are tiring and loud. That is normal. You are doing right by your baby.",
+    reassure:"However you feed your baby, breast or bottle or both, you are feeding them well. The early weeks are tiring and loud, and that is normal.",
     know:[
       {h:"Newborns eat every 2 to 3 hours", b:"Watch for early hunger cues: hands to the mouth, rooting, lip-smacking. Crying is a late sign, so you can offer a feed before it gets there."},
       {h:"Wet diapers tell you it is working", b:"By day 5, expect 6 or more wet diapers a day. Steady weight gain at checkups is the other sign things are going well."},
@@ -114,7 +147,7 @@ const TOPICS = {
     band:"0_2", tint:C.plumBg, ink:C.plum,
     kicker:"0 to 2 months",
     title:"Sleep in the early weeks",
-    reassure:"If you are awake again at 3 a.m., take heart: this is just what these early nights look like. Newborns wake often because their tummies are small and they grow fast. Waking through the night is just what babies this age do.",
+    reassure:"If you are awake again at 3 a.m., this is just what these early nights look like. Newborns wake often because their tummies are small and they grow fast. Waking through the night is just what babies this age do.",
     know:[
       {h:"Newborns sleep a lot, in short pieces", b:"Most newborns sleep 14 to 17 hours across a whole day, but only 30 minutes to 3 hours at a time. The long stretches come later, usually not before about 3 months."},
       {h:"Always place baby on their back", b:"For every nap and every night, lay baby down on their back on a firm, flat surface. Back sleeping is the single biggest thing that lowers the risk of sleep-related death."},
@@ -233,7 +266,7 @@ const TOPICS = {
     band:"2_4", tint:C.tealBg, ink:C.teal,
     kicker:"For you",
     title:"Finding your people",
-    reassure:"You can be holding the baby you wanted, in a house full of noise, and still feel more alone than you ever have. The long afternoons go quiet in a way that aches. Close to half of new mothers feel this, often. The loneliness is about the world we mother in now, and you are doing this just fine. The old way of mothering, inside a circle of other women, mostly disappeared, and no one warned you that you would have to go looking for your people on purpose.",
+    reassure:"You can be holding the baby you wanted, in a house full of noise, and still feel more alone than you ever have. The long afternoons go quiet in a way that aches. Close to half of new mothers feel this, often. The loneliness is more about the world we mother in now than anything you are doing. The old way of mothering, inside a circle of other women, mostly disappeared, and no one warned you that you would have to go looking for your people on purpose.",
     know:[
       {h:"The village does not come built in", b:"For most of history, mothers raised babies inside a busy circle of other women. That circle is mostly gone now, and finding it again takes deliberate effort. Having to go looking is simply the water we all swim in now."},
       {h:"This is worth taking seriously", b:"Isolation is one of the strongest risk factors for postpartum depression and anxiety. Tending your connections is part of staying well, for you and for the baby."},
@@ -257,7 +290,7 @@ const TOPICS = {
     band:"2_4", tint:C.plumBg, ink:C.plum,
     kicker:"For you",
     title:"Your identity",
-    reassure:"You keep waiting to feel like yourself again, and quietly you have started to wonder if she is gone for good. You can love the baby and miss your old life at the very same time, and both are allowed. There is a name for this, and a shape to it. The shift into motherhood is its own developmental season, as real as adolescence, and like adolescence it is awkward and slow and eventually settles. You are still you, and you are becoming someone more.",
+    reassure:"You keep waiting to feel like yourself again, and quietly you have started to wonder if she is gone for good. You can love the baby and miss your old life at the very same time, and both are allowed. There is a name for this, and a shape to it. The shift into motherhood is its own developmental season, as real as adolescence, and like adolescence it is awkward and slow and eventually settles.",
     know:[
       {h:"There is a word for this: matrescence", b:"Matrescence is the transition into motherhood, and it works like adolescence. Body, hormones, relationships, and sense of self all shift at once. Naming it does not fix it, but it can loosen the grip of feeling like the only one it happened to."},
       {h:"Two true things at once", b:"Adoring your baby and grieving your freedom can live side by side. Feeling both is part of being a loving mother. Dr. Alexandra Sacks, who popularized the term, describes it as a push and pull, like a rowboat going forward and back. The pull backward is simply human."},
@@ -378,7 +411,7 @@ const TOPICS = {
     band:"2_4", tint:C.plumBg, ink:C.plum,
     kicker:"2 to 4 months",
     title:"Sleep, 2 to 4 months",
-    reassure:"If sleep got harder right when you thought it would get easier, trust what you are seeing, and know your good work still holds. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
+    reassure:"If sleep got harder right when you thought it would get easier, there is a real reason for it. Around 4 months a baby's sleep changes for good reasons: their brain is growing up. It can mean more waking for a few weeks. This is a step forward, even when it does not feel like one.",
     know:[
       {h:"Real sleep cycles arrive around 4 months", b:"Newborn sleep is chaotic by design. Around 4 months, babies start moving through sleep cycles more like adults do, which is why many wake more between cycles for a few weeks. It usually settles. It is a sign of growth."},
       {h:"Longer stretches start to show up", b:"Many babies this age begin sleeping one longer stretch at night, often 4 to 6 hours, with naps during the day. Every baby is different, and some, especially breastfed babies, still wake to feed. That is still within normal."},
@@ -422,7 +455,7 @@ const TOPICS = {
     band:"4_6", tint:C.tealBg, ink:C.teal,
     kicker:"4 to 6 months",
     title:"Going back to work",
-    reassure:"Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. Whatever you are feeling about it, you are a good mother through all of it. A plan helps, and so does knowing your rights.",
+    reassure:"Going back to work can carry every feeling at once: relief, guilt, dread, and missing your baby before you have even left. All of it can be true together. A plan helps, and so does knowing your rights.",
     know:[
       {h:"You have the right to pump at work", b:"Federal law (the PUMP Act) requires most employers to give you reasonable break time and a private space that is not a bathroom to pump, for up to one year after birth. Talk with your employer before you return so the logistics are settled in writing."},
       {h:"A little preparation goes a long way", b:"Practice with your pump before your first day, build a small stash of milk (a few days is plenty, not a freezer full), and introduce a bottle once breastfeeding is going well so baby is used to it. Plan when and where you will pump during the day."},
@@ -466,7 +499,7 @@ const TOPICS = {
     band:"6_9", tint:C.tealBg, ink:C.teal,
     kicker:"Any age",
     title:"When you are wondering about development",
-    reassure:"If you have started to wonder whether your baby is growing a little differently, noticing is good mothering, and trusting that instinct is wise. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. Any time is a good time to ask, and asking only ever helps.",
+    reassure:"If you have started to wonder whether your baby is growing a little differently, that instinct is worth listening to. Babies grow on their own timelines, and very often a difference is just a difference. But no one knows your child the way you do. If something has been sitting on your mind, this is a good place to start. Any time is a good time to ask, and asking only ever helps.",
     know:[
       {h:"Milestones are a range, not a finish line", b:"The ages on a checklist are averages, which means half of all babies reach a given milestone later than the listed age and are doing beautifully. Checklists are a way to start a conversation with your child's doctor, more compass than scorecard. Watch the whole picture over time, more than any one box on one day."},
       {h:"You do not need a diagnosis to get help", b:"In Arizona, you can contact the Early Intervention Program (AzEIP) yourself if you have a concern, before any diagnosis and without a doctor's referral. It serves children from birth up to age 3, and the evaluation is free. A question is reason enough to call."},
@@ -522,7 +555,7 @@ const TOPIC_SEARCH = [
   { key:"movingAround", kw:"crawl crawling roll rolling scoot pull up stand cruise babyproof baby proof gate move moving" },
   { key:"wondering",    kw:"development developmental milestone milestones delay autism asd neurodivergent neurodivergence behind concern concerned early intervention azeip diagnosis speech not talking" },
   { key:"almostOne",    kw:"one year first birthday twelve month 12 month whole milk first words walking checkup vaccines toddler" },
-  // For you — the mother-centered pages. These are not tied to an age band, so
+  // For you - the mother-centered pages. These are not tied to an age band, so
   // without these lines a search for how she feels would never reach them.
   { key:"mentalHealth02",    kw:"postpartum depression ppd baby blues anxiety scary thoughts intrusive thoughts mood numb angry rage racing worry psychosis mental health emotions feelings struggling not okay" },
   { key:"findingYourPeople", kw:"lonely loneliness alone isolated isolation friends mom friends making friends village community support group meet other moms peanut connection no one" },
@@ -565,7 +598,7 @@ const BAND_TOPICS = {
   ],
 };
 
-// For you — mother-centered topics, persistent across the whole journey.
+// For you - mother-centered topics, persistent across the whole journey.
 // These do not belong to a single age band; the bands point into them.
 const FOR_YOU = [
   {icon:"heart",  ink:C.plum, tint:C.plumBg, label:"How are you doing?", desc:"Baby blues, the harder days, and the scary thoughts no one warns you about.", go:"mentalHealth02"},
@@ -669,8 +702,8 @@ const I = {
 };
 function Glyph({ name, size = 22, color = C.ink, stroke = 1.6 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
-      stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ color }}
+      stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
       {I[name]}
     </svg>
   );
@@ -698,7 +731,7 @@ function Btn({ children, onClick, secondary }) {
       fontFamily: LABEL, fontSize: 14, fontWeight: 600, padding: "13px 28px", borderRadius: 999, cursor: "pointer",
       border: secondary ? `1.5px solid ${C.borderStr}` : "none",
       background: secondary ? "transparent" : C.blue,
-      color: secondary ? C.ink2 : "#fff",
+      color: secondary ? C.ink2 : C.onAccent,
       letterSpacing: 0.2,
     }}>{children}</button>
   );
@@ -781,49 +814,36 @@ function ResourceCard({ r, onCall }) {
   );
 }
 
-// Guardrail: "ref" is reserved by React. This wrapper strips it so verse
-// data can use either "ref" or "cite" and never crash rendering.
-function Verse(props) {
-  const p = props || {};
-  const cite = p.cite != null ? p.cite : p.ref;
-  return <VerseImpl label={p.label} cite={cite} text={p.text} />;
+// `ref` is a reserved React prop. If verse data carries a `ref` key and that
+// object is spread onto this component, React intercepts it as a string ref on a
+// function component and the page crashes to a blank screen. verseProps() maps the
+// citation onto `cite` so the spread never carries a reserved name, and Verse reads
+// `cite`. This holds even if a future content regeneration uses `ref` in the data.
+function verseProps(v) {
+  return { label: v && v.label, cite: (v && (v.cite || v.ref)) || "", text: (v && v.text) || "" };
 }
-function VerseImpl({ label, cite: vref, text }) {
+function Verse({ label, cite, text }) {
   return (
     <div style={{ background: C.blueBg, borderRadius: 18, padding: "26px 28px", textAlign: "center" }}>
       {label && <div style={{ fontFamily: LABEL, fontSize: 11, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: C.blue, marginBottom: 12 }}>{label}</div>}
       <div style={{ fontFamily: DISPLAY, fontSize: 22, fontWeight: 500, fontStyle: "italic", color: C.ink, lineHeight: 1.4, marginBottom: 10 }}>“{text}”</div>
-      <div style={{ fontFamily: LABEL, fontSize: 13, fontWeight: 600, color: C.ink3 }}>{vref}</div>
+      <div style={{ fontFamily: LABEL, fontSize: 13, fontWeight: 600, color: C.ink3 }}>{cite}</div>
     </div>
   );
 }
 
-function ChurchBlock({ head, body, button }) {
-  return (
-    <div style={{ background: C.plumBg, borderRadius: 18, padding: "24px 26px", display: "flex", gap: 16, alignItems: "flex-start" }}>
-      <div style={{ width: 40, height: 40, borderRadius: 14, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-        <Glyph name="hands" color={C.plum} />
-      </div>
-      <div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 18, fontWeight: 500, color: C.ink, marginBottom: 6 }}>{head}</div>
-        <P style={{ fontSize: 14.5, margin: "0 0 14px" }}>{body}</P>
-        <Btn secondary>{button}</Btn>
-      </div>
-    </div>
-  );
-}
 
 function SafetyLine({ children }) {
   return (
-    <div style={{ display: "flex", gap: 11, alignItems: "flex-start", background: C.amberBg, borderRadius: 16, padding: "16px 18px", border: `1px solid #E8D9B8` }}>
-      <span style={{ flexShrink: 0, marginTop: 1 }}><Glyph name="shield" size={18} color={C.amber} /></span>
-      <span style={{ fontFamily: BODY, fontSize: 14, color: "#6E5212", lineHeight: 1.55 }}>{children}</span>
+    <div style={{ display: "flex", gap: 11, alignItems: "flex-start", background: C.noteBg, borderRadius: 16, padding: "16px 18px", border: `1px solid ${C.noteBorder}` }}>
+      <span style={{ flexShrink: 0, marginTop: 1 }}><Glyph name="shield" size={18} color={C.noteAccent} /></span>
+      <span style={{ fontFamily: BODY, fontSize: 14, color: C.noteInk, lineHeight: 1.55 }}>{children}</span>
     </div>
   );
 }
 
 // =========================================================================
-// NAV — bottom tab bar (kept from MS prototype) + top wordmark
+// NAV - bottom tab bar (kept from MS prototype) + top wordmark
 // =========================================================================
 const TABS = [
   { id:"home", label:"Home", icon:"home" },
@@ -842,14 +862,21 @@ function Wordmark({ size = 21 }) {
   );
 }
 
-function TopBar({ go }) {
+function TopBar({ go, theme, toggleTheme }) {
   return (
     <div style={{ background: C.card, borderBottom: `1px solid ${C.border}`, position: "sticky", top: 0, zIndex: 30 }}>
       <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 24px", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div onClick={() => go("home")} style={{ cursor: "pointer" }}>
           <Wordmark />
         </div>
-        <span style={{ fontFamily: LABEL, fontSize: 11.5, color: C.ink4, letterSpacing: 0.3 }}>Flagstaff, AZ</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <span style={{ fontFamily: LABEL, fontSize: 11.5, color: C.ink4, letterSpacing: 0.3 }}>Flagstaff, AZ</span>
+          <button onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="ms-themetoggle" style={{ border: "none", background: "transparent", cursor: "pointer", padding: 4, display: "flex", alignItems: "center", color: C.ink3 }}>
+            {theme === "dark"
+              ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+              : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -877,7 +904,7 @@ function BottomNav({ tab, go }) {
 }
 
 // =========================================================================
-// SEARCH (distress-aware, from MS prototype) — surfaces support gently
+// SEARCH (distress-aware, from MS prototype) - surfaces support gently
 // =========================================================================
 function SearchBar({ go }) {
   const [q, setQ] = useState("");
@@ -956,7 +983,7 @@ function SearchBar({ go }) {
 const BAND_READY = { otw: true, "0_2": true, "2_4": true, "4_6": true, "6_9": true, "9_12": true };
 
 // =========================================================================
-// AGE BAND SELECTOR — 2-column tap grid
+// AGE BAND SELECTOR - 2-column tap grid
 // =========================================================================
 function BandRow({ active, onPick, compact }) {
   return (
@@ -1023,15 +1050,15 @@ function BandRow({ active, onPick, compact }) {
 // PAGES
 // =========================================================================
 function Home({ go, setBand }) {
-  // Time-aware greeting — three states, same pattern
+  // Time-aware greeting - three states, same pattern
   const hour = new Date().getHours();
 
   // Verse rotates gently with the time of day
   const verse = hour < 12
-    ? { text: "He gently leads those that have young.", cite: "Isaiah 40:11" }
+    ? { text: "He gently leads those that have young.", ref: "Isaiah 40:11" }
     : hour < 17
-    ? { text: "The Lord is your keeper.", cite: "Psalm 121:5" }
-    : { text: "In peace I will lie down and sleep.", cite: "Psalm 4:8" };
+    ? { text: "The Lord is your keeper.", ref: "Psalm 121:5" }
+    : { text: "In peace I will lie down and sleep.", ref: "Psalm 4:8" };
 
   const paths = [
     { icon:"droplet", ink:C.blue, tint:C.blueBg, label:"Feeding", desc:"How much, how often, what's normal.", go:() => go("topic:feeding") },
@@ -1046,17 +1073,17 @@ function Home({ go, setBand }) {
 
   return (
     <Wrap>
-      {/* ABOVE THE FOLD — one breath */}
+      {/* ABOVE THE FOLD - one breath */}
       <Section style={{ paddingTop: 52, paddingBottom: 0 }}>
         <Reveal>
           <div style={{ textAlign: "center" }}>
             <H1 style={{ fontSize: 32, marginBottom: 8, letterSpacing: -0.3 }}>{greetWord}, <span style={{ fontWeight: 300 }}>mama.</span></H1>
-            <P muted style={{ fontSize: 13.5, margin: 0 }}>Made with love in Flagstaff</P>
+            <P muted style={{ fontSize: 13.5, margin: 0 }}><span style={{ color: C.teal, fontWeight: 500 }}>Shepherd</span> of the Hill · Flagstaff</P>
           </div>
         </Reveal>
       </Section>
 
-      {/* PATHS — single column, fast to scan */}
+      {/* PATHS - single column, fast to scan */}
       <Section style={{ paddingTop: 28, paddingBottom: 0 }}>
         <div style={{ maxWidth: 420, margin: "0 auto", display: "grid", gap: 10 }}>
           {paths.map((p, i) => (
@@ -1079,7 +1106,7 @@ function Home({ go, setBand }) {
             </Reveal>
           ))}
 
-          {/* NEED SOMEONE — always last, lavender */}
+          {/* NEED SOMEONE - always last, lavender */}
           <Reveal delay={0.22}>
             <Hoverable onClick={() => go("support")} style={{
               padding: "16px 20px",
@@ -1103,7 +1130,7 @@ function Home({ go, setBand }) {
         </div>
       </Section>
 
-      {/* SEARCH — lifted above the fold: the universal shortcut */}
+      {/* SEARCH - lifted above the fold: the universal shortcut */}
       <Section style={{ paddingTop: 20, paddingBottom: 0 }}>
         <Reveal delay={0.26}>
           <div style={{ maxWidth: 420, margin: "0 auto" }}>
@@ -1113,7 +1140,7 @@ function Home({ go, setBand }) {
         </Reveal>
       </Section>
 
-      {/* VERSE — ambient presence, not a section */}
+      {/* VERSE - ambient presence, not a section */}
       <Section style={{ paddingTop: 28, paddingBottom: 8 }}>
         <Reveal delay={0.3}>
           <div style={{ textAlign: "center", maxWidth: 340, margin: "0 auto" }}>
@@ -1121,12 +1148,12 @@ function Home({ go, setBand }) {
             <div style={{ fontFamily: DISPLAY, fontSize: 15, fontWeight: 500, fontStyle: "italic", color: C.ink4, lineHeight: 1.55 }}>
               “{verse.text}”
             </div>
-            <div style={{ fontFamily: LABEL, fontSize: 11, color: C.ink4, marginTop: 6 }}>{verse.cite}</div>
+            <div style={{ fontFamily: LABEL, fontSize: 11, color: C.ink4, marginTop: 6 }}>{verse.ref}</div>
           </div>
         </Reveal>
       </Section>
 
-      {/* FOR YOU — co-equal with browse-by-age, the mother-centered door */}
+      {/* FOR YOU - co-equal with browse-by-age, the mother-centered door */}
       <Section style={{ paddingTop: 8, paddingBottom: 8 }}>
         <Reveal>
           <div style={{ maxWidth: 420, margin: "0 auto" }}>
@@ -1149,7 +1176,7 @@ function Home({ go, setBand }) {
         </Reveal>
       </Section>
 
-      {/* BELOW THE FOLD — browse by age + local help */}
+      {/* BELOW THE FOLD - browse by age + local help */}
       <Section style={{ paddingTop: 8, paddingBottom: 8 }}>
         <Reveal>
           <div style={{ maxWidth: 420, margin: "0 auto" }}>
@@ -1188,8 +1215,8 @@ function Home({ go, setBand }) {
 function Explore({ go, band, setBand }) {
   const meta = BANDS.find(b => b.id === band) || BANDS[1];
   const cards = BAND_TOPICS[band] || [];
-  const tintFor = ["#E8F0F6", "#ECEBF5", "#E4F1F0", "#EDEBE4"];
-  const inkFor = [C.blue, C.plum, C.teal, "#7A7064"];
+  const tintFor = [C.blueBg, C.plumBg, C.tealBg, C.tint4];
+  const inkFor = [C.blue, C.plum, C.teal, C.ink2];
   return (
     <Wrap>
       <Section style={{ paddingTop: 40, paddingBottom: 20 }}>
@@ -1247,7 +1274,7 @@ function Topic({ topicId, go }) {
         {t.safetyTop && <Reveal delay={0.1}><div style={{ marginTop: 16 }}><SafetyLine>{t.safetyTop}</SafetyLine></div></Reveal>}
       </Section>
 
-      {/* JUMP LINKS — quick scroll to the sections below */}
+      {/* JUMP LINKS - quick scroll to the sections below */}
       <Section style={{ paddingTop: 24, paddingBottom: 0 }}>
         <Reveal delay={0.12}>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -1283,7 +1310,7 @@ function Topic({ topicId, go }) {
         </Reveal>
       </Section>
 
-      {/* Curated outlinks — the product strategy */}
+      {/* Curated outlinks - the product strategy */}
       <Section style={{ paddingTop: 20, paddingBottom: 8 }}>
         <Reveal>
           <H2 id="ms-experts" style={{ fontSize: 20, marginBottom: 4 }}>From the experts</H2>
@@ -1306,9 +1333,9 @@ function Topic({ topicId, go }) {
 
       {t.safety && <Section style={{ paddingTop: 12, paddingBottom: 8 }}><Reveal><SafetyLine>{t.safety}</SafetyLine></Reveal></Section>}
 
-      <Section style={{ paddingTop: 16, paddingBottom: 8 }}><Reveal><Verse {...t.verse} /></Reveal></Section>
+      <Section style={{ paddingTop: 16, paddingBottom: 8 }}><Reveal><Verse {...verseProps(t.verse)} /></Reveal></Section>
 
-      {/* Local resources auto-pulled by category — "layer 7" */}
+      {/* Local resources auto-pulled by category - "layer 7" */}
       <Section style={{ paddingTop: 16, paddingBottom: 8 }}>
         <Reveal>
           <H2 id="ms-local" style={{ fontSize: 20, marginBottom: 14 }}>{t.resCat} help near you</H2>
@@ -1321,7 +1348,6 @@ function Topic({ topicId, go }) {
         </Reveal>
       </Section>
 
-      {t.church && <Section style={{ paddingTop: 16, paddingBottom: 56 }}><Reveal><ChurchBlock {...t.church} /></Reveal></Section>}
 
       {t.next && (
         <Section style={{ paddingTop: 0, paddingBottom: 64 }}>
@@ -1379,7 +1405,7 @@ function Local({ go, initialCat = "All" }) {
               return (
                 <button key={c} onClick={() => setCat(c)} className="ms-pill" style={{
                   border: `1.5px solid ${on ? C.blue : C.border}`, background: on ? C.blue : C.card,
-                  color: on ? "#fff" : C.ink2, cursor: "pointer", borderRadius: 999, padding: "7px 14px",
+                  color: on ? C.onAccent : C.ink2, cursor: "pointer", borderRadius: 999, padding: "7px 14px",
                   fontFamily: LABEL, fontSize: 12.5, fontWeight: 600, transition: "all .2s",
                 }}>{c}</button>
               );
@@ -1412,7 +1438,7 @@ function Support({ go }) {
         </Reveal>
       </Section>
 
-      {/* CRISIS LINES FIRST — structural, never reordered */}
+      {/* CRISIS LINES FIRST - structural, never reordered */}
       <Section style={{ paddingTop: 8, paddingBottom: 8 }}>
         <Reveal>
           <div style={{ background: C.card, border: `1.5px solid ${C.blue}`, borderRadius: 18, padding: "24px 26px" }}>
@@ -1437,7 +1463,7 @@ function Support({ go }) {
         </Reveal>
       </Section>
 
-      <Section style={{ paddingTop: 12, paddingBottom: 8 }}><Reveal><Verse {...s.verse} /></Reveal></Section>
+      <Section style={{ paddingTop: 12, paddingBottom: 8 }}><Reveal><Verse {...verseProps(s.verse)} /></Reveal></Section>
 
       <Section style={{ paddingTop: 12, paddingBottom: 8 }}>
         <Reveal>
@@ -1451,13 +1477,12 @@ function Support({ go }) {
         </Reveal>
       </Section>
 
-      {s.church && <Section style={{ paddingTop: 12, paddingBottom: 56 }}><Reveal><ChurchBlock {...s.church} /></Reveal></Section>}
     </Wrap>
   );
 }
 
 // =========================================================================
-// FOR YOU — the mother-centered layer, a destination of its own
+// FOR YOU - the mother-centered layer, a destination of its own
 // =========================================================================
 function ForYou({ go }) {
   return (
@@ -1519,6 +1544,15 @@ function ForYou({ go }) {
 export default function MamaShepherd() {
   const [route, setRoute] = useState("home");  // "home" | "explore" | "local" | "support" | "topic:feeding"
   const [band, setBand] = useState("0_2");
+  const [theme, setTheme] = useState(function () {
+    try { var s = localStorage.getItem("ms-theme"); if (s === "light" || s === "dark") return s; } catch (e) {}
+    return "light";
+  });
+  useEffect(function () {
+    try { document.documentElement.setAttribute("data-theme", theme); } catch (e) {}
+    try { localStorage.setItem("ms-theme", theme); } catch (e) {}
+  }, [theme]);
+  const toggleTheme = function () { setTheme(function (t) { return t === "dark" ? "light" : "dark"; }); };
   const scroller = useRef(null);
 
   const go = (r) => setRoute(r);
@@ -1529,12 +1563,13 @@ export default function MamaShepherd() {
     : route.startsWith("local") ? "local" : route;
 
   return (
-    <div style={{ fontFamily: BODY, background: C.paper, color: C.ink, height: "100vh", display: "flex", flexDirection: "column" }}>
+    <div data-theme={theme} style={{ fontFamily: BODY, background: C.paper, color: C.ink, height: "100vh", display: "flex", flexDirection: "column" }}>
+      <style>{THEME_CSS}</style>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-      <TopBar go={go} />
+      <TopBar go={go} theme={theme} toggleTheme={toggleTheme} />
 
       <div ref={scroller} style={{ flex: 1, overflowY: "auto" }}>
         {route === "home"    && <Home go={go} setBand={setBand} />}
@@ -1547,6 +1582,7 @@ export default function MamaShepherd() {
         <footer style={{ borderTop: `1px solid ${C.border}`, padding: "32px 24px 36px", textAlign: "center" }}>
           <div style={{ marginBottom: 14 }}><Wordmark size={16} /></div>
           <P muted style={{ fontSize: 12.5, maxWidth: 460, margin: "0 auto 16px", color: C.ink4, lineHeight: 1.7 }}>
+            A free guide for new mothers in Flagstaff, AZ.<br />
             This app shares information. It is not medical advice.<br />
             For a medical emergency, call 911.
           </P>
@@ -1554,6 +1590,12 @@ export default function MamaShepherd() {
             <div style={{ fontFamily: BODY, fontSize: 13, color: C.ink3, marginBottom: 6 }}>
               Made with <span style={{ color: "#C0645A" }}>&#9829;</span> in Flagstaff
             </div>
+            <a href="https://hopeforamericans.net" target="_blank" rel="noreferrer" style={{
+              fontFamily: LABEL, fontSize: 11.5, fontWeight: 600, letterSpacing: 0.5,
+              color: C.ink4, textDecoration: "none",
+            }}>
+              A Hope for Americans project
+            </a>
           </div>
         </footer>
       </div>
