@@ -1078,7 +1078,6 @@ function Home({ go, setBand }) {
         <Reveal>
           <div style={{ textAlign: "center" }}>
             <H1 style={{ fontSize: 32, marginBottom: 8, letterSpacing: -0.3 }}>{greetWord}, <span style={{ fontWeight: 300 }}>mama.</span></H1>
-            <P muted style={{ fontSize: 13.5, margin: 0 }}><span style={{ color: C.teal, fontWeight: 500 }}>Shepherd</span> of the Hill · Flagstaff</P>
           </div>
         </Reveal>
       </Section>
