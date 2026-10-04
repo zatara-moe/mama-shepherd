@@ -1,0 +1,740 @@
+{
+ "feeding": {
+  "kicker": "0 a 2 meses",
+  "title": "Cómo alimentar a tu bebé",
+  "seo_title": "Alimentación del recién nacido: cada cuánto, cuánto y qué es normal",
+  "desc": "Cada cuánto comen los recién nacidos, señales de que la alimentación va bien, ayuda con el agarre y cuándo llamar al pediatra. Respuestas sencillas basadas en las guías de los CDC y la AAP.",
+  "card": "Cada cuánto, cuánto y qué hacer cuando el agarre cuesta trabajo.",
+  "short": [
+   "Los recién nacidos comen cada 2 a 3 horas. Fíjate si se lleva las manos a la boca o busca el pecho antes de que empiece a llorar.",
+   "6 o más pañales mojados al día para el día 5 quiere decir que la alimentación está funcionando.",
+   "Pecho, biberón o los dos: la meta es un bebé bien alimentado."
+  ],
+  "reassure": "Como sea que alimentes a tu bebé, con pecho, con biberón o con los dos, lo estás alimentando bien. Las primeras semanas son cansadas y ruidosas, y eso es normal.",
+  "know": [
+   {
+    "h": "Los recién nacidos comen cada 2 a 3 horas",
+    "b": "Fíjate en las primeras señales de hambre: se lleva las manos a la boca, voltea la cabeza buscando el pecho, hace ruiditos con los labios. El llanto es una señal tardía, así que puedes ofrecerle de comer antes de que llegue a eso."
+   },
+   {
+    "h": "Los pañales mojados te dicen que está funcionando",
+    "b": "Para el día 5, espera 6 o más pañales mojados al día. Que suba de peso de forma constante en sus citas de control es la otra señal de que todo va bien."
+   }
+  ],
+  "knowSource": "Guías de los CDC y la AAP",
+  "safety": "Llama a tu pediatra si tu bebé moja menos de 6 pañales al día, no se despierta para comer o parece estar bajando de peso.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para las tomas de la noche",
+   "ref": "Isaías 40:11",
+   "text": "Él junta a los corderitos en sus brazos y los lleva cerca de su corazón. Guía con ternura a las ovejas que están criando."
+  },
+  "outlinks": [
+   {
+    "title": "El agarre y las posiciones para amamantar",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/ensuring-proper-latch-on.aspx"
+   },
+   {
+    "title": "Tomas en racimo (cluster feeding): qué son y qué hacer",
+    "source": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/articles/cluster-feeding"
+   },
+   {
+    "title": "Cómo guardar la leche materna",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"
+   },
+   {
+    "title": "Alimentación y nutrición en el primer mes",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/The-First-Month-Feeding-and-Nutrition.aspx"
+   },
+   {
+    "title": "Señales de un buen agarre",
+    "source": "WIC Breastfeeding Support (USDA)",
+    "url": "https://wicbreastfeeding.fns.usda.gov/steps-and-signs-good-latch"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Algunas mamás leen sobre el sueño después, porque ahora mismo la alimentación y el sueño van muy enredados. Otras solo necesitan cerrar la pantalla y darle de comer al bebé. Las dos cosas están bien.",
+   "labels": [
+    "El sueño en las primeras semanas",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "alimentar bebe alimentar bebé alimentacion alimentación recien nacido recién nacido lactancia amamantar dar pecho biberon biberón formula fórmula agarre pañales mojados cada cuanto come cada cuánto come hambre tomas en racimo leche materna pediatra breastfeeding latch wic"
+ },
+ "sleep-newborn": {
+  "kicker": "0 a 2 meses",
+  "title": "El sueño en las primeras semanas",
+  "seo_title": "Sueño del recién nacido y sueño seguro, de 0 a 2 meses",
+  "desc": "Cuánto duermen los recién nacidos, por qué se despiertan tan seguido y lo básico del sueño seguro que todas las mamás y los papás necesitan saber, según las guías de la AAP y los CDC.",
+  "card": "Sueño seguro, y por qué es normal que se despierte cada pocas horas por ahora.",
+  "short": [
+   "Los recién nacidos duermen de 14 a 17 horas al día, en ratitos cortos.",
+   "Siempre boca arriba, sobre una superficie firme y plana, sin nada más en el espacio.",
+   "Los sofás, los sillones y las camas de adultos no son seguros para que tu bebé duerma."
+  ],
+  "reassure": "Si otra vez estás despierta a las 3 a.m., así son estas primeras noches. Los recién nacidos se despiertan seguido porque su pancita es pequeña y crecen rápido. Despertarse durante la noche es justo lo que hacen los bebés de esta edad.",
+  "know": [
+   {
+    "h": "Los recién nacidos duermen mucho, en ratitos cortos",
+    "b": "La mayoría de los recién nacidos duermen de 14 a 17 horas en todo el día, pero solo de 30 minutos a 3 horas seguidas. Los ratos largos llegan después, por lo general no antes de los 3 meses, más o menos."
+   },
+   {
+    "h": "Siempre acuesta a tu bebé boca arriba",
+    "b": "En cada siesta y cada noche, acuesta a tu bebé boca arriba sobre una superficie firme y plana. Dormir boca arriba es lo que más baja el riesgo de muerte relacionada con el sueño."
+   },
+   {
+    "h": "Un espacio vacío es un espacio seguro",
+    "b": "Cuna, moisés o corralito con una sábana ajustable y nada más. Sin almohadas, cobijas, protectores de cuna ni peluches. Si tu bebé tiene frío, un saco de dormir (cobija que se pone como ropa) o una capa más de ropa es más seguro que una cobija suelta."
+   }
+  ],
+  "knowSource": "Guías de los CDC y la AAP",
+  "safety": "Los bebés siempre deben dormir solos, boca arriba, en una cuna o un moisés vacío. Los sofás, los sillones y las camas de adultos no son seguros para dormir. Llama a tu pediatra si a tu bebé le cuesta despertarse, no come o parece más adormilado de lo normal.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para las noches largas",
+   "ref": "Salmo 4:8",
+   "text": "Me acuesto y me duermo en paz, porque solo tú, Señor, me haces vivir a salvo."
+  },
+  "outlinks": [
+   {
+    "title": "Cómo mantener seguro a tu bebé mientras duerme",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+   },
+   {
+    "title": "Cómo ayudar a los bebés a dormir de forma segura",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html"
+   },
+   {
+    "title": "El sueño en el primer año de tu bebé",
+    "source": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/articles/14300-sleep-in-your-babys-first-year"
+   },
+   {
+    "title": "Cómo ayudar a tu bebé a dormirse",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Getting-Your-Baby-to-Sleep.aspx"
+   },
+   {
+    "title": "Consejos de sueño seguro para mamás y papás cansados",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Safe-Sleep-Tips-for-Sleep-Deprived-Parents.aspx"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Si las noches te tienen agotada, puede valer la pena ver cómo estás tú, además del bebé. O aléjate de la pantalla y descansa mientras puedas.",
+   "labels": [
+    "¿Cómo estás tú?",
+    "Tu cuerpo después del parto"
+   ]
+  },
+  "kw": "sueño sueno dormir bebe dormir bebé recien nacido recién nacido sueño seguro sueno seguro cuna moises moisés corralito boca arriba siestas se despierta noches muerte de cuna sids colecho cobija desvelo cansada safe sleep newborn sleep"
+ },
+ "recovery": {
+  "kicker": "0 a 2 meses",
+  "title": "Tu cuerpo después del parto",
+  "seo_title": "Recuperación posparto: tu cuerpo después del parto",
+  "desc": "Sangrado, dolor y sanación después de un parto vaginal o por cesárea, y las señales de alarma urgentes que nunca debes ignorar.",
+  "card": "Sangrado, dolor y cuándo llamar a tu doctor.",
+  "short": [
+   "El sangrado pasa de rojo a café en unas 4 a 6 semanas. Usa toallas sanitarias, no tampones.",
+   "Descansar es parte de sanar. Deja que el quehacer espere.",
+   "Si empapas una toalla sanitaria en una hora, o tienes fiebre, un dolor de cabeza fuerte, cambios en la vista, dolor en el pecho o una pierna hinchada: busca ayuda ya."
+  ],
+  "reassure": "Acaba de nacer un bebé, y también un cuerpo que está sanando. Ya sea que diste a luz por parto vaginal o por cesárea, la recuperación toma semanas, no días. Ir despacio es justo lo que tu cuerpo necesita.",
+  "know": [
+   {
+    "h": "El sangrado es normal, y va cambiando",
+    "b": "El sangrado, llamado loquios (sangrado después del parto), es más fuerte los primeros días. Luego cambia de rojo a rosado, a café y a un color cremoso en unas 4 a 6 semanas. Puede durar hasta 8 semanas. Usa toallas sanitarias, no tampones, mientras sanas."
+   },
+   {
+    "h": "Descansar es parte del tratamiento",
+    "b": "El dolor, los cólicos en el vientre cuando das de comer y el cansancio son de esperarse. Acepta la ayuda cuando te la ofrezcan, ten agua y algo de comer a la mano, y deja que el quehacer espere."
+   },
+   {
+    "h": "Tu cita de las 6 semanas es importante",
+    "b": "Aunque te sientas bien, no faltes a tu chequeo posparto. Ahí tu proveedor de salud revisa que todo esté sanando bien y te pregunta cómo estás, en cuerpo y mente."
+   }
+  ],
+  "knowSource": "Guías de los CDC y ACOG",
+  "safety": "Algunos síntomas necesitan atención de inmediato. Llama a tu doctor ahora, o ve a la sala de emergencias, si empapas más de una toalla sanitaria en una hora, si te salen coágulos más grandes que una pelota de golf, o si tienes fiebre, un dolor de cabeza fuerte que no se quita, cambios en la vista, dificultad para respirar, dolor en el pecho, o hinchazón y dolor en una pierna. Siempre di que diste a luz hace poco. Confía en tu instinto: si algo se siente mal, busca ayuda.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Mientras sanas",
+   "ref": "Salmo 147:3",
+   "text": "Él sana a los que tienen el corazón roto y les venda las heridas."
+  },
+  "outlinks": [
+   {
+    "title": "Loquios: cómo se ve el sangrado después del parto",
+    "source": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/22485-lochia"
+   },
+   {
+    "title": "Cambios en el cuerpo después del parto",
+    "source": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/articles/9682-pregnancy-physical-changes-after-delivery"
+   },
+   {
+    "title": "Conoce las señales de alarma urgentes para la mamá",
+    "source": "CDC HEAR HER",
+    "url": "https://www.cdc.gov/hearher/index.html"
+   },
+   {
+    "title": "Apoyo para después del embarazo",
+    "source": "CDC HEAR HER",
+    "url": "https://www.cdc.gov/hearher/caring/"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Sanar es lento, y así es como debe ser. Cuando estés lista, los enlaces de ayuda cerca de ti te pueden conectar con personas de tu zona. Y si tu mente también se ha sentido pesada, hay una página para eso. Por ahora, descansar cuenta como hacer algo.",
+   "labels": [
+    "Encuentra apoyo cerca de ti",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "recuperacion recuperación posparto postparto despues del parto después del parto sangrado loquios cesarea cesárea parto vaginal puntos dolor coagulos coágulos fiebre toallas sanitarias cuarentena señales de alarma senales de alarma chequeo 6 semanas postpartum recovery"
+ },
+ "getting-ready": {
+  "kicker": "Antes del bebé",
+  "title": "Cómo prepararte en casa",
+  "seo_title": "Lo que de verdad necesitas antes de que llegue tu bebé",
+  "desc": "La lista corta: un lugar seguro para dormir, un asiento de seguridad para el carro bien instalado y menos cosas de las que sugieren las listas de regalos.",
+  "card": "Lo que de verdad necesitas antes de que llegue tu bebé, y lo que puede esperar.",
+  "short": [
+   "Un bebé necesita un lugar seguro para dormir, un asiento de seguridad para el carro, comida, pañales y a ti.",
+   "Instala el asiento del carro antes del parto y pide que lo revisen. Muchas veces la revisión es gratis.",
+   "Compra poco. Puedes conseguir más cuando sepas qué le gusta a tu bebé."
+  ],
+  "reassure": "Un bebé necesita mucho menos de lo que dicen las listas: un lugar seguro para dormir, una forma de llegar a casa, comida, pañales y a ti. Lo demás lo puedes ir resolviendo sobre la marcha. Tu casa puede estar hecha un desorden el día que llegue tu bebé, y no pasa nada. Los bebés solo te necesitan a ti.",
+  "know": [
+   {
+    "h": "Primero, un lugar seguro para dormir",
+    "b": "Ten un lugar listo antes de que llegue tu bebé: una cuna, un moisés o un corralito con un colchón firme y plano y una sábana ajustable, y nada más adentro. Sin almohadas, cobijas, protectores de cuna ni juguetes. Esto es lo único que vale la pena dejar bien listo desde antes."
+   },
+   {
+    "h": "El asiento del carro tiene que estar instalado",
+    "b": "No puedes salir del hospital sin un asiento de seguridad para el carro, mirando hacia atrás y bien instalado. Casi la mitad están mal instalados, así que vale la pena que revisen el tuyo. Muchas veces técnicos certificados lo revisan gratis. Nunca pongas un asiento que mira hacia atrás frente a una bolsa de aire activa."
+   },
+   {
+    "h": "Empieza con poco en todo lo demás",
+    "b": "Pañales, unos cuantos pañaleros (bodies), un lugar para darle de comer y algo para asearlo alcanzan para las primeras semanas. Los bebés crecen rápido, así que no compres demasiada ropa de recién nacido. Siempre puedes conseguir más cuando sepas qué le gusta de verdad a tu bebé."
+   }
+  ],
+  "knowSource": "Guías de la AAP, los CDC y la NHTSA",
+  "safety": "Instala el asiento de seguridad para el carro y prepara un lugar seguro para dormir antes de que tu bebé llegue a casa. El asiento que mira hacia atrás va en el asiento de atrás, nunca frente a una bolsa de aire activa. El lugar para dormir se queda vacío: colchón firme y plano, sábana ajustable, nada más.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Mientras esperas",
+   "ref": "Salmo 139:13",
+   "text": "Tú me fuiste tejiendo en el vientre de mi madre."
+  },
+  "outlinks": [
+   {
+    "title": "Cómo encontrar el asiento de seguridad correcto para tu bebé",
+    "source": "NHTSA",
+    "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+   },
+   {
+    "title": "Encuentra cerca de ti una estación gratis para revisar el asiento del carro",
+    "source": "NHTSA",
+    "url": "https://www.nhtsa.gov/campaign/right-seat"
+   },
+   {
+    "title": "Revisión del asiento de seguridad para el carro: preguntas para pensar",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seat-Checkup.aspx"
+   },
+   {
+    "title": "Guía para mamás y papás sobre el sueño seguro",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Cuando tu bebé ya esté aquí, la alimentación y el sueño seguro son lo primero que vale la pena saber. Esas páginas te están esperando. Por ahora, el cuarto del bebé no tiene que estar terminado.",
+   "labels": [
+    "Cómo alimentar a tu bebé",
+    "El sueño en las primeras semanas"
+   ]
+  },
+  "kw": "preparar casa bebe preparar casa bebé antes del bebe antes del bebé que necesito qué necesito lista bebe asiento de carro asiento de seguridad silla de carro instalar cuna moises moisés corralito pañales ropa recien nacido lista de regalos baby shower car seat nursery"
+ },
+ "is-this-normal": {
+  "kicker": "0 a 2 meses",
+  "title": "¿Esto es normal?",
+  "seo_title": "¿Esto es normal? Regurgitación, ictericia y cosas raras del recién nacido",
+  "desc": "La mayoría de las cosas raras de los recién nacidos son normales. Qué suele estar bien, qué vigilar y cuándo llamar a tu pediatra.",
+  "card": "Leche que devuelve, hipo, estornudos, colores raros. Casi todo es normal.",
+  "short": [
+   "Casi siempre es normal que un recién nacido devuelva leche, tenga hipo, estornude o tenga colores raros.",
+   "Fíjate en el patrón: cómo come, los pañales mojados, el peso y cómo se ve tu bebé.",
+   "Piel muy amarilla, le cuesta despertarse, no quiere comer o tiene fiebre: llama ya."
+  ],
+  "reassure": "Si estás aquí porque algo te preocupó, ese instinto vale la pena escucharlo. Lo bueno es esto: casi todo lo que hace un recién nacido se ve raro y al final no es nada. El hipo, los estornudos, la leche que devuelve, los ruiditos, la piel con manchitas, los ojos que se cruzan por un segundo. Cuando no estés segura, preguntar siempre es lo correcto. Para eso está tu pediatra.",
+  "know": [
+   {
+    "h": "Devolver leche, el hipo y los estornudos casi siempre están bien",
+    "b": "La mayoría de los bebés devuelven leche, tienen hipo seguido y estornudan para limpiar su naricita. Mientras tu bebé coma, moje pañales y suba de peso, esto es normal. Si en cada toma devuelve la leche con fuerza, como un chorro, o si parece tener dolor, vale la pena llamar."
+   },
+   {
+    "h": "Un poco amarillo es común en los primeros días",
+    "b": "Más de la mitad de los recién nacidos se ven un poco amarillos en la primera semana mientras su hígado se pone al día. Esto se llama ictericia (piel amarilla). Por lo general aparece entre el día 2 y el 4 y se quita sola, pero a todos los bebés se les debe revisar, y algunos necesitan una revisión rápida después de salir del hospital."
+   },
+   {
+    "h": "Confía en el patrón, no en un momento raro",
+    "b": "Un pañal que se ve extraño o una sola tarde de mucho llanto casi nunca quiere decir que algo anda mal. Lo que importa es el patrón general: cómo come, los pañales mojados, el peso y cómo se ve tu bebé día a día. Si ese patrón cambia, llama."
+   }
+  ],
+  "knowSource": "Guías de la AAP y los CDC",
+  "safety": "Llama a tu pediatra de inmediato si tu bebé se ve muy amarillo o lo amarillo le llega a las piernas, si le cuesta despertarse o está muy flojito (sin fuerza), si no come, si tiene fiebre, o si parece estar empeorando en vez de mejorar. Cuando algo se sienta mal, confía en ese sentimiento y llama.",
+  "safetyTop": "Casi siempre, nada de esto aplica, y puedes seguir leyendo tranquila. Pero llama a tu pediatra de inmediato si tu bebé se ve muy amarillo o lo amarillo le llega a las piernas, si le cuesta despertarse o está muy flojito (sin fuerza), si no come, si tiene fiebre, o si parece estar empeorando en vez de mejorar. Cuando algo se sienta mal, confía en ese sentimiento y llama.",
+  "verse": {
+   "label": "Cuando estás preocupada",
+   "ref": "1 Pedro 5:7",
+   "text": "Deja en sus manos todas tus preocupaciones, porque él cuida de ti."
+  },
+  "outlinks": [
+   {
+    "title": "Ictericia en recién nacidos: qué vigilar",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/jaundice.aspx"
+   },
+   {
+    "title": "Ictericia en recién nacidos: síntomas y tratamiento",
+    "source": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/diseases/22263-jaundice-in-newborns"
+   },
+   {
+    "title": "La ictericia del recién nacido, explicada para mamás y papás",
+    "source": "Nemours KidsHealth",
+    "url": "https://kidshealth.org/en/parents/jaundice.html"
+   },
+   {
+    "title": "Cuándo llamar a tu pediatra",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Mucha de la preocupación de estas semanas en realidad tiene que ver con la alimentación y el sueño, así que esas páginas pueden responder tu siguiente pregunta. Y si es tu propia mente la que se siente ruidosa, también hay una página para eso.",
+   "labels": [
+    "Cómo alimentar a tu bebé",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "es normal esto es normal recien nacido recién nacido devuelve leche regurgitacion regurgitación vomito vómito hipo estornudos ictericia piel amarilla amarillo fiebre no quiere comer no despierta manchas en la piel ojos cruzados pediatra cuando llamar cuándo llamar jaundice spit up"
+ },
+ "how-are-you-doing": {
+  "kicker": "0 a 2 meses",
+  "title": "¿Cómo estás tú?",
+  "seo_title": "Depresión posparto, ansiedad y pensamientos que asustan",
+  "desc": "Tristeza posparto (baby blues), depresión y ansiedad posparto, pensamientos intrusivos y dónde pedir ayuda a cualquier hora. Gratis, sencillo y con cariño.",
+  "card": "La tristeza posparto (baby blues), los días más difíciles y los pensamientos que asustan de los que nadie te advierte.",
+  "short": [
+   "La tristeza posparto (baby blues) es común y casi siempre se quita para las 2 semanas, más o menos.",
+   "La depresión y la ansiedad pueden verse como enojo, no sentir nada o preocupación acelerada. El llanto es solo una de sus formas.",
+   "Los pensamientos que asustan son comunes. La ayuda funciona, y muchos tratamientos se pueden usar mientras das pecho."
+  ],
+  "reassure": "Tal vez amas a tu bebé y aun así lloras en la regadera. Tal vez te pasó por la mente un pensamiento que te asustó, y no se lo has dicho a nadie en voz alta. La mayoría de las mamás viven algo parecido en las primeras semanas. Puedes amar a tu bebé con todo tu corazón y aun así sentir esto. Quiere decir que eres una persona a la que le cambiaron el cuerpo y toda la vida al mismo tiempo.",
+  "know": [
+   {
+    "h": "La tristeza posparto (baby blues) es común, y se quita",
+    "b": "Durante las primeras dos semanas, más o menos: lágrimas que salen de la nada, cambios de humor, sentirte a flor de piel y con ganas de llorar. La mayoría de las mamás nuevas sienten algo de esto, y casi siempre mejora para las dos semanas, más o menos. Si no se quita, o se hace más profunda, vale la pena llamar."
+   },
+   {
+    "h": "No siempre se ve como tristeza",
+    "b": "La depresión y la ansiedad después del parto pueden aparecer como enojo, no sentir nada, preocupación acelerada, una necesidad fuerte de revisar al bebé una y otra vez, o no poder dormir aunque el bebé por fin esté dormido. Sufrir tiene muchas caras, y el llanto es solo una de ellas."
+   },
+   {
+    "h": "Los pensamientos que asustan son más comunes de lo que la gente admite",
+    "b": "Una imagen repentina de que se te cae el bebé, o un “¿y si…?” que te horroriza. Para la mayoría de las mamás, estos son pensamientos intrusivos: no deseados, angustiantes y lo contrario de lo que tú quieres. El horror que sientes por ese pensamiento es justo la señal de lo mucho que amas a tu bebé. Estos pensamientos suelen perder fuerza cuando dejas de enfrentarlos sola."
+   },
+   {
+    "h": "Pedir ayuda no quiere decir dejar de amamantar",
+    "b": "Muchos tratamientos para la depresión y la ansiedad se pueden usar mientras das pecho. Puedes cuidar tu mente y seguir alimentando a tu bebé, las dos cosas a la vez. Tu doctor te puede ayudar a ver qué te conviene."
+   },
+   {
+    "h": "Puede llegar más tarde, o solo esta vez",
+    "b": "Esto puede empezar en cualquier momento del primer año, también después de las primeras semanas, y puede pasar con un bebé y no con otro. Si este parto se siente diferente de una forma que te preocupa, vale la pena decírselo a alguien en voz alta."
+   },
+   {
+    "h": "Hay una forma menos común que necesita ayuda hoy mismo",
+    "b": "A veces, una mamá no puede dormir durante días, se siente muy confundida, está segura de cosas que no son ciertas, o siente los pensamientos como órdenes. Eso es una emergencia médica y, como cualquier emergencia, tiene tratamiento. La nota de abajo tiene los números para llamar de inmediato."
+   }
+  ],
+  "knowSource": "HealthyChildren.org de la AAP y Postpartum Support International",
+  "safety": "Llama a tu doctor, o llama o envía un texto a la Línea Nacional de Asistencia a la Salud Mental Materna al 1-833-852-6262 (llamada o texto, gratis, a cualquier hora; atienden en español), si el ánimo bajo, la ansiedad o los pensamientos que asustan duran más de dos semanas, empeoran, o hacen que te cueste cuidarte a ti o al bebé. Algunas señales necesitan ayuda el mismo día: no dormir nada durante varios días, ver u oír cosas que otras personas no ven ni oyen, creer cosas que no son ciertas, pensamientos que se sienten como órdenes, o cualquier pensamiento de hacerte daño a ti o al bebé. En esos casos, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto), o ve a la sala de emergencias. Las personas que contestan estas líneas hablan con mamás nuevas todos los días y están capacitadas justo para esto.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para los pensamientos que no has dicho en voz alta",
+   "ref": "Salmo 139:12",
+   "text": "Para ti, ni siquiera la oscuridad es oscura; la noche brilla como el día."
+  },
+  "outlinks": [
+   {
+    "title": "Depresión durante y después del embarazo: no estás sola",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx"
+   },
+   {
+    "title": "Hablemos de la depresión posparto: videos cortos de mamás reales",
+    "source": "Office on Women's Health",
+    "url": "https://www.womenshealth.gov/TalkingPPD"
+   },
+   {
+    "title": "Línea de ayuda gratis, grupos de apoyo en línea y un directorio de proveedores",
+    "source": "Postpartum Support International",
+    "url": "https://postpartum.net/get-help/"
+   },
+   {
+    "title": "Connect by PSI: una app gratis con apoyo y números de crisis a un solo toque",
+    "source": "Postpartum Support International",
+    "url": "https://postpartum.net/get-help/connect-by-psi/"
+   },
+   {
+    "title": "Mom and Mind: un podcast tranquilo sobre la salud mental materna",
+    "source": "Dra. Katayune Kaeni, PMH-C",
+    "url": "https://wellmindperinatal.com/momandmindpodcast/"
+   },
+   {
+    "title": "El proyecto Speak the Secret, para los pensamientos que las mamás guardan en secreto",
+    "source": "The Postpartum Stress Center, Instagram @postpartumstress",
+    "url": "https://www.instagram.com/postpartumstress/"
+   },
+   {
+    "title": "Good Moms Have Scary Thoughts (guía ilustrada)",
+    "source": "Karen Kleiman y Molly McIntyre (libro en inglés). Gratis para pedir prestado en la mayoría de las bibliotecas públicas",
+    "url": "https://www.postpartumstress.com/books"
+   },
+   {
+    "title": "Depresión posparto y lactancia: puedes hacer las dos cosas",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Postpartum-Depression-Breastfeeding.aspx"
+   }
+  ],
+  "bridges": [
+   "Oraciones de dos minutos para la ansiedad y lo que estás cargando"
+  ],
+  "next": {
+   "note": "Si leer esto te movió algo por dentro, la página de apoyo tiene las líneas que contestan de día o de noche, y los enlaces de ayuda cerca de ti te pueden llevar a personas de tu zona. Y si tu cuerpo se ha sentido tan cansado como tu mente, también hay una página para eso.",
+   "labels": [
+    "Encuentra apoyo cerca de ti",
+    "Tu cuerpo después del parto"
+   ]
+  },
+  "kw": "como estas cómo estás depresion posparto depresión posparto ansiedad posparto tristeza posparto baby blues pensamientos intrusivos pensamientos que asustan llorar triste salud mental psicosis posparto linea de ayuda línea de ayuda 988 ayuda en español ppd postpartum depression"
+ },
+ "finding-your-people": {
+  "kicker": "Para ti",
+  "title": "Encuentra a tu gente",
+  "seo_title": "Soledad posparto: cómo encontrar amigas que también son mamás",
+  "desc": "Por qué ser mamá nueva se siente tan solitario, y formas pequeñas y reales de encontrar a tu gente, en persona y en línea.",
+  "card": "La soledad de la que nadie te advierte, y dónde se encuentran las mamás.",
+  "short": [
+   "Casi la mitad de las mamás nuevas se sienten solas. Tiene que ver con el mundo en el que criamos, no contigo.",
+   "Empieza con poco: una hora de cuentos en la biblioteca, una caminata con la carriola, un mensaje de texto.",
+   "En los días en que no puedes salir de casa, los grupos en línea cuentan por completo."
+  ],
+  "reassure": "Puedes tener en brazos al bebé que tanto querías, en una casa llena de ruido, y aun así sentirte más sola que nunca. Las tardes largas se quedan en un silencio que duele. Casi la mitad de las mamás nuevas sienten esto, y seguido. La soledad tiene más que ver con el mundo en el que criamos ahora que con algo que tú estés haciendo. La forma antigua de criar, dentro de un círculo de otras mujeres, casi desapareció, y nadie te avisó que tendrías que salir a buscar a tu gente a propósito.",
+  "know": [
+   {
+    "h": "La comunidad no viene incluida",
+    "b": "Durante casi toda la historia, las mamás criaron a sus bebés dentro de un círculo activo de otras mujeres. Ese círculo casi ya no existe, y volver a encontrarlo requiere un esfuerzo a propósito. Tener que salir a buscarlo es simplemente la realidad en la que todas vivimos ahora."
+   },
+   {
+    "h": "Esto vale la pena tomarlo en serio",
+    "b": "El aislamiento es uno de los factores de riesgo más fuertes para la depresión posparto y la ansiedad posparto. Cuidar tus relaciones es parte de mantenerte bien, por ti y por tu bebé."
+   },
+   {
+    "h": "Empieza con menos de lo que crees",
+    "b": "Empieza tan pequeño como quieras. Una hora de juegos para bebés en la biblioteca, una caminata con la carriola, un mensaje a alguien cuyo número ya tienes. Ir una vez, aunque sea calladita, aunque te vayas temprano, ya es lo que cuenta."
+   },
+   {
+    "h": "Algunas amistades de antes van a cambiar",
+    "b": "Las amistades que van por otros caminos tal vez no entiendan cómo son tus días ahora. Algunas se van a alejar y otras se van a hacer más fuertes, y las dos cosas son parte de esto. Tienes permiso de sentir tristeza por las que se alejan sin que eso quiera decir que les fallaste."
+   },
+   {
+    "h": "Tu ciudad tiene más puertas de las que parece",
+    "b": "Las bibliotecas públicas tienen horas gratis de juego y de cuentos para bebés. Muchas iglesias tienen grupos de MomCo (antes llamados MOPS) con cuidado infantil. Programas de visitas al hogar como Parents as Teachers y Healthy Families reúnen a mamás que están justo en tu misma etapa. Pregunta en tu biblioteca, o llama al 211, para saber qué hay cerca de ti."
+   },
+   {
+    "h": "En un día sin salir de casa, una pantalla también es una mano",
+    "b": "Cuando no puedes salir, un grupo en línea o una app como Peanut puede ser un lazo real con otras mamás. Cuenta, por completo. Algunas semanas es lo que te sostiene."
+   }
+  ],
+  "knowSource": "Postpartum Support International e investigaciones sobre la salud mental perinatal",
+  "safety": "La soledad que se quita cuando te conectas con otras personas es normal. Pero si el ánimo bajo no se mueve ni siquiera en un buen día, si las cosas que antes disfrutabas ya no te dicen nada, o si te encuentras alejándote de todos a propósito por más de dos semanas, eso puede ser depresión, no aislamiento. Llama a tu doctor, o llama o envía un texto a la Línea Nacional de Asistencia a la Salud Mental Materna al 1-833-852-6262 (llamada o texto, a cualquier hora; atienden en español). La página “¿Cómo estás tú?” tiene más información.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para las tardes solitarias",
+   "ref": "Salmo 68:6",
+   "text": "Dios le da una familia a quien está solo."
+  },
+  "outlinks": [
+   {
+    "title": "Grupos de apoyo en línea gratis, dirigidos por facilitadores capacitados",
+    "source": "Postpartum Support International",
+    "url": "https://postpartum.net/get-help/"
+   },
+   {
+    "title": "Peanut: una app para conocer a otras mamás cerca de ti (gratis)",
+    "source": "Peanut",
+    "url": "https://www.peanut-app.io/"
+   },
+   {
+    "title": "Encuentra un grupo de MomCo cerca de ti (basado en la fe, todas las mamás son bienvenidas)",
+    "source": "MomCo",
+    "url": "https://www.themom.co/"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Si la soledad viene junto con la sensación de que te perdiste a ti misma, la conexión entre las dos es real. Los enlaces de ayuda cerca de ti tienen los grupos locales, y la página “¿Cómo estás tú?” siempre está a un toque.",
+   "labels": [
+    "Encuentra grupos cerca de ti",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "soledad sola me siento sola amigas mamás amigas mamas grupos de mamas grupos de mamás conocer mamas conocer mamás aislamiento comunidad biblioteca hora de cuentos iglesia momco mops grupos en linea grupos en línea peanut app 211 mom friends lonely"
+ },
+ "identity": {
+  "kicker": "Para ti",
+  "title": "Tu identidad",
+  "seo_title": "Matrescencia: cuando no te sientes tú misma después del bebé",
+  "desc": "Amar a tu bebé y extrañar tu vida de antes al mismo tiempo. El nombre que tiene esto, y cómo se va aliviando.",
+  "card": "La parte de ti que se siente perdida, y la etapa que tiene nombre.",
+  "short": [
+   "Hay una palabra para esto: matrescencia, el cambio hacia la maternidad.",
+   "Puedes amar a tu bebé y extrañar tu vida de antes al mismo tiempo.",
+   "Sentirte en medio, por sí solo, no es depresión."
+  ],
+  "reassure": "Sigues esperando volver a sentirte tú misma, y en silencio has empezado a preguntarte si esa mujer se fue para siempre. Puedes amar a tu bebé y extrañar tu vida de antes al mismo tiempo, y las dos cosas están permitidas. Esto tiene nombre, y tiene forma. El paso a la maternidad es una etapa de desarrollo propia, tan real como la adolescencia, y como la adolescencia es incómoda y lenta y al final se acomoda.",
+  "know": [
+   {
+    "h": "Hay una palabra para esto: matrescencia",
+    "b": "La matrescencia es la transición a la maternidad, y funciona como la adolescencia. El cuerpo, las hormonas, las relaciones y la forma en que te ves a ti misma cambian a la vez. Ponerle nombre no lo arregla, pero puede aflojar la sensación de ser la única a la que le pasó."
+   },
+   {
+    "h": "Dos cosas ciertas a la vez",
+    "b": "Adorar a tu bebé y llorar la libertad que tenías pueden ir de la mano. Sentir las dos cosas es parte de ser una mamá amorosa. La Dra. Alexandra Sacks, quien hizo popular el término, lo describe como un empujar y un jalar, como un bote de remos que avanza y retrocede. El jalón hacia atrás es simplemente humano."
+   },
+   {
+    "h": "Esto no es lo mismo que la depresión",
+    "b": "Muchas mamás que se sienten sin rumbo no tienen depresión posparto. La matrescencia es una transición que suele aliviarse con hablar y con el tiempo. La depresión suele apagarlo todo y quedarse. Si el ánimo bajo no se mueve, la página “¿Cómo estás tú?” está ahí. Pero sentirte en medio, por sí solo, no es una enfermedad."
+   },
+   {
+    "h": "El “cerebro de mamá” es una función, no una falla",
+    "b": "Tu cerebro de verdad se reorganiza durante el embarazo y los primeros tiempos de la maternidad, y te vuelve más atenta a tu bebé. Los olvidos y la mente nublada son parte de ese cambio, y se acomodan."
+   },
+   {
+    "h": "No la estás perdiendo, le estás sumando",
+    "b": "La persona que eras sigue aquí, dentro de alguien más grande. Las partes de tu vida de antes que más te importan suelen volver, muchas veces de formas nuevas. Guardar un pequeño hilo que sea tuyo, una caminata, un libro, una amiga, es como te mantienes completa."
+   },
+   {
+    "h": "Cuidarte es parte de ser mamá",
+    "b": "Una mamá que tiene una hora, una amiga o una cosa que es suya, por lo general tiene más para dar, no menos. Si la culpa te hace difícil creerlo, no eres la única, y aun así es cierto."
+   }
+  ],
+  "knowSource": "Alexandra Sacks, MD, e investigaciones sobre la matrescencia",
+  "safety": "Sentirte sin rumbo, con sentimientos encontrados o como si no fueras tú misma es parte de esta etapa, y casi siempre se va aliviando cuando hablas de ello y pasa el tiempo. Pero si el ánimo bajo no se quita ni siquiera en un buen día, si nada te da gusto, si te estás alejando de todos, o si tienes cualquier pensamiento de hacerte daño a ti o al bebé, eso ya va más allá de la matrescencia y vale la pena llamar. Comunícate con tu doctor, o llama o envía un texto a la Línea Nacional de Asistencia a la Salud Mental Materna al 1-833-852-6262 (llamada o texto, a cualquier hora; atienden en español). La página “¿Cómo estás tú?” tiene más información.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para cuando no te encuentras a ti misma",
+   "ref": "Isaías 43:1",
+   "text": "Te llamé por tu nombre; ¡me perteneces!"
+  },
+  "outlinks": [
+   {
+    "title": "Los sentimientos encontrados de ser mamá nueva: amar a tu bebé y extrañar tu vida de antes",
+    "source": "Alexandra Sacks, MD, para TED",
+    "url": "https://ideas.ted.com/i-love-my-baby-but-sometimes-i-wish-i-had-my-own-life-back-the-ambivalence-of-new-motherhood/"
+   },
+   {
+    "title": "Matrescencia: el nombre de la transición a ser mamá",
+    "source": "The Conversation",
+    "url": "https://theconversation.com/its-hard-to-describe-what-it-feels-like-to-become-a-mum-but-it-has-a-name-matrescence-267108"
+   },
+   {
+    "title": "What No One Tells You: una guía sobre las emociones de ser mamá nueva (libro)",
+    "source": "Alexandra Sacks y Catherine Birndorf, Simon & Schuster (libro en inglés). Gratis para pedir prestado en la mayoría de las bibliotecas públicas",
+    "url": "https://www.simonandschuster.com/books/What-No-One-Tells-You/Alexandra-Sacks/9781501112560"
+   },
+   {
+    "title": "Su charla TED, el podcast Motherhood Sessions y sus ensayos en un solo lugar",
+    "source": "alexandrasacksmd.com",
+    "url": "https://www.alexandrasacksmd.com/"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "La identidad y la soledad van de la mano, así que encontrar a tu gente es un buen siguiente paso. Y si la sensación de no ser tú misma se ha vuelto algo más pesado, la página “¿Cómo estás tú?” está a un toque.",
+   "labels": [
+    "Encuentra a tu gente",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "identidad matrescencia no me siento yo misma me perdi me perdí extraño mi vida extrano mi vida maternidad ser mama ser mamá cerebro de mama cerebro de mamá culpa sentimientos encontrados cambio adolescencia autocuidado cuidarme matrescence mom brain identity"
+ },
+ "money-and-mental-load": {
+  "kicker": "Para ti",
+  "title": "El dinero y la carga mental",
+  "seo_title": "La carga mental y el dinero después del bebé: ayuda para la que podrías calificar",
+  "desc": "El trabajo invisible que cargan las mamás, cómo compartirlo, y beneficios como WIC, Medicaid y SNAP que muchas familias no aprovechan.",
+  "card": "El peso invisible, y ayuda para la que podrías calificar.",
+  "short": [
+   "La lista invisible que cargas es trabajo de verdad. Ponerle nombre es el primer paso para compartirla.",
+   "Muchas familias que trabajan califican para WIC, Medicaid o SNAP y nunca lo solicitan.",
+   "Llama al 2-1-1 para saber qué le conviene a tu hogar."
+  ],
+  "reassure": "Tú eres la que sabe cuándo se están acabando los pañales, cuándo es la próxima cita y cuánto queda en la cuenta después de pagar la renta. Llevas en la cabeza una lista que nunca se cierra del todo, y las cuentas, por debajo de todo, casi nunca salen como esperabas. Los dos son pesos reales, y los dos casi no se ven. Estar cansada de una forma que el sueño no arregla muchas veces tiene más que ver con esto de lo que la gente dice en voz alta.",
+  "know": [
+   {
+    "h": "La carga que llevas tiene nombre",
+    "b": "Ser la que lleva la cuenta de todo, las citas, lo que hace falta en casa, las decisiones pequeñas, es trabajo real aunque nadie lo vea. No eres desorganizada ni malagradecida. Estás haciendo un segundo trabajo de tiempo completo en segundo plano. Ponerle nombre es el primer paso para compartirla."
+   },
+   {
+    "h": "Podrías calificar para más de lo que crees",
+    "b": "WIC (programa de nutrición para mamás, bebés y niños), Medicaid, CHIP y SNAP no son solo para familias en crisis. Muchas familias que trabajan califican y nunca lo solicitan. En la mayoría de los estados puedes solicitar varios a la vez en línea, y una llamada al 211 te puede decir qué le conviene a tu hogar."
+   },
+   {
+    "h": "WIC está hecho justo para esta etapa",
+    "b": "WIC apoya a mamás embarazadas, que dan pecho o que acaban de dar a luz, y a niños menores de cinco años, con comida, fórmula, ayuda con la lactancia y referencias a otros servicios. Para calificar se toman en cuenta los ingresos, y si recibes Medicaid o SNAP es posible que ya califiques. Muchas oficinas pueden hacer la cita por teléfono."
+   },
+   {
+    "h": "Compartir la carga empieza por hacerla visible",
+    "b": "Si tienes pareja, la carga suele equilibrarse solo después de que las partes invisibles se dicen en voz alta y se escriben, en vez de solo sentirse. Fair Play, de Eve Rodsky, da una forma concreta de hacerlo sin que se vuelva un pleito. Si estás criando sola, ponerle nombre a la carga igual te ayuda a decidir qué te puedes permitir soltar."
+   },
+   {
+    "h": "La presión no es solo por el dinero",
+    "b": "La presión económica y la carga mental se alimentan una a la otra, y las dos aumentan el riesgo de depresión y ansiedad. Aligerar el peso práctico, aunque sea un poco, es parte de cuidar tu mente. Pedir ayuda aquí es estrategia, así de simple."
+   },
+   {
+    "h": "No tienes que descifrar el laberinto sola",
+    "b": "El sistema de beneficios de verdad es confuso. El 211 y la oficina de servicios humanos de tu condado existen para guiarte paso a paso. Puedes llegar con tus preguntas revueltas y a medio formar. Para eso están."
+   }
+  ],
+  "knowSource": "USDA, Medicaid.gov y 211",
+  "safety": "Si las preocupaciones de dinero te tienen saltándote comidas para que el bebé pueda comer, o si ahora mismo no tienes fórmula o comida, eso se puede resolver hoy: llama al 211 y pregunta por el banco de alimentos más cercano, y por WIC y comida de emergencia. Y si ese peso te ha llevado a sentirte sin esperanza, como si no sintieras nada, o como si las personas que amas estarían mejor sin ti, eso es la depresión hablando, no la verdad. Llama o envía un texto a la Línea Nacional de Asistencia a la Salud Mental Materna al 1-833-852-6262 (llamada o texto, a cualquier hora; atienden en español), o llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto). Mereces que te ayuden.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para el peso que cargas",
+   "ref": "Salmo 55:22",
+   "text": "Pon tu carga en manos del Señor, y él te sostendrá."
+  },
+  "outlinks": [
+   {
+    "title": "Encuentra beneficios del gobierno para los que podrías calificar",
+    "source": "USA.gov",
+    "url": "https://www.usa.gov/benefits"
+   },
+   {
+    "title": "Ayuda gratis para encontrar programas locales por código postal (marca 2-1-1)",
+    "source": "211",
+    "url": "https://www.211.org/"
+   },
+   {
+    "title": "Cómo solicitar WIC",
+    "source": "USDA",
+    "url": "https://www.fna.usda.gov/wic/eligibility"
+   },
+   {
+    "title": "Fair Play: cómo hacer visible y compartida la carga mental invisible",
+    "source": "Eve Rodsky (libro en inglés). Gratis para pedir prestado en la mayoría de las bibliotecas públicas",
+    "url": "https://www.goodreads.com/book/show/52530690"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Los enlaces de ayuda cerca de ti reúnen en un solo lugar la comida, los beneficios y la ayuda de emergencia. Y si la carga está poniendo tensión en tu relación de pareja, eso merece su propio cuidado, y la página “¿Cómo estás tú?” está aquí cuando la necesites.",
+   "labels": [
+    "Encuentra ayuda local",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "dinero carga mental beneficios ayuda economica ayuda económica wic medicaid snap chip estampillas cupones de comida banco de alimentos formula fórmula 211 calificar solicitar renta cansancio pareja trabajo invisible mental load food stamps"
+ },
+ "your-body-long-term": {
+  "kicker": "Para ti",
+  "title": "Tu cuerpo, a largo plazo",
+  "seo_title": "Tu cuerpo meses después del parto: piso pélvico, diástasis, caída del cabello",
+  "desc": "Pérdidas de orina, dolor en las relaciones sexuales, separación del abdomen, caída del cabello y cansancio meses después del parto. Qué es común y qué tiene tratamiento.",
+  "card": "Ya pasaron meses y todavía no lo sientes tuyo. Qué tiene tratamiento.",
+  "short": [
+   "Que te den de alta a las seis semanas no es lo mismo que estar sanada.",
+   "Las pérdidas de orina, la presión y el dolor en las relaciones sexuales son comunes y tienen tratamiento. La terapia del piso pélvico ayuda.",
+   "El cansancio que no se quita por más que descanses amerita un análisis de sangre."
+  ],
+  "reassure": "Después de meses, tal vez te veas en el espejo y no reconozcas del todo el cuerpo que ves. Más suave, con cicatrices, con pérdidas de orina cuando estornudas, o simplemente no tuyo como antes. En el chequeo de las seis semanas te dijeron que te daban de alta, y de alguna forma eso se oyó como que ya habías sanado, que no es lo mismo. El cuerpo tarda mucho más de seis semanas, y mucho de lo que se siente raro es común y tiene tratamiento. Tienes derecho a querer sentirte a gusto en tu propia piel otra vez.",
+  "know": [
+   {
+    "h": "Dada de alta no es lo mismo que sanada",
+    "b": "La cita de las seis semanas es solo una foto de un momento. Los tejidos, los músculos del abdomen (core) y el piso pélvico siguen recuperándose por muchos meses, a veces un año o más. Si algo todavía duele o se siente mal mucho después de las seis semanas, vale la pena decirlo, no aguantarte."
+   },
+   {
+    "h": "Las pérdidas de orina y el dolor en el sexo son comunes, no tu nueva normalidad",
+    "b": "Las pérdidas de orina, una sensación de peso o presión, y el dolor durante las relaciones sexuales son comunes después del parto, y también tienen tratamiento. La fisioterapia del piso pélvico ayuda, muchas veces bastante, incluso meses o años después. Puedes preguntarle directamente a tu proveedor de salud. Los enlaces de abajo te ayudan a encontrar un fisioterapeuta cerca de ti."
+   },
+   {
+    "h": "Si tu panza todavía se abomba o se ve como de embarazo",
+    "b": "Los músculos del abdomen se separan en casi todos los embarazos, y en muchas mujeres se vuelven a juntar con los meses. Si ves un bordo (una línea abultada) o una parte abombada cuando te sientas desde acostada, eso es diástasis de rectos. Es común y no es peligrosa, y la fisioterapia del piso pélvico puede ayudar a que se cierre. Mientras tanto, ve con calma con los abdominales fuertes y los giros."
+   },
+   {
+    "h": "El cabello, la resequedad, el deseo que no llega",
+    "b": "Entre los tres y los cinco meses, a muchas mamás se les cae el cabello a puños. El estrógeno baja, sobre todo mientras das pecho, y eso puede traer resequedad vaginal y un deseo sexual que se apaga. Esto es hormonal, casi siempre es temporal, y se pasa."
+   },
+   {
+    "h": "Cuando el agotamiento es algo médico, más allá de la vida con un recién nacido",
+    "b": "Un cansancio hasta los huesos, caída del cabello, tener frío, ánimo bajo o el corazón acelerado pueden ser señal de un problema de tiroides o de anemia. Las dos cosas son comunes después del parto y las dos son fáciles de revisar con un análisis. Si descansar no te quita el cansancio, pide análisis de sangre. Mereces más que oír que es solo cosa de ser mamá."
+   },
+   {
+    "h": "Hacer las paces con un cuerpo que cambió",
+    "b": "La meta es sentirte fuerte y a gusto en el cuerpo que tienes ahora. Trata de ser tan amable con él como lo serías con una amiga que acaba de pasar por lo mismo que tú. Ir despacio cuenta. Hacerte presente cuenta."
+   }
+  ],
+  "knowSource": "ACOG y APTA Pelvic Health",
+  "safety": "Algunos síntomas necesitan una llamada, no esperar: un sangrado que empapa una toalla sanitaria en una hora, fiebre, una parte caliente o dolorosa en el seno o en la pierna, una cicatriz de cesárea o de desgarro que se abre o supura, o la sensación de que algo se te está cayendo o saliendo, que puede ser señal de un prolapso. Y si el dolor o las pérdidas de orina no te dejan hacer tu vida diaria, eso solo ya es razón suficiente para que te revisen. Llama a tu doctor por estas cosas. En una emergencia, llama al 911.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para el cuerpo en el espejo",
+   "ref": "Salmo 139:14",
+   "text": "Te doy gracias, porque me hiciste de un modo que asombra y maravilla."
+  },
+  "outlinks": [
+   {
+    "title": "Ejercicio después del embarazo: cuándo es seguro y cómo empezar",
+    "source": "ACOG",
+    "url": "https://www.acog.org/womens-health/faqs/exercise-after-pregnancy"
+   },
+   {
+    "title": "Encuentra un fisioterapeuta del piso pélvico cerca de ti",
+    "source": "APTA Pelvic Health PT Locator",
+    "url": "https://www.aptapelvichealth.org/ptlocator"
+   },
+   {
+    "title": "Diástasis de rectos: qué es y cómo la terapia ayuda a que se cierre",
+    "source": "University of Utah Health",
+    "url": "https://healthcare.utah.edu/womens-health/postpartum/pelvic-floor-disorders/diastasis-recti"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Cómo te sientes con tu cuerpo y cómo te sientes contigo misma van muy enredados, así que la página de identidad es un buen siguiente paso. Y si todavía estás en las primeras semanas, la página de recuperación explica qué esperar primero.",
+   "labels": [
+    "Tu identidad",
+    "Tu cuerpo después del parto"
+   ]
+  },
+  "kw": "cuerpo despues del parto cuerpo después del parto piso pelvico piso pélvico perdidas de orina pérdidas de orina incontinencia diastasis diástasis de rectos panza abdomen caida del cabello caída del cabello cansancio tiroides anemia dolor en el sexo prolapso fisioterapia pelvic floor diastasis recti"
+ }
+}

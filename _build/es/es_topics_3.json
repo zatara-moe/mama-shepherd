@@ -1,0 +1,736 @@
+{
+ "is-it-me-too": {
+  "kicker": "Para ti · Mamás neurodivergentes",
+  "title": "¿Y si a ti también te pasa?",
+  "seo_title": "Diagnosticaron a mi hijo y ahora creo que yo también soy autista o tengo TDAH",
+  "desc": "Muchas mamás reconocen su propio autismo, TDAH o dislexia mientras aprenden sobre su hijo o hija. Qué significa, por qué a muchas mujeres no las detectan y qué hacer después.",
+  "card": "Estabas leyendo sobre tu hijo o hija, y la lista te describía a ti.",
+  "short": [
+   "El autismo, el TDAH y la dislexia vienen de familia. Es común verte reflejada en las características de tu hijo o hija.",
+   "A muchas mujeres no las detectan, sobre todo a las que aprendieron a enmascarar.",
+   "Puedes usar lo que te ayuda desde hoy, con o sin una evaluación formal."
+  ],
+  "reassure": "Estabas leyendo sobre tu hijo o hija, y la lista empezó a describirte a ti. El ruido que duele. Las fechas de entrega que se te pasaban durante toda la escuela. La sensación de esforzarte un poco más que los demás solo para parecer que estás bien. Muchas mamás se reconocen así por primera vez mientras aprenden sobre su hijo o hija. Puede traer alivio, tristeza y muchas preguntas, todo al mismo tiempo. Todo eso es normal.",
+  "know": [
+   {
+    "h": "Viene de familia",
+    "b": "El autismo, el TDAH y la dislexia son muy hereditarios. Cuando identifican a un niño o niña, es común que uno de los padres, muchas veces la mamá, note las mismas características en sí misma."
+   },
+   {
+    "h": "A muchas mujeres no las detectan",
+    "b": "Por mucho tiempo, a las niñas y las mujeres no se les ha identificado lo suficiente. En parte es porque muchas aprenden desde chicas a enmascarar, a copiar a los demás y a esforzarse el doble para esconder lo que les cuesta. Que no te detectaran de niña no significa que esas características no estuvieran ahí."
+   },
+   {
+    "h": "No necesitas un diagnóstico para usar lo que ayuda",
+    "b": "Las herramientas sensoriales, los planes por escrito, los guiones y un descanso que va con tu forma de funcionar ayudan, te evalúen o no algún día. Algunas mujeres quieren una evaluación formal. Otras sienten que reconocerse es suficiente. Las dos cosas son válidas."
+   },
+   {
+    "h": "Si quieres una evaluación",
+    "b": "Pídele a tu médico de cabecera que te refiera a un psicólogo o psiquiatra que evalúe a adultos, y pregunta qué experiencia tiene con mujeres. Las evaluaciones para adultos pueden costar mucho y tener listas de espera largas, así que pregunta primero por el costo y el seguro."
+   },
+   {
+    "h": "Mirar hacia atrás puede remover cosas",
+    "b": "Muchas mujeres vuelven a leer toda su vida después de reconocerse: luchas viejas, etiquetas viejas, relaciones viejas. Ve despacio. Un consejero o consejera que entienda la neurodivergencia puede ayudarte a ordenarlo."
+   }
+  ],
+  "knowSource": "National Institute of Mental Health y guías sobre la evaluación de adultos",
+  "safety": "Reconocerte puede abrir heridas viejas. Si te trae un ánimo bajo que no se quita, o pensamientos de no querer estar aquí, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto) a cualquier hora, o llama a tu médico.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para verte con claridad",
+   "ref": "Salmo 139:1",
+   "text": "Señor, tú me has examinado y me conoces."
+  },
+  "outlinks": [
+   {
+    "title": "El TDAH en adultos: señales, diagnóstico y tratamiento",
+    "source": "National Institute of Mental Health",
+    "url": "https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd"
+   },
+   {
+    "title": "El trastorno del espectro autista, también en adultos",
+    "source": "National Institute of Mental Health",
+    "url": "https://www.nimh.nih.gov/health/topics/autism-spectrum-disorders-asd"
+   },
+   {
+    "title": "Información y apoyo para adultos con TDAH",
+    "source": "CHADD",
+    "url": "https://chadd.org/"
+   }
+  ],
+  "bridges": [
+   "Creo que yo podría ser autista",
+   "¿Yo también tengo TDAH?",
+   "Ahora veo mi vida de otra manera"
+  ],
+  "next": {
+   "note": "Si te reconoces, la página sobre ser mamá con un cerebro diferente tiene ayuda práctica para ahora mismo.",
+   "labels": [
+    "Cuando tu propio cerebro funciona diferente",
+    "Después del diagnóstico de tu hijo o hija"
+   ]
+  },
+  "kw": "soy autista tengo tdah yo tambien también diagnostico tardío tardio mamá mama me reconozco mi hijo diagnosticado mujeres sin diagnostico enmascarar enmascaramiento adhd autism masking dislexia"
+ },
+ "after-the-diagnosis": {
+  "kicker": "Cuando tu hijo o hija funciona diferente",
+  "title": "Después del diagnóstico: esta parte es para ti",
+  "seo_title": "Después del diagnóstico de autismo o TDAH de tu hijo o hija: ayuda para mamás",
+  "desc": "A tu hijo o hija le acaban de diagnosticar autismo, TDAH, dislexia o un retraso. Tristeza y alivio, qué hacer primero, cómo decírselo a la familia y ayuda gratis en todos los estados.",
+  "card": "Tristeza, alivio y un amor feroz, todo en la misma semana. Qué hacer primero.",
+  "short": [
+   "Tu hijo o hija es el mismo niño o niña que era ayer. Ahora tienes una palabra, y las palabras abren puertas.",
+   "No tienes que decidir todo este mes. Empieza con uno o dos apoyos.",
+   "Ayuda gratis: intervención temprana antes de los 3 años, tu escuela pública desde los 3 años y grupos de padres a padres."
+  ],
+  "reassure": "Tal vez lloraste en el carro después de la cita. Tal vez sentiste alivio porque por fin alguien vio lo que tú llevas años viendo. Tal vez las dos cosas, en la misma hora. Un diagnóstico de autismo, TDAH, dislexia u otra diferencia puede traer tristeza, alivio, miedo y un amor feroz, todo a la vez. Tu hijo o hija es el mismo niño o niña que era ayer. Lo que cambió es que ahora tienes una palabra, y las palabras abren puertas.",
+  "know": [
+   {
+    "h": "La tristeza y el amor pueden ir juntos",
+    "b": "Muchos padres sienten duelo por el futuro que se imaginaban, y luego se sienten culpables por sentirlo. Ese duelo es por las expectativas, no por el valor de tu hijo o hija. Por lo general se suaviza a medida que conoces el futuro que de verdad viene."
+   },
+   {
+    "h": "No tienes que decidir todo este mes",
+    "b": "Vas a recibir muchas recomendaciones y opiniones. Empieza con uno o dos apoyos que vayan con tu hijo o hija y con tu familia, y agrega más después. Tomarte unas semanas para aprender no es perder el tiempo."
+   },
+   {
+    "h": "Pregunta para qué es cada apoyo",
+    "b": "Para cualquier terapia, pregunta cuál es la meta, cómo se mide el progreso y cómo se respeta la comodidad de tu hijo o hija. Los buenos proveedores reciben bien estas preguntas."
+   },
+   {
+    "h": "Decírselo a la familia es tu decisión",
+    "b": "Cuéntalo cuando estés lista, a las personas que tú elijas. Un guion corto ayuda: “Supimos que nuestro hijo (o hija) es autista. Esto nos ayuda a entender cómo vive el mundo. Esto es lo que le ayuda.” No le debes un debate a nadie."
+   },
+   {
+    "h": "La ayuda gratis es ley",
+    "b": "Los niños menores de 3 años pueden recibir una evaluación y servicios gratis por medio del programa de intervención temprana de tu estado. Desde los 3 años, el distrito escolar público debe evaluar sin costo a los niños que puedan necesitar educación especial. Haz tus pedidos por escrito."
+   },
+   {
+    "h": "Busca a alguien que vaya unos años adelante",
+    "b": "Los programas de padres a padres te conectan con una mamá o un papá cuyo hijo tiene un diagnóstico parecido. Muchas familias dicen que fue la primera vez que se sintieron comprendidas."
+   }
+  ],
+  "knowSource": "AAP, CDC y la Ley de Educación para Personas con Discapacidades (IDEA)",
+  "safety": "El agotamiento de quien cuida es real. Si no estás durmiendo, te sientes sin esperanza o el peso te parece imposible, llama a tu médico, o llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto) a cualquier hora. No tienes que estar en crisis para llamar.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para las primeras semanas difíciles",
+   "ref": "Isaías 41:10",
+   "text": "No tengas miedo, porque yo estoy contigo; no te angusties, porque yo soy tu Dios. Yo te daré fuerzas; de verdad te voy a ayudar."
+  },
+  "outlinks": [
+   {
+    "title": "Conéctate con una mamá o un papá que ha pasado por algo parecido",
+    "source": "Parent to Parent USA",
+    "url": "https://www.p2pusa.org/"
+   },
+   {
+    "title": "Encuentra el Centro gratuito de Capacitación e Información para Padres de tu estado",
+    "source": "Center for Parent Information and Resources",
+    "url": "https://www.parentcenterhub.org/find-your-center/"
+   },
+   {
+    "title": "¿Te preocupa el desarrollo? Próximos pasos",
+    "source": "CDC Learn the Signs. Act Early.",
+    "url": "https://www.cdc.gov/act-early/families/concerned.html"
+   }
+  ],
+  "bridges": [
+   "Acabamos de recibir un diagnóstico",
+   "Antes de decir que sí a una terapia"
+  ],
+  "next": {
+   "note": "La escuela suele ser la siguiente pieza grande, y tu propia energía es lo que sostiene todo lo demás.",
+   "labels": [
+    "La escuela, el IEP y el plan 504",
+    "Cuando lo estás cargando todo"
+   ]
+  },
+  "kw": "diagnostico diagnóstico diagnosticado autismo autista tdah dislexia retraso tristeza duelo me acabo de enterar y ahora que qué hacer decirle a la familia terapia aba autism adhd"
+ },
+ "school": {
+  "kicker": "Cuando tu hijo o hija funciona diferente",
+  "title": "La escuela, el IEP y el plan 504",
+  "seo_title": "IEP o plan 504: una guía en palabras sencillas para padres",
+  "desc": "Cómo pedir una evaluación en la escuela, la diferencia entre un IEP y un plan 504, tus derechos como mamá o papá y ayuda gratis en todos los estados.",
+  "card": "Cómo pedir una evaluación, IEP o 504, y ayuda gratis en todos los estados.",
+  "short": [
+   "Pide la evaluación escolar por escrito. La escuela tiene que responder, sin costo para ti.",
+   "IEP = enseñanza diseñada especialmente. 504 = adaptaciones como más tiempo o descansos.",
+   "Cada estado tiene un Centro gratuito de Capacitación e Información para Padres que te puede ayudar."
+  ],
+  "reassure": "Si las mañanas de escuela terminan en lágrimas, o siguen llegando notas de la maestra, tal vez empiezas a sentir que eres la defensora de tiempo completo de tu hijo o hija. Lo eres. Nadie te da el manual, y solo el vocabulario puede hacerte sentir atrasada. Aquí te explicamos cómo funciona, en palabras sencillas, y dónde encontrar ayuda gratis de personas que hacen esto todos los días.",
+  "know": [
+   {
+    "h": "Pide la evaluación por escrito",
+    "b": "Según la ley federal (IDEA), las escuelas públicas deben encontrar y evaluar sin costo a los niños que puedan tener una discapacidad y necesitar educación especial. Manda una carta o un correo electrónico con fecha al director o directora y a la oficina de educación especial pidiendo una evaluación completa, y guarda una copia. Un pedido por escrito deja constancia. Cuando firmas el consentimiento, la escuela tiene que terminar la evaluación dentro de 60 días, o dentro del plazo que fije tu estado."
+   },
+   {
+    "h": "IEP o 504: la diferencia",
+    "b": "Un IEP (Programa de Educación Individualizado) es para niños que necesitan enseñanza diseñada especialmente, como apoyo intensivo en lectura o terapia del habla. Un plan 504 da adaptaciones, como más tiempo, un lugar tranquilo para los exámenes o descansos para moverse, para niños que pueden aprender en el salón regular con apoyo."
+   },
+   {
+    "h": "Eres un miembro igual del equipo",
+    "b": "Por ley, los padres forman parte del equipo del IEP. Puedes llevar a alguien contigo, pedir el borrador antes de la reunión, llevártelo a casa antes de firmar y pedir una reunión en cualquier momento."
+   },
+   {
+    "h": "Guarda todo por escrito",
+    "b": "Ten una sola carpeta con las boletas de calificaciones, las evaluaciones, los correos y las notas de las reuniones. Después de una llamada, manda un correo corto: “Para confirmar lo que hablamos hoy con usted...” Tener todo por escrito convierte la frustración en avances."
+   },
+   {
+    "h": "Cada estado tiene ayuda gratis para padres",
+    "b": "Los Centros de Capacitación e Información para Padres, pagados por el U.S. Department of Education (Departamento de Educación de EE. UU.), ayudan gratis a las familias a entender las evaluaciones, los IEP y sus derechos. Algunos pueden ir contigo a las reuniones."
+   },
+   {
+    "h": "La conducta da información",
+    "b": "Las crisis (desbordes), las negativas o los bloqueos que se repiten en la escuela por lo general quieren decir que algo es demasiado difícil, demasiado ruidoso o poco claro. Pídele al equipo que mire lo que pasa justo antes, no nada más la conducta."
+   }
+  ],
+  "knowSource": "IDEA y la Sección 504, U.S. Department of Education",
+  "safety": "Si tu hijo o hija habla de querer morir o de hacerse daño, sufre acoso (bullying) que le da miedo, o lleva semanas negándose a ir a la escuela con mucha angustia, llama a su médico ahora. En una crisis, a cualquier edad, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto) o llama al 911.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para las reuniones que vienen",
+   "ref": "Proverbios 31:8",
+   "text": "Habla por los que no tienen voz."
+  },
+  "outlinks": [
+   {
+    "title": "Encuentra el Centro gratuito de Capacitación e Información para Padres de tu estado",
+    "source": "Center for Parent Information and Resources",
+    "url": "https://www.parentcenterhub.org/find-your-center/"
+   },
+   {
+    "title": "La Ley de Educación para Personas con Discapacidades (IDEA)",
+    "source": "U.S. Department of Education",
+    "url": "https://sites.ed.gov/idea/"
+   },
+   {
+    "title": "Guías sencillas sobre diferencias de aprendizaje y de pensamiento, el IEP y el plan 504",
+    "source": "Understood.org",
+    "url": "https://www.understood.org/"
+   },
+   {
+    "title": "La ley de educación especial y cómo defender a tu hijo, explicadas",
+    "source": "Wrightslaw",
+    "url": "https://www.wrightslaw.com/"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Si la atención o la lectura están en el centro de las dificultades en la escuela, cada tema tiene su propia página.",
+   "labels": [
+    "Cuando podría ser TDAH",
+    "Cuando leer es difícil: la dislexia"
+   ]
+  },
+  "kw": "escuela iep 504 plan 504 evaluacion evaluación educacion especial educación especial maestra reunion reunión adaptaciones idea derechos defensora kinder kínder school"
+ },
+ "adhd": {
+  "kicker": "Cuando tu hijo o hija funciona diferente",
+  "title": "Cuando podría ser TDAH",
+  "seo_title": "¿Mi hijo tiene TDAH? Una guía tranquila para mamás",
+  "desc": "Señales de TDAH en niños, cómo funciona el diagnóstico desde los 4 años, qué recomienda primero la AAP y por qué no es culpa de cómo crías.",
+  "card": "Señales, diagnóstico desde los 4 años y por qué no es culpa de cómo crías.",
+  "short": [
+   "El TDAH es una diferencia del cerebro, muy ligada a la genética. No es por criar mal.",
+   "El pediatra puede evaluar desde los 4 años, con información tuya y de los maestros.",
+   "Para niños de 4 a 5 años, la AAP recomienda primero que los padres reciban capacitación en manejo de la conducta."
+  ],
+  "reassure": "Las mañanas que se desmoronan. La carpeta olvidada, otra vez. La maestra que dice “es muy inteligente, si tan solo se concentrara”. Y los otros papás, cuyos hijos parecen quedarse quietos sin esfuerzo. Si te has estado preguntando si es TDAH, tal vez también cargas una preocupación callada: que sea por cómo crías. No lo es. El TDAH es una diferencia en cómo el cerebro maneja la atención, la actividad y los impulsos, y es una de las condiciones de la niñez que más se han estudiado.",
+  "know": [
+   {
+    "h": "No es por criar mal ni por falta de esfuerzo",
+    "b": "El TDAH está muy ligado a la genética y al desarrollo del cerebro. Los niños con TDAH por lo general quieren hacerlo bien y también se sienten frustrados."
+   },
+   {
+    "h": "No siempre se ve como hiperactividad",
+    "b": "Algunos niños son sobre todo hiperactivos e impulsivos. Otros, más a menudo las niñas, son sobre todo distraídos: soñadores, desorganizados, con dificultades calladas. Ese segundo tipo es fácil de pasar por alto."
+   },
+   {
+    "h": "El diagnóstico suele empezar a los 4 años",
+    "b": "Tu pediatra puede evaluar si hay TDAH desde los 4 años, con información tuya y de los maestros o cuidadores, y revisando otras causas, como problemas de sueño, de audición o de aprendizaje."
+   },
+   {
+    "h": "Lo que la AAP recomienda primero",
+    "b": "Para niños en edad preescolar (de 4 y 5 años), el primer paso es la terapia de conducta que se les enseña a los padres. Para niños en edad escolar, se recomienda apoyo de conducta y medicamento juntos, con apoyos en la escuela. La capacitación para padres es un acompañamiento para ti, no un juicio sobre ti."
+   },
+   {
+    "h": "Un poco de estructura da mucho alivio",
+    "b": "Las rutinas con dibujos, las instrucciones de un solo paso, los descansos para moverse y los elogios por el esfuerzo suelen ayudar. Conectar antes de corregir funciona mejor que acumular castigos."
+   },
+   {
+    "h": "Sé amable contigo también",
+    "b": "El TDAH muchas veces viene de familia. Si las descripciones se parecen a ti, eso es común, y es bueno investigarlo por tu propio bien."
+   }
+  ],
+  "knowSource": "American Academy of Pediatrics (AAP) y CDC",
+  "safety": "Llama al médico de tu hijo o hija si se está haciendo daño o le hace daño a otros, si tiene cambios grandes en el sueño o en el ánimo, o si la ansiedad o el rechazo a ir a la escuela están empeorando. Si tu hijo o hija habla de querer morir, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto) o llama al 911.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para el niño o la niña que no se puede quedar quieto",
+   "ref": "Romanos 15:7",
+   "text": "Así que acéptense unos a otros, como Cristo los aceptó a ustedes."
+  },
+  "outlinks": [
+   {
+    "title": "TDAH: síntomas, diagnóstico y tratamiento",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/adhd/"
+   },
+   {
+    "title": "Información sobre el TDAH para padres",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/adhd/Pages/default.aspx"
+   },
+   {
+    "title": "Apoyo, información y programas de capacitación para padres",
+    "source": "CHADD",
+    "url": "https://chadd.org/"
+   }
+  ],
+  "bridges": [
+   "¿Yo también tengo TDAH?"
+  ],
+  "next": {
+   "note": "Los apoyos en la escuela importan mucho con el TDAH. Y si esto te está desgastando, eso también merece cuidado.",
+   "labels": [
+    "La escuela, el IEP y el plan 504",
+    "Cuando lo estás cargando todo"
+   ]
+  },
+  "kw": "tdah tda adhd add atencion atención hiperactivo impulsivo concentrarse no se queda quieto distraido distraído olvidadizo conducta medicamento preescolar"
+ },
+ "dyslexia": {
+  "kicker": "Cuando tu hijo o hija funciona diferente",
+  "title": "Cuando leer es difícil: la dislexia",
+  "seo_title": "Señales de dislexia en niños y lo que los padres pueden hacer",
+  "desc": "Las primeras señales de dislexia, cómo pedirle a la escuela una evaluación, la enseñanza que funciona y audiolibros gratis, explicado para padres.",
+  "card": "Primeras señales, la enseñanza que funciona y cómo pedírselo a la escuela.",
+  "short": [
+   "La dislexia es una diferencia en cómo el cerebro maneja los sonidos de las palabras. No tiene que ver con la inteligencia.",
+   "Pide a la escuela una evaluación por escrito.",
+   "La enseñanza fonética estructurada, paso a paso, es lo que respaldan los estudios."
+  ],
+  "reassure": "Inteligente, curioso, lleno de historias, y atorado en la página. Tal vez tu hijo o hija adivina las palabras, evita leer en voz alta o se derrumba con una tarea que debería tomar diez minutos. Tal vez tú eras igual de niña. La dislexia es una diferencia común en cómo el cerebro procesa los sonidos de las palabras. No tiene nada que ver con la inteligencia, y con la enseñanza correcta, los niños con dislexia aprenden a leer.",
+  "know": [
+   {
+    "h": "Es común y viene de familia",
+    "b": "La dislexia es la más común de las discapacidades de aprendizaje relacionadas con el lenguaje. Que la mamá, el papá o un hermano o hermana haya tenido problemas para leer es una de las señales más fuertes para tomar en serio las dificultades de un niño."
+   },
+   {
+    "h": "Primeras señales para notar",
+    "b": "Dificultad para aprender los nombres y los sonidos de las letras, dificultad para rimar, lectura lenta y con mucho esfuerzo, escribir la misma palabra de distintas maneras y evitar leer en voz alta."
+   },
+   {
+    "h": "Pide la evaluación por escrito",
+    "b": "Las escuelas públicas evalúan sin costo si hay una discapacidad específica del aprendizaje. Haz tu pedido por escrito. Puedes pedirle a la escuela que use la palabra dislexia, y ahora muchos estados hacen pruebas de detección de dislexia a los lectores pequeños."
+   },
+   {
+    "h": "Lo que funciona: la alfabetización estructurada",
+    "b": "La enseñanza directa, paso a paso, de los sonidos y las letras, que muchas veces se llama alfabetización estructurada (structured literacy), es lo que respaldan los estudios. Pregunta qué programa de lectura va a recibir tu hijo o hija y cuántos minutos por semana."
+   },
+   {
+    "h": "Aprender escuchando cuenta",
+    "b": "Los audiolibros y los programas que leen el texto en voz alta no son trampa. Permiten que tu hijo o hija siga aprendiendo mientras la lectura se pone al día. Bookshare ofrece libros accesibles gratis a los estudiantes de EE. UU. que califican."
+   },
+   {
+    "h": "Cuida cómo se ve a sí mismo",
+    "b": "Muchos niños con dislexia deciden que son “tontos” mucho antes de que alguien le ponga nombre a la diferencia. Ponle nombre tú, señálale sus fortalezas y sigan leyendo juntos en voz alta solo por gusto."
+   }
+  ],
+  "knowSource": "International Dyslexia Association",
+  "safety": "Si las dificultades para leer se han convertido en rechazo a ir a la escuela, dolores de estómago cada mañana, o si tu hijo o hija dice que es tonto o tonta o que quisiera no estar aquí, habla pronto con su médico. En una crisis, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto).",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para el niño o la niña a quien le cuestan las palabras",
+   "ref": "Éxodo 4:12",
+   "text": "Yo te ayudaré cuando hables, y te enseñaré lo que tienes que decir."
+  },
+  "outlinks": [
+   {
+    "title": "Lo básico sobre la dislexia para padres",
+    "source": "International Dyslexia Association",
+    "url": "https://dyslexiaida.org/dyslexia-basics/"
+   },
+   {
+    "title": "Libros electrónicos y audiolibros accesibles gratis para estudiantes que califican",
+    "source": "Bookshare",
+    "url": "https://www.bookshare.org/"
+   },
+   {
+    "title": "Guías sencillas sobre la dislexia y la lectura en la escuela",
+    "source": "Understood.org",
+    "url": "https://www.understood.org/"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "La página sobre la escuela explica paso a paso las evaluaciones, el IEP y el plan 504.",
+   "labels": [
+    "La escuela, el IEP y el plan 504",
+    "¿Y si a ti también te pasa?"
+   ]
+  },
+  "kw": "dislexia leer lectura le cuesta leer letras al reves revés ortografia ortografía fonetica fonética discapacidad de aprendizaje no puede leer tarea dyslexia reading"
+ },
+ "holding-everything": {
+  "kicker": "Cuando tu hijo o hija funciona diferente",
+  "title": "Cuando lo estás cargando todo",
+  "seo_title": "Agotamiento de quien cuida: para mamás de niños con necesidades especiales",
+  "desc": "Para mamás de niños con autismo, TDAH o discapacidades: señales del agotamiento de quien cuida, cuidado de relevo, los hermanos y cómo conseguir ayuda de verdad.",
+  "card": "Terapias, llamadas de la escuela, el seguro, los hermanos. Cuando ya no te queda nada.",
+  "short": [
+   "El agotamiento de quien cuida es común y real. No es señal de que lo estás haciendo mal.",
+   "El cuidado de relevo (respite) existe, y muchos estados ayudan a pagarlo.",
+   "Entrega tareas completas, no solo “ayuda”."
+  ],
+  "reassure": "El horario de terapias, las llamadas de la escuela, las apelaciones al seguro, la crisis en el supermercado y el hermano o la hermana que también te necesita. Las mamás de niños con necesidades especiales muchas veces cargan un peso que nadie más ve, durante años y no semanas. Si ya no te queda nada, no es porque lo estés haciendo mal. Es porque esto de verdad es mucho.",
+  "know": [
+   {
+    "h": "Conoce las señales del agotamiento",
+    "b": "Un cansancio que no se quita durmiendo, enfermarte más seguido, tener poca paciencia, alejarte de tus amistades, o sentirte como anestesiada (sin sentir nada) o sin esperanza. Es común en los padres de niños con discapacidades, y merece cuidado."
+   },
+   {
+    "h": "El cuidado de relevo existe",
+    "b": "El cuidado de relevo (respite) es un cuidado por poco tiempo para que tú puedas descansar. Puede venir de cuidadores capacitados, de la familia o de programas. Muchos estados ayudan a pagar el relevo para familias de niños con discapacidades, a veces por medio de exenciones (waivers) de Medicaid. Pregúntale a tu coordinadora de servicios o llama al 211."
+   },
+   {
+    "h": "Entrega tareas completas",
+    "b": "En vez de decir “avísame si puedes ayudar”, dale a alguien una tarea completa: las llamadas al seguro, las vueltas a la farmacia, recoger a los niños los martes. Muchas veces la gente quiere ayudar y necesita que se lo pidas de forma concreta."
+   },
+   {
+    "h": "Los hermanos también necesitan un poquito de ti",
+    "b": "Los hermanos y hermanas pueden sentirse preocupados, olvidados o responsables. Un rato corto a solas con cada uno y explicaciones honestas, según su edad, ayudan mucho. Los Sibshops son grupos hechos solo para ellos."
+   },
+   {
+    "h": "Busca personas que vayan unos pasos adelante",
+    "b": "Los programas de padres a padres te conectan con una mamá o un papá que ya ha estado donde tú estás. Muchos dicen que fue la primera vez que se sintieron comprendidos."
+   },
+   {
+    "h": "Tu salud es parte del cuidado de tu hijo o hija",
+    "b": "No faltes a tus propias citas médicas y cuéntale a tu médico el estrés que cargas. La consejería para ti no es un lujo."
+   }
+  ],
+  "knowSource": "ARCH National Respite Network y organizaciones de apoyo a familias",
+  "safety": "Si te sientes sin esperanza, no puedes levantarte de la cama o tienes pensamientos de hacerte daño a ti o a alguien en tu casa, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto) ahora. Si alguna vez sientes que estás a punto de perder el control con tu hijo o hija, asegúrate de que esté a salvo, pon un poco de distancia entre ustedes y llama a alguien.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para el camino largo",
+   "ref": "Isaías 40:29",
+   "text": "Él le da fuerza al que está cansado y aumenta el vigor del que está débil."
+  },
+  "outlinks": [
+   {
+    "title": "Encuentra cuidado de relevo cerca de ti",
+    "source": "ARCH National Respite Network",
+    "url": "https://archrespite.org/"
+   },
+   {
+    "title": "Sibshops y apoyo para hermanos y hermanas",
+    "source": "Sibling Support Project",
+    "url": "https://siblingsupport.org/"
+   },
+   {
+    "title": "Conéctate con una mamá o un papá que te entienda",
+    "source": "Parent to Parent USA",
+    "url": "https://www.p2pusa.org/"
+   }
+  ],
+  "bridges": [
+   "Estamos en un momento difícil",
+   "Oraciones de dos minutos para lo que cargas"
+  ],
+  "next": {
+   "note": "Si la fe ha sido parte de cómo cargas todo esto, hay una página sobre la iglesia y la fe en familia cuando tu hijo o hija necesita que las cosas funcionen de otra manera.",
+   "labels": [
+    "La iglesia cuando tu hijo o hija no se puede quedar quieto",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "agotamiento agotada cansada exhausta cuidadora relevo respite necesidades especiales discapacidad hermanos sin descanso abrumada autismo mamá mama burnout"
+ },
+ "church-and-your-child": {
+  "kicker": "Fe · Cuando tu hijo o hija funciona diferente",
+  "title": "La iglesia cuando tu hijo o hija no se puede quedar quieto",
+  "seo_title": "La iglesia con un hijo autista o con TDAH: gracia para los domingos difíciles",
+  "desc": "Cuando la iglesia se siente como un lugar más donde tu familia no encaja. La gracia luterana, qué pedirle a tu congregación y la fe en casa en las semanas difíciles.",
+  "card": "Las miradas de “shhh”, la crisis durante las oraciones. Gracia para los domingos difíciles.",
+  "short": [
+   "La bienvenida de Dios no depende de qué tan callado se quede nadie.",
+   "Está bien pedirle a tu iglesia un asiento tranquilo, audífonos o un orden del culto impreso.",
+   "En las semanas en que la iglesia es demasiado, adorar en casa cuenta."
+  ],
+  "reassure": "Las miradas de “shhh”. La crisis a mitad de las oraciones. El domingo en que vestiste a todos, llegaste al estacionamiento y te regresaste a casa. Si la iglesia ha empezado a sentirse como un lugar más donde tu familia no encaja, no estás sola, y no estás fallando en la fe. La bienvenida de Dios no depende de qué tan callado se quede nadie.",
+  "know": [
+   {
+    "h": "La gracia va primero",
+    "b": "En la tradición luterana, la fe descansa en la gracia de Dios, que se da gratis, no en hacer las cosas bien. Eso incluye aguantar todo un culto. Un niño o niña que se mueve, tararea o necesita salir es igual de bienvenido para Dios."
+   },
+   {
+    "h": "Pregunta qué puede hacer tu iglesia",
+    "b": "Muchas congregaciones con gusto ofrecen un asiento más tranquilo cerca de la puerta, una bolsita con juguetes para las manos (fidgets), audífonos o auriculares que reducen el ruido, un orden del culto impreso o un lugar para salir un rato. Está bien pedírselo con tiempo al pastor o pastora, o a un líder."
+   },
+   {
+    "h": "Ayuda a tu hijo o hija a saber qué viene",
+    "b": "Un horario con dibujos del culto, una visita a la iglesia vacía un día entre semana y un plan para los descansos pueden hacer que el domingo sea más predecible."
+   },
+   {
+    "h": "Más corto también cuenta",
+    "b": "Ir a una parte del culto y luego salir sigue siendo estar ahí. Las visitas cortas, frecuentes y buenas construyen más que las largas y dolorosas."
+   },
+   {
+    "h": "La fe en casa también cuenta",
+    "b": "Las oraciones antes de dormir, una historia de la Biblia, una canción en el carro. En las semanas en que la iglesia es demasiado, la adoración puede pasar en tu sala."
+   },
+   {
+    "h": "Tu propia fe necesita cuidado",
+    "b": "Si dejaste de ir porque se puso demasiado difícil, tal vez sientas tu propia fe débil. Una oración corta en tu teléfono mientras das de comer o en el estacionamiento puede ser un hilo del cual agarrarte."
+   }
+  ],
+  "knowSource": "La enseñanza luterana y la práctica de los ministerios de discapacidad en las congregaciones",
+  "safety": "",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para los domingos difíciles",
+   "ref": "Marcos 10:14",
+   "text": "¡Dejen que los niños pequeños vengan a mí, y no se lo impidan!"
+  },
+  "outlinks": [],
+  "bridges": [
+   "La fe en casa: oraciones antes de dormir, la bendición de la comida y las temporadas del año",
+   "La oración diaria y el Evangelio de esta semana, desde donde estés",
+   "Historias de la Biblia para jugar, para los más pequeños",
+   "Lutero, el catecismo y la fe para los niños más grandes"
+  ],
+  "next": {
+   "note": "Si cargar con todo esto te ha dejado sin fuerzas, también hay una página sobre eso.",
+   "labels": [
+    "Cuando lo estás cargando todo",
+    "Si hay hijos más grandes"
+   ]
+  },
+  "kw": "iglesia culto adoracion adoración domingo servicio fe orar oracion oración luterana luterano niño autista tdah crisis sensorial dios biblia church"
+ },
+ "nicu": {
+  "kicker": "Temporadas difíciles",
+  "title": "Cuando tu bebé está en la UCIN",
+  "seo_title": "Padres en la UCIN: lo que ayuda cuando tu bebé está en cuidados intensivos",
+  "desc": "Para mamás en la UCIN (Unidad de Cuidados Intensivos Neonatales): cómo estar cerca de tu bebé, sacarte leche, hacer preguntas, ayuda práctica y cuidar tu mente y tu cuerpo.",
+  "card": "Monitores, pasillos e irte a casa con los brazos vacíos. Lo que ayuda.",
+  "short": [
+   "Sigues siendo la mamá de tu bebé. Pregunta cómo puedes cargarlo, tocarlo y ayudar con su cuidado.",
+   "Si piensas darle tu leche, pide desde temprano un extractor de leche de grado hospitalario y una consultora de lactancia.",
+   "Pide hablar con la trabajadora social de la UCIN. Ayuda con las necesidades prácticas."
+  ],
+  "reassure": "Así no te imaginabas los primeros días. En vez de llevar a tu bebé a casa, estás aprendiendo los pitidos de los monitores, tallándote las manos en un lavabo de un pasillo y saliendo del hospital con los brazos vacíos. Lo que sientas (miedo, no sentir nada, culpa o un amor tan grande que duele) tiene sentido. Los padres en la UCIN (Unidad de Cuidados Intensivos Neonatales) cargan mucho, y la mayoría de los hospitales tienen personas cuyo trabajo es ayudarte a cargarlo.",
+  "know": [
+   {
+    "h": "Sigues siendo la mamá de tu bebé",
+    "b": "Aunque haya máquinas y enfermeras alrededor, muchas veces puedes tocar a tu bebé, hablarle, leerle y cargarlo. Pregúntales a las enfermeras sobre el contacto piel con piel (método canguro) y cómo puedes ayudar en los momentos de cuidado, como el cambio de pañal y las tomas."
+   },
+   {
+    "h": "Sacarte leche es algo que solo tú puedes dar",
+    "b": "Si piensas darle leche materna, empieza a sacarte leche lo antes posible después del parto y hazlo seguido, unas 8 veces al día. Pide un extractor de leche de grado hospitalario y una consultora de lactancia. Cualquier cantidad es valiosa. Si sacarte leche no funciona, tu bebé de todos modos va a estar bien alimentado."
+   },
+   {
+    "h": "Escribe tus preguntas",
+    "b": "Las rondas médicas pueden ser rápidas y llenas de palabras técnicas. Ten un cuaderno, pregunta para qué es cada tubo y cada número, y pregunta a quién llamar en la noche para saber cómo sigue. Puedes hacer la misma pregunta dos veces."
+   },
+   {
+    "h": "Pide hablar con la trabajadora social",
+    "b": "La mayoría de las UCIN tienen una trabajadora social que puede ayudar con el estacionamiento, las comidas, un lugar donde quedarte cerca del hospital, el papeleo y el permiso del trabajo."
+   },
+   {
+    "h": "Los sentimientos pueden llegar después",
+    "b": "La ansiedad, la depresión y los síntomas de trauma son comunes en los padres de la UCIN, a veces meses después de llegar a casa. Esa es una razón para buscar apoyo temprano, no una señal de debilidad."
+   },
+   {
+    "h": "Irse a casa es un paso aparte",
+    "b": "Pregunta por las clínicas de seguimiento, a qué estar atenta y por una referencia a intervención temprana. Muchos bebés que nacen antes de tiempo califican, y los servicios pueden empezar antes de que se note cualquier retraso."
+   }
+  ],
+  "knowSource": "AAP y March of Dimes",
+  "safety": "Tu propia recuperación importa, aunque toda tu atención esté en tu bebé. Llama a tu médico si tienes sangrado abundante, fiebre, un dolor de cabeza fuerte, cambios en la vista o dolor en el pecho. Si te sientes como anestesiada (sin sentir nada), con pánico o sin esperanza, o no puedes dormir aunque tengas la oportunidad, llama o envía un texto a la Línea Nacional de Asistencia a la Salud Mental Materna al 1-833-852-6262 (llamada o texto, a cualquier hora; atienden en español).",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para los pasillos del hospital",
+   "ref": "Salmo 46:1",
+   "text": "Dios es nuestro refugio y nuestra fuerza, una ayuda que siempre está cerca en los tiempos difíciles."
+  },
+  "outlinks": [
+   {
+    "title": "Cómo cuidar a un bebé prematuro: una guía para padres",
+    "source": "HealthyChildren.org (AAP)",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/default.aspx"
+   },
+   {
+    "title": "Apoyo para familias de la UCIN, incluidas mentoras que han pasado por lo mismo",
+    "source": "Hand to Hold",
+    "url": "https://handtohold.org/"
+   },
+   {
+    "title": "Grupos de apoyo gratis en línea, también para padres de la UCIN",
+    "source": "Postpartum Support International",
+    "url": "https://postpartum.net/get-help/"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Tu propio cuerpo y tu mente también están sanando, con UCIN o sin ella.",
+   "labels": [
+    "Tu cuerpo después del parto",
+    "¿Cómo estás tú?"
+   ]
+  },
+  "kw": "ucin nicu prematuro prematura bebe bebé cuidados intensivos hospital nacio antes nació antes de tiempo sacarse leche extractor metodo canguro método canguro piel con piel preemie"
+ },
+ "loss": {
+  "kicker": "Temporadas difíciles",
+  "title": "Después de una pérdida",
+  "seo_title": "Después de una pérdida del embarazo (aborto espontáneo), un bebé que nació sin vida o la muerte de un bebé: apoyo para mamás",
+  "desc": "Para mamás después de una pérdida del embarazo (aborto espontáneo), un bebé que nació sin vida o la muerte de un bebé. No es tu culpa. Cuidado para tu cuerpo, para tu duelo y dónde encontrar apoyo.",
+  "card": "Pérdida del embarazo (aborto espontáneo), un bebé que nació sin vida o la muerte de un bebé. Sigues siendo mamá.",
+  "short": [
+   "Tu duelo es real y tu bebé importó, sin importar qué tan temprano o tarde fue la pérdida.",
+   "La mayoría de las pérdidas no pasan por nada que tú hayas hecho. No es tu culpa.",
+   "Mereces cuidado para tu cuerpo y apoyo para tu duelo."
+  ],
+  "reassure": "No hay palabras correctas, y esta página no va a fingir que las tiene. Si perdiste un embarazo o un bebé, en cualquier momento, tu duelo es real y tu bebé importó. No hay un calendario que tengas que seguir ni un sentimiento que se supone que debas tener. Sigues siendo mamá.",
+  "know": [
+   {
+    "h": "Cada pérdida es una pérdida real",
+    "b": "Una pérdida del embarazo (aborto espontáneo), un embarazo ectópico, un bebé que nació sin vida, la muerte de un recién nacido, terminar un embarazo por razones médicas. Sin importar qué tan temprano o tarde, y sin importar cómo reaccionen los demás, tienes todo el derecho a vivir tu duelo."
+   },
+   {
+    "h": "No es tu culpa",
+    "b": "Cerca de la mitad de las pérdidas tempranas pasan por problemas en los cromosomas que nadie pudo causar ni evitar, y la mayoría de las pérdidas no se deben a nada que la mamá haya hecho. Muchas mamás buscan algo que hicieron mal. Cuando estés lista, pregúntale a tu médico qué se sabe sobre tu pérdida."
+   },
+   {
+    "h": "Tu cuerpo también necesita cuidado",
+    "b": "Después de una pérdida más avanzada, puede bajarte la leche, y el sangrado y la recuperación son reales. Pregúntale a tu proveedor de salud qué puede aliviar tus pechos y pide un chequeo posparto. Mereces cuidado posparto."
+   },
+   {
+    "h": "Recuerdos, si los quieres",
+    "b": "Algunos padres cargan a su bebé, toman fotos o guardan las huellas de los pies, un mechón de cabello o la pulsera del hospital. Algunos hospitales pueden conseguir fotos de recuerdo gratis. No hay una decisión equivocada, y puedes decir que no."
+   },
+   {
+    "h": "El duelo llega en olas",
+    "b": "Las fechas de parto, los aniversarios, los anuncios de embarazo, el pasillo de bebés en la tienda. Muchas veces la pareja vive el duelo de otra manera. Decirle a la gente lo que necesitas, como “por favor, di su nombre” o “por favor, no lo menciones en el trabajo”, puede ayudar."
+   },
+   {
+    "h": "No tienes que vivir el duelo sola",
+    "b": "Los grupos para padres en duelo, en línea y en persona, están llenos de gente que entiende. Muchas mamás dicen que son un salvavidas."
+   }
+  ],
+  "knowSource": "ACOG y organizaciones sobre la pérdida del embarazo y de bebés",
+  "safety": "Llama a tu médico si tienes sangrado abundante (empapas una toalla sanitaria en una hora), fiebre o dolor fuerte después de una pérdida. El duelo puede convertirse en depresión. Si no puedes funcionar, o tienes pensamientos de no querer vivir, llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto) a cualquier hora, o llama al 911.",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para el duelo",
+   "ref": "Juan 11:35",
+   "text": "Jesús lloró."
+  },
+  "outlinks": [
+   {
+    "title": "Pérdida temprana del embarazo: respuestas a preguntas comunes",
+    "source": "ACOG",
+    "url": "https://www.acog.org/womens-health/faqs/early-pregnancy-loss"
+   },
+   {
+    "title": "Apoyo para familias después de la pérdida de un embarazo o de un bebé",
+    "source": "Share Pregnancy & Infant Loss Support",
+    "url": "https://nationalshare.org/"
+   },
+   {
+    "title": "Fotografía de recuerdo gratis para familias",
+    "source": "Now I Lay Me Down to Sleep",
+    "url": "https://www.nowilaymedowntosleep.org/"
+   },
+   {
+    "title": "Grupos de apoyo gratis en línea, también para la pérdida",
+    "source": "Postpartum Support International",
+    "url": "https://postpartum.net/get-help/"
+   }
+  ],
+  "bridges": [
+   "Oraciones de dos minutos, también para el duelo"
+  ],
+  "next": {
+   "note": "Cuando estés lista, y solo entonces.",
+   "labels": [
+    "¿Cómo estás tú?",
+    "Ayuda ahora mismo"
+   ]
+  },
+  "kw": "perdida pérdida aborto espontaneo espontáneo perdi mi bebe perdí mi bebé nacio sin vida nació sin vida murio mi bebe duelo embarazo ectopico ectópico angelito bebe arcoiris interrupcion por razones medicas miscarriage stillbirth"
+ },
+ "hard-birth": {
+  "kicker": "Temporadas difíciles",
+  "title": "Cuando el parto fue difícil",
+  "seo_title": "Trauma del parto y estrés postraumático (TEPT) después del parto: cuando el parto fue difícil",
+  "desc": "Si tu parto te dio miedo o sentiste que no te escuchaban, se te puede quedar dentro. Señales del trauma del parto y del estrés postraumático (TEPT) después del parto, y lo que ayuda.",
+  "card": "Que todo saliera bien médicamente no es lo mismo que estar bien. Cuando el parto se te queda dentro.",
+  "short": [
+   "Un parto puede salir bien médicamente y aun así ser traumático.",
+   "Los recuerdos que regresan de golpe (flashbacks), las pesadillas o evitar lo que te recuerda el parto son señales de que todavía te afecta.",
+   "El trauma del parto es común y tiene muy buen tratamiento."
+  ],
+  "reassure": "Tal vez el parto no se pareció en nada al plan. Tal vez fue aterrador, apresurado o doloroso, o sentiste que no te escuchaban. Tal vez todos te dicen “lo importante es que el bebé está sano”, y tú dices que sí mientras una parte de ti sigue en ese cuarto. Un parto puede salir bien médicamente y aun así ser traumático. Lo que sientes es real, y tiene tratamiento.",
+  "know": [
+   {
+    "h": "Se trata de cómo se sintió, no solo de lo que pasó",
+    "b": "Lo que hace que un parto sea traumático muchas veces es haber sentido miedo, falta de control o que no te escuchaban. Dos personas pueden tener el mismo parto y vivirlo de maneras muy distintas."
+   },
+   {
+    "h": "Señales de que todavía te afecta",
+    "b": "Recuerdos que regresan de golpe (flashbacks) o pesadillas, evitar cualquier cosa que te recuerde el parto, sentirte en alerta o como anestesiada (sin sentir nada), o sentir pánico al pensar en el hospital o en otro embarazo. Algunas mamás desarrollan estrés postraumático (TEPT) después del parto."
+   },
+   {
+    "h": "No es lo mismo que la depresión, y pueden pasar las dos",
+    "b": "El trauma del parto y la depresión posparto se tratan de forma un poco distinta, y las dos responden bien al tratamiento. La terapia enfocada en el trauma ayuda a muchas mamás."
+   },
+   {
+    "h": "Puedes preguntar qué pasó",
+    "b": "Algunos hospitales te explican tu expediente en una cita de seguimiento. Entender el porqué ayuda a sanar a algunas mamás."
+   },
+   {
+    "h": "Cuenta tu historia, cuando estés lista",
+    "b": "Con un consejero o consejera, un grupo de apoyo o alguien que te escuche sin tratar de arreglarlo. A algunas mamás también les ayuda escribirlo."
+   },
+   {
+    "h": "Otro embarazo puede sentirse distinto",
+    "b": "Si piensas tener otro bebé, un proveedor de salud en quien confíes y un plan de parto que diga cómo quieres que te hablen y te mantengan informada pueden hacer una diferencia real."
+   }
+  ],
+  "knowSource": "Postpartum Support International e investigaciones sobre salud mental perinatal",
+  "safety": "Si los recuerdos del parto te traen un pánico que no puedes calmar, no te dejan cuidarte a ti o a tu bebé, o vienen con pensamientos de hacerte daño, llama o envía un texto a la Línea Nacional de Asistencia a la Salud Mental Materna al 1-833-852-6262 (llamada o texto, a cualquier hora; atienden en español), o llama o envía un texto al 988 (para español, marca 2 o envía AYUDA por texto).",
+  "safetyTop": "",
+  "verse": {
+   "label": "Para lo que cargas de ese día",
+   "ref": "Salmo 56:8",
+   "text": "Guarda mis lágrimas en tu frasco."
+  },
+  "outlinks": [
+   {
+    "title": "Línea de ayuda gratis, grupos de apoyo en línea y proveedores capacitados",
+    "source": "Postpartum Support International",
+    "url": "https://postpartum.net/get-help/"
+   },
+   {
+    "title": "Videos cortos y ayuda para mamás que pasan por un momento difícil después del parto",
+    "source": "Office on Women's Health",
+    "url": "https://www.womenshealth.gov/TalkingPPD"
+   }
+  ],
+  "bridges": [],
+  "next": {
+   "note": "Tu cuerpo y tu mente merecen cuidado después de un parto difícil.",
+   "labels": [
+    "¿Cómo estás tú?",
+    "Tu cuerpo después del parto"
+   ]
+  },
+  "kw": "trauma del parto parto traumatico traumático tept estres postraumatico estrés postraumático cesarea de emergencia cesárea de emergencia flashbacks pesadillas parto aterrador no me escucharon miedo birth trauma ptsd"
+ }
+}

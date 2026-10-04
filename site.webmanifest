@@ -1,13 +1,22 @@
 {
   "name": "Mama Shepherd",
   "short_name": "Mama Shepherd",
-  "description": "Warm, trusted help for mothers in the early days. A ministry of Shepherd of the Hill, Flagstaff AZ.",
+  "description": "Free, plain help for mothers, from the first weeks through the school years.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F1ECE3",
-  "theme_color": "#F1ECE3",
+  "background_color": "#F7F3EE",
+  "theme_color": "#F7F3EE",
   "icons": [
-    { "src": "/favicon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

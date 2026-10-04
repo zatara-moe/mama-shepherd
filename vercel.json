@@ -1,9 +1,108 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/local",
+      "destination": "/find-help",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/support",
+      "permanent": true
+    },
+    {
+      "source": "/crisis",
+      "destination": "/support",
+      "permanent": true
+    },
+    {
+      "source": "/autism",
+      "destination": "/neurodivergent",
+      "permanent": true
+    },
+    {
+      "source": "/adhd-moms",
+      "destination": "/brain-works-differently",
+      "permanent": true
+    },
+    {
+      "source": "/iep",
+      "destination": "/school",
+      "permanent": true
+    },
+    {
+      "source": "/ppd",
+      "destination": "/how-are-you-doing",
+      "permanent": true
+    },
+    {
+      "source": "/postpartum-depression",
+      "destination": "/how-are-you-doing",
+      "permanent": true
+    },
+    {
+      "source": "/espanol",
+      "destination": "/es",
+      "permanent": true
+    },
+    {
+      "source": "/spanish",
+      "destination": "/es",
+      "permanent": true
+    },
+    {
+      "source": "/es/ayuda",
+      "destination": "/es/ayuda-ya",
+      "permanent": true
+    },
+    {
+      "source": "/es/crisis",
+      "destination": "/es/ayuda-ya",
+      "permanent": true
+    },
+    {
+      "source": "/es/depresion-posparto",
+      "destination": "/es/como-estas",
+      "permanent": true
+    },
+    {
+      "source": "/es/autismo",
+      "destination": "/es/neurodivergente",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]

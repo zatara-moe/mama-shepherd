@@ -1,0 +1,151 @@
+# Shared data: help locators, state program names, sister sites, bands.
+
+SITE = dict(
+  name="Mama Shepherd",
+  url="https://mamashepherd.com",
+  tagline="Free, plain help for mothers, from the first weeks through the school years.",
+  org="Hope for Americans",
+  org_url="https://hopeforamericans.net",
+  checked="October 2026",
+)
+
+SISTERS = {
+  "moex": dict(name="MOEx", url="https://www.ilovemoe.com", blurb="A free guide for autistic children, teens, adults, and the families who love them, in English and Spanish."),
+  "fs": dict(name="Free Scripture", url="https://freescripture.org", blurb="The full Bible in free translations, plus Bible stories told scene by scene."),
+  "lw": dict(name="Luther's World", url="https://luthersworld.com", blurb="Luther, the catechism, and the Lutheran faith, one short step at a time. Good for confirmation and older kids."),
+  "dlc": dict(name="Digital Lutheran Church", url="https://digitallutheranchurch.com", blurb="Daily prayer, this week's Gospel, two-minute prayers for what you're carrying, and faith at home."),
+  "fablepixels": dict(name="FablePixels", url="https://fablepixels.com", blurb="Play-it-yourself Bible stories for kids about 4 to 12."),
+  "hfa": dict(name="Hope for Americans", url="https://hopeforamericans.net", blurb="The home for all of these free resources."),
+}
+
+# Help locators. "kind": call | text | link. Phone numbers digits only.
+HELP = {
+  "mmhh": dict(title="National Maternal Mental Health Hotline", desc="Free and confidential, 24/7, in English and Spanish. For pregnant and new mothers.", call="18338526262", text="18338526262", show="1-833-852-6262"),
+  "psi": dict(title="Postpartum Support International HelpLine", desc="Not a crisis line. Call, or text \"Help\", leave a message, and a trained volunteer gets back to you, usually the same day. Spanish: press 1, or text 971-203-7773. Free online groups and a provider directory too.", call="18009444773", text="18009444773", show="1-800-944-4773", url="https://postpartum.net/get-help/"),
+  "988": dict(title="988 Suicide & Crisis Lifeline", desc="Call or text 988, any hour, for any crisis. Para español, oprima 2 o envíe AYUDA por texto.", call="988", text="988", show="988"),
+  "dv": dict(title="National Domestic Violence Hotline", desc="Confidential, 24/7. Text START to 88788.", call="18007997233", show="1-800-799-7233", url="https://www.thehotline.org/"),
+  "211": dict(title="211", desc="Free help finding local food, housing, bills, and childcare programs. Dial 2-1-1.", call="211", show="2-1-1", url="https://www.211.org/"),
+  "findhelp": dict(title="Findhelp", desc="Search free and reduced-cost help near you by ZIP code.", url="https://www.findhelp.org/", zipurl="https://www.findhelp.org/search_results/{zip}"),
+  "wic": dict(title="WIC", desc="Food, formula, and breastfeeding support for mothers and children under 5.", url="https://www.fna.usda.gov/wic/eligibility"),
+  "benefits": dict(title="Benefit finder", desc="See which government benefits you may qualify for.", url="https://www.usa.gov/benefits"),
+  "ei": dict(title="Early intervention", desc="Free evaluation and support for babies and toddlers under 3. You can call yourself.", url="https://ectacenter.org/contact/ptccoord.asp"),
+  "ptic": dict(title="Parent Training and Information Center", desc="Free help with evaluations, IEPs, and school rights. Every state has one.", url="https://www.parentcenterhub.org/find-your-center/"),
+  "p2p": dict(title="Parent to Parent", desc="Be matched with a parent whose child has similar needs.", url="https://www.p2pusa.org/"),
+  "lactation": dict(title="Find a lactation consultant", desc="Search for an IBCLC near you. WIC offices offer breastfeeding help too.", url="https://portal.ilca.org/custom/directory-with-map/"),
+  "pediatrician": dict(title="Find a pediatrician", desc="Search for a pediatrician near you.", url="https://www.healthychildren.org/English/tips-tools/find-pediatrician/Pages/Pediatrician-Referral-Service.aspx"),
+  "healthcenter": dict(title="Find a community health center", desc="Prenatal, postpartum, and family care, on a sliding scale by income.", url="https://findahealthcenter.hrsa.gov/"),
+  "carseat": dict(title="Free car seat inspection", desc="Find a certified technician to check your car seat.", url="https://www.nhtsa.gov/campaign/right-seat"),
+  "pelvic": dict(title="Find a pelvic floor physical therapist", desc="Search by ZIP code.", url="https://www.aptapelvichealth.org/ptlocator"),
+  "childcare": dict(title="Find childcare", desc="Your state's licensed childcare search and help paying for care.", url="https://childcare.gov/"),
+}
+
+# State names, what Medicaid is called, and the early intervention program name.
+# Names change; the link on every page goes to the official national list.
+STATES = [
+ ("AL","Alabama","Alabama Medicaid","Alabama's Early Intervention System (AEIS)"),
+ ("AK","Alaska","Alaska Medicaid (Denali KidCare for kids and pregnancy)","Alaska's Early Intervention/Infant Learning Program"),
+ ("AZ","Arizona","AHCCCS","the Arizona Early Intervention Program (AzEIP)"),
+ ("AR","Arkansas","Arkansas Medicaid (ARKids First for kids)","First Connections"),
+ ("CA","California","Medi-Cal","California Early Start"),
+ ("CO","Colorado","Health First Colorado","Early Intervention Colorado"),
+ ("CT","Connecticut","HUSKY Health","Connecticut Birth to Three"),
+ ("DE","Delaware","Delaware Medicaid","Child Development Watch"),
+ ("DC","District of Columbia","DC Medicaid","Strong Start DC Early Intervention"),
+ ("FL","Florida","Florida Medicaid","Florida Early Steps"),
+ ("GA","Georgia","Georgia Medicaid (PeachCare for Kids)","Babies Can't Wait"),
+ ("HI","Hawaii","Med-QUEST","Hawaii's Early Intervention Section"),
+ ("ID","Idaho","Idaho Medicaid","Idaho's Infant Toddler Program"),
+ ("IL","Illinois","Illinois Medicaid (All Kids for children)","Illinois Early Intervention"),
+ ("IN","Indiana","Indiana Medicaid (Hoosier Healthwise)","First Steps"),
+ ("IA","Iowa","Iowa Medicaid","Early ACCESS"),
+ ("KS","Kansas","KanCare","tiny-k Early Intervention"),
+ ("KY","Kentucky","Kentucky Medicaid","Kentucky First Steps"),
+ ("LA","Louisiana","Healthy Louisiana","EarlySteps"),
+ ("ME","Maine","MaineCare","Child Development Services (CDS)"),
+ ("MD","Maryland","Maryland Medicaid","the Maryland Infants and Toddlers Program"),
+ ("MA","Massachusetts","MassHealth","Massachusetts Early Intervention"),
+ ("MI","Michigan","Michigan Medicaid","Early On Michigan"),
+ ("MN","Minnesota","Medical Assistance","Help Me Grow"),
+ ("MS","Mississippi","Mississippi Medicaid","First Steps Early Intervention"),
+ ("MO","Missouri","MO HealthNet","Missouri First Steps"),
+ ("MT","Montana","Montana Medicaid (Healthy Montana Kids)","Montana Milestones"),
+ ("NE","Nebraska","Heritage Health","the Early Development Network"),
+ ("NV","Nevada","Nevada Medicaid","Nevada Early Intervention Services"),
+ ("NH","New Hampshire","New Hampshire Medicaid","Family Centered Early Supports and Services"),
+ ("NJ","New Jersey","NJ FamilyCare","the New Jersey Early Intervention System"),
+ ("NM","New Mexico","Turquoise Care","the Family, Infant, Toddler (FIT) Program"),
+ ("NY","New York","New York Medicaid (Child Health Plus for kids)","the New York Early Intervention Program"),
+ ("NC","North Carolina","NC Medicaid","the NC Infant-Toddler Program"),
+ ("ND","North Dakota","North Dakota Medicaid","North Dakota Early Intervention"),
+ ("OH","Ohio","Ohio Medicaid","Ohio Early Intervention"),
+ ("OK","Oklahoma","SoonerCare","SoonerStart"),
+ ("OR","Oregon","the Oregon Health Plan","Oregon Early Intervention"),
+ ("PA","Pennsylvania","Medical Assistance","Pennsylvania Early Intervention"),
+ ("RI","Rhode Island","RIte Care","Rhode Island Early Intervention"),
+ ("SC","South Carolina","Healthy Connections","BabyNet"),
+ ("SD","South Dakota","South Dakota Medicaid","South Dakota Birth to Three"),
+ ("TN","Tennessee","TennCare","the Tennessee Early Intervention System (TEIS)"),
+ ("TX","Texas","Texas Medicaid (CHIP for kids)","Early Childhood Intervention (ECI)"),
+ ("UT","Utah","Utah Medicaid","Baby Watch Early Intervention"),
+ ("VT","Vermont","Green Mountain Care (Dr. Dynasaur for kids and pregnancy)","Children's Integrated Services Early Intervention"),
+ ("VA","Virginia","Cardinal Care","the Infant & Toddler Connection of Virginia"),
+ ("WA","Washington","Apple Health","Early Support for Infants and Toddlers (ESIT)"),
+ ("WV","West Virginia","West Virginia Medicaid","West Virginia Birth to Three"),
+ ("WI","Wisconsin","BadgerCare Plus","the Birth to 3 Program"),
+ ("WY","Wyoming","Wyoming Medicaid","Wyoming Early Intervention"),
+]
+
+BANDS = [
+  ("before","Before baby","You're expecting"),
+  ("0-2","0 to 2 months","Newborn"),
+  ("2-4","2 to 4 months","Settling in"),
+  ("4-6","4 to 6 months","Finding a rhythm"),
+  ("6-9","6 to 9 months","On the move"),
+  ("9-12","9 to 12 months","Almost one"),
+]
+BAND_TOPICS = {
+  "before":["getting-ready"],
+  "0-2":["feeding","sleep-newborn","recovery","how-are-you-doing","is-this-normal"],
+  "2-4":["sleep-2-to-4-months","how-are-you-doing","finding-your-people"],
+  "4-6":["starting-solids","back-to-work","wondering"],
+  "6-9":["moving-around","wondering"],
+  "9-12":["almost-one","wondering"],
+}
+GROUPS = [
+  ("for-you","For you","Your mind, your body, your people, and who you are becoming.",
+     ["how-are-you-doing","finding-your-people","identity","money-and-mental-load","your-body-long-term","partner","older-kids"]),
+  ("nd-child","When your child is wired differently","Autism, ADHD, dyslexia, and delays. For mothers of children of any age.",
+     ["wondering","after-the-diagnosis","adhd","dyslexia","school","holding-everything","church-and-your-child"]),
+  ("nd-you","When your brain works differently","For ADHD, autistic, and dyslexic mothers, diagnosed or wondering.",
+     ["brain-works-differently","touched-out","is-it-me-too"]),
+  ("hard","Hard seasons","When things did not go the way you hoped.",
+     ["nicu","hard-birth","loss"]),
+]
+
+# Short card text for topic lists (falls back to topic card/desc).
+CARD = {
+  "feeding":"How often, how much, and what to do when latching is hard.",
+  "sleep-newborn":"Safe sleep, and why waking every few hours is normal right now.",
+  "recovery":"Bleeding, soreness, and when to call your doctor.",
+  "how-are-you-doing":"Baby blues, the harder days, and the scary thoughts no one warns you about.",
+  "is-this-normal":"Spit-up, hiccups, sneezes, odd colors. Most of it is.",
+  "getting-ready":"What you actually need before baby arrives, and what can wait.",
+  "sleep-2-to-4-months":"The 4-month change, and what longer stretches look like.",
+  "starting-solids":"When to begin, what is safe, and how to go slowly.",
+  "back-to-work":"Pumping rights, childcare, and the feelings that come with it.",
+  "wondering":"If something feels different, a gentle place to start.",
+  "moving-around":"Crawling, babyproofing, and exploring safely.",
+  "almost-one":"First words, the year-one visit, and whole milk.",
+  "finding-your-people":"The loneliness no one warns you about, and where mothers find each other.",
+  "identity":"The you that feels lost, and the season that has a name.",
+  "money-and-mental-load":"The invisible weight, and help you may qualify for.",
+  "your-body-long-term":"Months out and still not quite yours. What is treatable.",
+  "partner":"When the team stopped talking about anything but the baby.",
+  "older-kids":"Dividing yourself, the guilt, and helping the older one land.",
+}
+ICON = {
+  "feeding":"droplet","sleep-newborn":"moon","recovery":"pulse","how-are-you-doing":"heart","is-this-normal":"question",
+  "getting-ready":"home","sleep-2-to-4-months":"moon","starting-solids":"bowl","back-to-work":"briefcase","wondering":"hands",
+  "moving-around":"sprout","almost-one":"sprout","finding-your-people":"people","identity":"sprout","money-and-mental-load":"shield",
+  "your-body-long-term":"pulse","partner":"home","older-kids":"people",
+}

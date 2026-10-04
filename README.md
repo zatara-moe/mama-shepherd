@@ -1,32 +1,60 @@
 # Mama Shepherd
 
-A warm, locally-curated web app for mothers in the early days, built for Shepherd of the Hill church in Flagstaff, Arizona.
+Free, plain help for mothers, in English and Spanish, from the first weeks through the school years. A free resource from Hope for Americans, rooted in the Lutheran tradition.
 
-It offers plain answers vetted against CDC and AAP guidance, a hand-checked directory of real Coconino County resources, and a quiet faith layer. A companion to its sister site, MOEx Kids, for families navigating neurodivergence.
+Live at https://mamashepherd.com
 
-## What's in this folder
+## What's in this release (national edition, October 2026)
 
-| File | What it is |
-|------|-----------:|
-| `index.html` | The entire app. One self-contained file, no build step. |
-| `mama-shepherd-app-v8.jsx` | The React source code (for editing content and components). |
-| `site.webmanifest` | Lets the app be saved to a phone home screen. |
-| `robots.txt`, `sitemap.xml` | Help search engines find the site. |
+- **39 English pages, each with its own link**: home, 30 topic pages, Topics, For you, Different wiring, Find help, Help now, the Flagstaff edition, About, and 404.
+- **12 new topics**: neurodivergent moms (3), moms of kids with autism, ADHD, or dyslexia (7, including school and IEPs, and church), and hard seasons (NICU, hard birth, loss).
+- **Every topic starts with a three-line short version** and shows its reading time and sources.
+- **Choose your state** (the Aa button): pages then show what your state calls Medicaid and its early intervention program. An optional ZIP code powers "help near you" searches. Both are saved only on the visitor's device.
+- **Help now** is in the header on every page, with 988, the Maternal Mental Health Hotline, 911, and what to do if the crying is too much.
+- **Bible verses**: Berean Standard Bible wording, each linking to Free Scripture.
+- **Easier to read**: three text sizes, and dark mode that turns on at night by itself. Meets WCAG AA contrast and works without JavaScript.
+- **Privacy**: no ads, accounts, analytics, or cookies. Fonts are hosted on this site.
+- **Search and AI assistants**: per-page titles and descriptions, structured data, `sitemap.xml`, `robots.txt`, and `llms.txt`.
 
-## How to put it online
+## Spanish edition (added October 4, 2026)
 
-Follow the separate deployment runbook (`Mama_Shepherd_Deployment_Runbook.docx`). In short: upload this whole folder to a GitHub repository, then connect that repository to Vercel. Vercel serves the files as-is; there is nothing to build.
+- **Every page has a Spanish twin under `/es`**: 38 Spanish pages, with Spanish web addresses like `/es/como-estas` and `/es/ayuda-ya`. Each page links to its twin, and search engines are told which page is which language.
+- **Language switch:** the header on tablets and computers, the settings sheet (Aa), the footer, and a line at the top of the home page.
+- **Spanish help lines:** 988 (press 2, or text AYUDA), the Maternal Mental Health Hotline, PSI's Spanish text line, and the Spanish domestic violence site.
+- **Spanish search:** typing phrases like "quiero morirme" shows 988 and 911 right away.
+- **Links go to Spanish sources** when the source has a verified Spanish version. All other links say "(en inglés)".
+- **Bible verses** are retold "en palabras sencillas" (in plain words) and link to the Dios Habla Hoy translation. No published Spanish Bible is quoted, and no "Jehová" (the same rule as Luther's World).
+- **How it was checked, with no clinician:**
+  - an AI translation that follows one style guide and glossary (`_build/es/MS_ES_GUIDE.md`)
+  - a separate blind back-translation of every safety passage into English, compared line by line
+  - an independent bilingual review of the interface text
+  - automated checks that every phone number and warning survived
+- **The Spanish "Acerca de" (About) page says this plainly:** the Spanish was translated with AI help and has not been reviewed by a clinician or a certified translator.
+- **Review logs** are in `_build/es/` (`review_1-3.md`, `backtranslation_1-3.md`).
 
-## How to update the app later
+## How to publish
 
-Edit `mama-shepherd-app-v8.jsx`, recompile it to `index.html` using the build process in the deployment runbook, and commit the change. Vercel updates the live site automatically within about a minute.
+1. Copy everything in this folder over your local `mama-shepherd` folder.
+2. If they're still there, delete these 3 old files: `mama-shepherd-app-v9.jsx`, `mama-shepherd-schema.sql`, `.DS_Store`.
+3. Open GitHub Desktop, write a summary like "National edition", click **Commit**, then **Push**.
+4. Vercel publishes within about a minute. No build step and no settings change needed.
 
-## A note on the address
+## How to change content later
 
-The meta tags, sitemap, and robots.txt use `https://mamashepherd.com`. If the address ever changes, update it in `index.html` (the `og:url`, `og:image`, `twitter:image`, and `canonical` lines), `robots.txt`, and `sitemap.xml`.
+All the words live in `_build/`:
 
-## Important
+- `content_new.py`: the 12 new topics
+- `content_existing.py`: the original 18 topics and their national edits (the original text is in `old.json`)
+- `data.py`: help lines, state program names, sister sites, and topic groups
+- `ui.py`: all interface text in English and Spanish
+- `es/es_topics_1-3.json` and `es/es_dir.json`: the Spanish topic pages and Flagstaff listings
 
-This app shares information. It is not medical advice. Scripture, church offerings, and directory phone numbers should be reviewed by the church before launch.
+After editing, the site is rebuilt with `python3 _build/build.py`. Ask Claude to do this and hand back the full folder. Vercel ignores the `_build` folder.
 
-A ministry of [Shepherd of the Hill](https://www.sothflagstaff.org/WP/), Flagstaff AZ.
+## Review before launch
+
+- Health and safety content follows CDC, AAP, ACOG, NIH, and PSI guidance. It was checked by an independent AI fact-check on October 4, 2026, not by a clinician, and the About page says so.
+- The Flagstaff listings were hand-gathered. Hours and phone numbers change, so recheck them about twice a year.
+- State program names change now and then. The official national list is linked on every page that shows them.
+
+This site shares information. It is not medical advice.
