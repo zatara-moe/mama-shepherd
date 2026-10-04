@@ -14,18 +14,20 @@
   --plum:#5A5594; --plumBg:#ECEAF5;
   --amber:#7D5210; --amberBg:#F6ECDA;
   --focus:#395F87;
-  --shadow:0 1px 2px rgba(36,33,29,.04),0 4px 14px rgba(36,33,29,.04);
+  /* slightly more visible shadow so cards read as tappable */
+  --shadow:0 1px 3px rgba(36,33,29,.07),0 5px 18px rgba(36,33,29,.08);
 }
 [data-theme="dark"]{
   color-scheme:dark;
-  --paper:#161412; --card:#201D1A; --sunk:#1B1916;
-  --ink:#F1ECE5; --ink2:#D3CBC1; --ink3:#AFA59A;
-  --line:#34302B; --line2:#463F38;
-  --teal:#8DC8C1; --tealBg:#1C2D2B;
-  --blue:#A0C0E2; --blueBg:#1C2835;
-  --plum:#BAB4E8; --plumBg:#272539;
-  --amber:#E6BB76; --amberBg:#30271A;
-  --focus:#A0C0E2;
+  /* warm amber-brown undertone — cozy at 3am, not stark */
+  --paper:#15110C; --card:#231D15; --sunk:#1C170F;
+  --ink:#F2EDE6; --ink2:#D5CEC4; --ink3:#B2A89C;
+  --line:#342D24; --line2:#483E32;
+  --teal:#8DCBC3; --tealBg:#1A2D2A;
+  --blue:#A2C2E4; --blueBg:#1A2736;
+  --plum:#BCB6EA; --plumBg:#25233A;
+  --amber:#E8BD78; --amberBg:#2E2418;
+  --focus:#A2C2E4;
   --shadow:none;
 }
 html{font-size:100%;-webkit-text-size-adjust:100%}
@@ -69,10 +71,10 @@ p{margin:0 0 1em}
 .botnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .botnav ul{list-style:none;margin:0 auto;padding:0;display:flex;max-width:560px}
 .botnav li{flex:1}
-.botnav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;text-decoration:none;color:var(--ink3);font-size:.78rem;font-weight:700}
+.botnav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 12px;text-decoration:none;color:var(--ink3);font-size:.83rem;font-weight:700}
 .botnav a[aria-current="page"]{color:var(--blue)}
 .botnav a[aria-current="page"] svg{stroke-width:2.1}
-body{padding-bottom:76px}
+body{padding-bottom:82px}
 @media (min-width:900px){
   .topnav{display:flex}
   .botnav{display:none}
@@ -111,8 +113,8 @@ main{display:block}
 
 /* first-person "where are you" list */
 .moments{display:grid;gap:10px}
-.moment{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:1.05rem;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.moment:hover{border-color:var(--line2);transform:translateY(-1px)}
+.moment{display:flex;align-items:center;gap:14px;padding:18px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:1.07rem;font-family:"Fraunces",Georgia,serif;font-weight:500;box-shadow:var(--shadow);transition:border-color .18s,transform .18s,box-shadow .18s}
+.moment:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 4px 20px rgba(45,106,102,.12)}
 .moment .go{margin-left:auto;color:var(--ink3);flex:none}
 .moment.urgent{background:var(--plumBg);border-color:transparent}
 
@@ -178,11 +180,11 @@ main{display:block}
 .box{background:var(--sunk);border-radius:18px;padding:18px 20px}
 
 /* ── home ── */
-.hero{padding:34px 0 8px;text-align:center}
+.hero{padding:40px 0 16px;text-align:center}
 .hero h1{font-size:clamp(2rem,6vw,2.6rem)}
 .hero h1 span{font-weight:300}
 .hero p{margin:10px auto 0;max-width:30em;color:var(--ink2)}
-.promise{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:.9rem;color:var(--ink3)}
+.promise{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:16px;font-size:.94rem;color:var(--ink2)}
 .promise span{display:inline-flex;align-items:center;gap:6px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
 .sechead h2{font-size:1.25rem}
