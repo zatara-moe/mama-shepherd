@@ -16,7 +16,7 @@ OUT = os.environ.get("MS_OUT") or os.path.dirname(HERE)
 STATIC = os.path.join(HERE, "static")
 BASE = D.SITE["url"]
 TODAY = datetime.date(2026, 10, 4).isoformat()
-ASSET_V = "20261004c"
+ASSET_V = "20261004d"
 CHECKED = {"en": "October 2026", "es": "octubre de 2026"}
 e = lambda s: html.escape(str(s), quote=True)
 
