@@ -20,16 +20,16 @@
 }
 [data-theme="dark"]{
   color-scheme:dark;
-  /* warm amber-brown undertone — cozy at 3am, not stark */
-  --paper:#15110C; --card:#231D15; --sunk:#1C170F;
-  --ink:#F2EDE6; --ink2:#D5CEC4; --ink3:#B2A89C;
-  --line:#342D24; --line2:#483E32;
-  --teal:#8DCBC3; --tealBg:#1A2D2A;
-  --blue:#A2C2E4; --blueBg:#1A2736;
-  --plum:#BCB6EA; --plumBg:#25233A;
-  --amber:#E8BD78; --amberBg:#2E2418;
-  --focus:#A2C2E4;
-  --shadow:none;
+  /* twilight plum: soft, restful night colors that echo the lavender brand */
+  --paper:#17132A; --card:#221C3A; --sunk:#1C1732;
+  --ink:#F4F0FB; --ink2:#D9D2EA; --ink3:#B7AECD;
+  --line:#352D52; --line2:#4A4170;
+  --teal:#93D6CB; --tealBg:#1D3040;
+  --blue:#B3C8F2; --blueBg:#232A4C;
+  --plum:#CBBEFA; --plumBg:#2E2550;
+  --amber:#F0C88A; --amberBg:#33283A;
+  --focus:#CBBEFA;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.18);
 }
 html{font-size:100%;-webkit-text-size-adjust:100%}
 html[data-size="l"]{font-size:112.5%}
@@ -267,8 +267,8 @@ select,.input{font:inherit;font-size:1rem;color:var(--ink);background:var(--card
 }
 .langbtn{font-weight:700;text-decoration:none;font-size:.88rem;padding:0 12px}
 @media (max-width:560px){ .langbtn{display:none} }
-.langline{margin-top:12px;font-size:.95rem}
-.langline a{font-weight:700}
+.langline{margin-top:12px;font-size:.92rem}
+.langline a{font-weight:700;color:var(--ink2);text-decoration-color:var(--line2)}
 
 /* ═════════════ Responsive layout (Oct 2026) ═════════════
    Phones (<600px) keep the original one-column design.
@@ -406,3 +406,46 @@ select,.input{font:inherit;font-size:1rem;color:var(--ink);background:var(--card
 
 /* header buttons sit on the right when the top nav is hidden */
 @media (max-width:899px){ .topnav + .hdr-actions{margin-left:auto} }
+
+/* ── light/dark switch in the header ── */
+.themebtn .i-sun{display:none}
+[data-theme="dark"] .themebtn .i-sun{display:inline-flex}
+[data-theme="dark"] .themebtn .i-moon{display:none}
+.themebtn span{display:inline-flex}
+@media (max-width:439px){ .themebtn{display:none} }
+html[data-size="xl"] .themebtn,html[data-size="xxl"] .themebtn{display:none}
+@media (min-width:1024px){ html[data-size="xl"] .themebtn{display:inline-flex} }
+
+/* ── home: search + ages get their own roomy panel, right under the greeting ── */
+.home-tools{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px 18px 22px;margin:8px 0 12px;gap:0}
+.home-search .label{display:block}
+.home-age{padding:22px 0 0;margin-top:20px;border-top:1px solid var(--line)}
+.home-age .chips{gap:10px}
+.home-where{padding-top:30px}
+.home-more{padding-top:12px}
+.home-more .label,.home-where .label{margin-bottom:14px}
+@media (min-width:600px){
+  .home-tools{padding:26px 28px 28px;margin:12px 0 16px}
+}
+@media (min-width:1024px){
+  .home-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:30px 36px 32px;align-items:start}
+  .home-age{border-top:0;margin-top:0;padding:0 0 0 36px;border-left:1px solid var(--line)}
+  .home-search{padding-right:36px}
+  .home-where{padding-top:40px}
+  .home-more{padding-top:20px}
+}
+
+/* popular shortcuts under the home search */
+.popular{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 0;font-size:.92rem;color:var(--ink3)}
+.popular span{font-weight:700}
+.popular a{color:var(--ink2);font-weight:700;text-decoration-color:var(--line2)}
+.popular a:hover{color:var(--blue)}
+/* phones: age chips become one swipeable row so the "where are you" cards stay close */
+@media (max-width:599px){
+  .home-age .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin:0;padding:2px 0 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .home-age .chips::-webkit-scrollbar{display:none}
+  .home-age .chips .chip{flex:none;scroll-snap-align:start}
+  .home-age .chips .chip:last-child{margin-right:24px}
+  .popular{display:none}
+}
+@media (max-width:699px){ html[data-size="l"] .langbtn{display:none} }

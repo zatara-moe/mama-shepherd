@@ -102,7 +102,7 @@ def load():
         for o in t["outlinks"]:
             o["source"] = o["source"].replace(lib, " Free to borrow at most public libraries")
         for f in ("safety","safetyTop"):
-            if t.get(f): t[f] = t[f].replace(" at 833-852-6262", " at 1-833-852-6262 (call or text)")
+            if t.get(f): t[f] = t[f].replace(" at 833-852-6262", " at 1-833-852-6262 (call or text)").replace("(call or text) (free, day or night)", "(call or text, free, day or night)")
         if t.get("next"):
             t["next"]["note"] = t["next"]["note"].replace("the local listings here", "the help-near-you links").replace("The local listings here", "The help-near-you links").replace("the listings here", "the help-near-you links").replace("The listings here", "The help-near-you links")
 

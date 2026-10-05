@@ -15,16 +15,25 @@
   function nightNow() { var h = new Date().getHours(); return h >= 21 || h < 6; }
   function applyLook() {
     var t = S.theme || "auto";
-    var dark = t === "dark" || (t === "auto" && ((window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) || nightNow()));
+    /* Auto = light by day, dark from 9 p.m. to 6 a.m. (device dark mode no longer forces dark all day) */
+    var dark = t === "dark" || (t === "auto" && nightNow());
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     document.documentElement.setAttribute("data-size", S.size || "m");
     $$('[data-set]').forEach(function (b) {
       var k = b.getAttribute("data-set"), v = b.getAttribute("data-val");
       b.setAttribute("aria-pressed", String((S[k] || (k === "theme" ? "auto" : "m")) === v));
     });
+    $$("[data-theme-toggle]").forEach(function (b) {
+      b.setAttribute("aria-label", b.getAttribute(dark ? "data-l-light" : "data-l-dark"));
+    });
   }
   applyLook();
-  if (window.matchMedia) { try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyLook); } catch (e) {} }
+  /* one-tap light/dark switch in the header; the settings panel still offers Auto */
+  $$("[data-theme-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      S.theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; save(S); applyLook();
+    });
+  });
 
   /* ── settings sheet ── */
   var sheet = $("#settings");
@@ -98,7 +107,7 @@
     bleeding:"bleed", blood:"bleed", clots:"bleed", stitches:"tear", sore:"recovery", healing:"recovery", csection:"birth", "c-section":"birth",
     breastfeeding:"feed", nursing:"feed", latch:"feed", bottle:"feed", formula:"feed", milk:"feed", pumping:"pump", eating:"feed", hungry:"feed",
     poop:"normal", diaper:"normal", spit:"normal", hiccups:"normal", rash:"normal", fever:"call",
-    alone:"lonely", friends:"lonely", isolated:"lonely", husband:"partner", boyfriend:"partner", wife:"partner", marriage:"partner",
+    mastitis:"feed", clogged:"feed", duct:"feed", engorged:"feed", supply:"feed", tantrum:"development", tantrums:"development", meltdown:"touched", alone:"lonely", friends:"lonely", isolated:"lonely", husband:"partner", boyfriend:"partner", wife:"partner", marriage:"partner",
     worried:"anxious", worry:"anxious", scared:"anxious", angry:"rage", mad:"rage",
     speech:"development", talking:"development", walking:"moving", crawling:"moving", milestones:"development", autism:"autism", autistic:"autism",
     llorando:"llor", llora:"llor", triste:"tristeza", cansada:"sueno", dormir:"sueno", duerme:"sueno", sangre:"sangrado", sangrando:"sangrado",

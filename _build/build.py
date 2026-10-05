@@ -24,6 +24,7 @@ e = lambda s: html.escape(str(s), quote=True)
 ICONS = {
  "droplet":'<path d="M12 3l5 8a5 5 0 11-10 0z"/>',
  "moon":'<path d="M21 12.8A8 8 0 1111.2 3 6.5 6.5 0 0021 12.8z"/>',
+ "sun":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  "pulse":'<path d="M3 12h4l2-6 4 12 2-6h6"/>',
  "question":'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 113.4 2.3c-.8.4-1.4 1-1.4 1.9M12 17h.01"/>',
  "home":'<path d="M3 11l9-7 9 7M5 10v10h14V10"/>',
@@ -58,7 +59,10 @@ OLD_T, OLD = load_existing()
 EN = dict(OLD_T)
 for slug, t in NEW_TOPICS.items():
     t = dict(t); t["slug"] = slug; EN[slug] = t
+import verses as VS
 for slug, t in EN.items():
+    b, ch, vv, ren, res, len_, les, ten, tes = VS.V[slug]
+    t["verse"] = dict(book=b, ch=ch, v=vv, ref=ren, label=len_, text=ten)
     t.setdefault("card", D.CARD.get(slug) or t.get("desc", ""))
     t.setdefault("icon", D.ICON.get(slug, "book"))
     t["tone"] = {"blueBg":"blue","plumBg":"plum","tealBg":"teal"}.get(t.get("tint",""), t.get("tone","blue"))
@@ -73,7 +77,8 @@ def make_es(slug):
     t = copy.deepcopy(EN[slug]); s = ES_RAW[slug]
     for k in ("kicker","title","seo_title","desc","card","short","reassure","know","knowSource","safety","safetyTop","kw"):
         if k in s: t[k] = s[k]
-    t["verse"] = dict(t["verse"], label=s["verse"]["label"], ref=s["verse"]["ref"], text=s["verse"]["text"])
+    b, ch, vv, ren, res, len_, les, ten, tes = VS.V[slug]
+    t["verse"] = dict(t["verse"], label=les, ref=res, text=tes)
     ol = []
     for o_en, o_es in zip(t.get("outlinks", []), s.get("outlinks", [])):
         url = ES_URL.get(o_en["url"])
@@ -117,7 +122,7 @@ def minutes(t): return max(2, round(words(t) / 200))
 
 def verse_url(L, v):
     if L == "en": return f"https://freescripture.org/bsb/{v['book']}/{v['ch']}/#v{v['v']}"
-    book = {"1-peter":"1 Peter","1-samuel":"1 Samuel","1-corinthians":"1 Corinthians"}.get(v["book"], v["book"].capitalize())
+    book = {"1-peter":"1 Peter","1-samuel":"1 Samuel","1-corinthians":"1 Corinthians","2-corinthians":"2 Corinthians","1-john":"1 John"}.get(v["book"], v["book"].capitalize())
     if book == "Psalms": book = "Psalm"
     ref = v["ref"].split(" ")[-1].replace("–", "-")
     return f"https://www.biblegateway.com/passage/?search={book.replace(' ', '+')}+{ref.replace(':', '%3A')}&version=DHH"
@@ -154,7 +159,7 @@ def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, qu
 {alt}
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#17132A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
@@ -173,7 +178,7 @@ def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, qu
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
-<script>(function(){{var s={{}};try{{s=JSON.parse(localStorage.getItem("ms-settings"))||{{}}}}catch(x){{}}var t=s.theme||"auto",h=new Date().getHours(),d=t==="dark"||(t==="auto"&&((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)||h>=21||h<6));document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-size",s.size||"m")}})()</script>
+<script>(function(){{var s={{}};try{{s=JSON.parse(localStorage.getItem("ms-settings"))||{{}}}}catch(x){{}}var t=s.theme||"auto",h=new Date().getHours(),d=t==="dark"||(t==="auto"&&(h>=21||h<6));document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-size",s.size||"m")}})()</script>
 {ld}
 </head>
 <body class="pg-{kind}">
@@ -184,6 +189,7 @@ def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, qu
 <div class="hdr-actions">
 {langlink}
 <button class="iconbtn" id="open-settings" type="button" data-open-settings aria-label="{e(U['settings_aria'])}">{icon("aa",20)}<span class="lab" aria-hidden="true">{e(U['set_short'])}</span></button>
+<button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="{e(U['to_dark'])}" data-l-dark="{e(U['to_dark'])}" data-l-light="{e(U['to_light'])}"><span class="i-moon">{icon("moon",19)}</span><span class="i-sun">{icon("sun",19)}</span></button>
 <a class="helpnow" href="{href(L,'@support')}">{icon("heart",18,2)}<span>{e(U['help_now'])}</span></a>
 </div>
 </div></header>
@@ -344,18 +350,20 @@ def home(L):
     for l, tgt, ic, tone in UIM.MOMENTS[L]:
         m += f'<a class="moment" href="{href(L,tgt)}"><span class="tile t-{tone}">{icon(ic,21)}</span><span>{e(l)}</span><span class="go">{icon("arrow",18)}</span></a>'
     m += f'<a class="moment urgent" href="{href(L,"@support")}"><span class="tile t-plum" style="background:color-mix(in srgb,var(--card) 70%,transparent)">{icon("phone",21)}</span><span><strong>{e(U["talk_now"])}</strong></span><span class="go">{icon("arrow",18)}</span></a>'
+    pop = "".join(f'<a href="{href(L,sl)}">{e(TOP[L][sl]["title"])}</a>' for sl in ("sleep-newborn","feeding","how-are-you-doing","recovery"))
     ages = "".join(f'<a class="chip" href="{href(L,"@topics#age-"+bid)}">{e(BANDS[L][bid][0])}</a>' for bid, n, note in D.BANDS)
-    v0 = ("He gently leads the nursing ewes.", "Isaiah 40:11", "https://freescripture.org/bsb/isaiah/40/#v11") if L == "en" else \
-         ("Guía con cuidado a las ovejas que están criando.", "Isaías 40:11", verse_url("es", dict(book="isaiah", ref="Isaías 40:11")))
+    hb, hch, hvv, hren, hres, hten, htes = VS.HOME[1]
+    v0 = (hten, hren, verse_url("en", dict(book=hb, ch=hch, v=hvv, ref=hren))) if L == "en" else \
+         (htes, hres + ", " + U["plain_words"], verse_url("es", dict(book=hb, ch=hch, v=hvv, ref=hres)))
     body = f'''<div class="wrap-home">
 <section class="hero fade"><h1 id="greet">{U["hello"]}</h1>
 <p>{e(U["tagline"])}</p>
 <p class="langline" lang="{'es' if L=='en' else 'en'}"><a href="{href('es' if L=='en' else 'en','/')}" hreflang="{'es' if L=='en' else 'en'}">{e(U["home_lang"])}</a></p>
 <div class="promise"><span>{icon("check",16)} {e(U["p_free"])}</span><span>{icon("check",16)} {e(U["p_noads"])}</span><span>{icon("check",16)} {e(U["p_nosign"])}</span><span>{icon("check",16)} {e(U["p_track"])}</span></div></section>
-<section class="sec" style="padding-top:18px" aria-labelledby="where"><h2 id="where" class="label" style="font-family:inherit">{e(U["where"])}</h2><div class="moments">{m}</div></section>
-<div class="home-tools"><section class="home-search" aria-labelledby="sh"><h2 id="sh" class="label" style="font-family:inherit">{e(U["search_h"])}</h2>{search_box(L)}</section>
+<div class="home-tools"><section class="home-search" aria-labelledby="sh"><h2 id="sh" class="label" style="font-family:inherit">{e(U["search_h"])}</h2>{search_box(L)}<p class="popular"><span>{e(U["popular"])}</span>{pop}</p></section>
 <section class="home-age" aria-labelledby="age"><h2 id="age" class="label" style="font-family:inherit">{e(U["by_age"])}</h2><div class="chips">{ages}</div></section></div>
-<section class="sec" style="padding-top:4px" aria-label="{e(U["more_aria"])}"><div class="rows grid">
+<section class="sec home-where" aria-labelledby="where"><h2 id="where" class="label" style="font-family:inherit">{e(U["where"])}</h2><div class="moments">{m}</div></section>
+<section class="sec home-more" aria-labelledby="more"><h2 id="more" class="label" style="font-family:inherit">{e(U["more_h"])}</h2><div class="rows grid">
 {row(href(L,"@for-you"),U["foryou_t"],U["foryou_d"],"sprout","plum","soft-plum")}
 {row(href(L,"@neurodivergent"),U["nd_t"],U["nd_d"],"hands","teal")}
 {row(href(L,"@find-help"),U["fh_t"],U["fh_d"],"pin","blue")}
@@ -426,7 +434,9 @@ def find_help_page(L):
 
 def support_page(L):
     U = UIM.UI[L]
-    vurl = "https://freescripture.org/bsb/psalms/34/#v18" if L == "en" else verse_url("es", dict(book="psalms", ref="Salmo 34:18"))
+    sb, sch, svv, sren, sres, slen, sles, sten, stes = VS.SUPPORT
+    U = dict(U, s_verse_ref=(sren if L == "en" else sres), s_verse_label=(slen if L == "en" else sles), s_verse_text=(sten if L == "en" else stes))
+    vurl = verse_url(L, dict(book=sb, ch=sch, v=svv, ref=U["s_verse_ref"]))
     vcite = e(U["s_verse_ref"]) + (f', {e(U["plain_words"])}' if U["plain_words"] else "")
     body = f'''<div class="wrap-support"><section class="sec" style="padding-bottom:14px"><span class="kicker" style="color:var(--plum)">{e(U["s_kicker"])}</span><h1 style="margin-top:8px">{e(U["s_h1"])}</h1>
 <p class="lede" style="margin-top:10px">{e(U["s_lede"])}</p></section>
@@ -575,14 +585,8 @@ def js_data(L):
     states = {}
     for c, n, m, ei in D.STATES:
         states[c] = {"n": state_name(L, c, n), "m": med_es(m) if L == "es" else m, "e": ei_es(ei) if L == "es" else ei}
-    if L == "en":
-        hv = [{"t":"He gently leads the nursing ewes.","r":"Isaiah 40:11","u":"https://freescripture.org/bsb/isaiah/40/#v11"},
-              {"t":"The LORD is your keeper.","r":"Psalm 121:5","u":"https://freescripture.org/bsb/psalms/121/#v5"},
-              {"t":"I will lie down and sleep in peace.","r":"Psalm 4:8","u":"https://freescripture.org/bsb/psalms/4/#v8"}]
-    else:
-        hv = [{"t":"Guía con cuidado a las ovejas que están criando.","r":"Isaías 40:11","u":verse_url("es",dict(book="isaiah",ref="Isaías 40:11"))},
-              {"t":"El Señor es quien te cuida.","r":"Salmo 121:5","u":verse_url("es",dict(book="psalms",ref="Salmo 121:5"))},
-              {"t":"En paz me acuesto y me duermo.","r":"Salmo 4:8","u":verse_url("es",dict(book="psalms",ref="Salmo 4:8"))}]
+    hv = [{"t": (ten if L == "en" else tes), "r": (ren if L == "en" else res + ", " + UIM.UI["es"]["plain_words"]),
+           "u": verse_url(L, dict(book=b, ch=ch, v=vv, ref=(ren if L == "en" else res)))} for b, ch, vv, ren, res, ten, tes in VS.HOME]
     S = dict(JS_STR[L])
     if L == "es": S["dangerWords"] = DANGER_ES; S["heavyWords"] = HEAVY_ES
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",",":"))

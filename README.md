@@ -32,6 +32,24 @@ Live at https://mamashepherd.com
 - **The Spanish "Acerca de" (About) page says this plainly:** the Spanish was translated with AI help and has not been reviewed by a clinician or a certified translator.
 - **Review logs** are in `_build/es/` (`review_1-3.md`, `backtranslation_1-3.md`).
 
+## Colors, verses, and home page update (October 4, 2026, evening)
+
+- **Light mode shows by day.** "Auto" now means light from 6 a.m. to 9 p.m. and dark at night. A phone or computer set to dark mode no longer turns the site dark all day.
+- **New moon/sun button in the header** switches light and dark in one tap, on tablets and computers. On phones, it's in the Aa panel.
+- **New night colors:** a deep twilight plum in place of the brown. Every text color passes WCAG AA contrast, with the lowest at 6.4 to 1.
+- **New Bible verses on every page**, all listed in one file: `_build/verses.py`.
+  - Each verse is a complete, comforting thought that makes sense without knowing the chapter.
+  - English is Berean Standard Bible wording, checked word for word against freescripture.org.
+  - Spanish is retold in plain words, per the Spanish guide.
+- **Home page:**
+  - Search and "Browse by your baby's age" sit together in their own panel, right under the greeting.
+  - On computers, popular pages appear under the search box.
+  - On phones, the age buttons are one row you swipe sideways.
+  - The other cards have room to breathe.
+- **Smaller fixes:**
+  - The hotline line on "How are you doing?" no longer shows "(call or text) (free, day or night)".
+  - Search now knows mastitis, clogged ducts, and tantrums.
+
 ## Screen-size and readability update (October 4, 2026, later)
 
 - **Desktop and tablet layouts.** Phones look the same as before. On tablets, the "Where are you right now?" cards sit in two columns. On laptops:
