@@ -32,6 +32,27 @@ Live at https://mamashepherd.com
 - **The Spanish "Acerca de" (About) page says this plainly:** the Spanish was translated with AI help and has not been reviewed by a clinician or a certified translator.
 - **Review logs** are in `_build/es/` (`review_1-3.md`, `backtranslation_1-3.md`).
 
+## Screen-size and readability update (October 4, 2026, later)
+
+- **Desktop and tablet layouts.** Phones look the same as before. On tablets, the "Where are you right now?" cards sit in two columns. On laptops:
+  - the home page uses three columns
+  - topic pages keep a comfortable reading column, with an "On this page" sidebar and a Help now card that stays in view
+  - the Topics page has a "Jump to" list on the left
+  - Find help and the Flagstaff listings sit in a grid
+- **Bigger text adapts the layout.** Columns are sized in text units, so at larger text sizes the page drops to fewer, wider columns by itself.
+- **A fourth text size (150%)**, and the Aa button now says "Text size" ("Letra" in Spanish) on tablets and computers.
+- **Fixes:**
+  - The "Near Flagstaff" card showed for everyone. Now it shows only for northern Arizona ZIP codes.
+  - On the partner page, one press of Escape no longer leaves the site. It takes two quick presses.
+  - At large text sizes, the phone header no longer runs off the screen.
+  - The settings panel now scrolls on short screens.
+- **Search understands everyday words:**
+  - "sleeping a lot", "weepy", and "bleeding more than yesterday" now find the right pages
+  - "won't stop crying" goes straight to the crying steps on Help now
+  - crisis phrases show only the crisis help, with no topic links underneath
+- **Help now lists the Maternal Mental Health Hotline first**, then 988, then 911.
+- **The build now matches the live stylesheet.** Before this update, `_build/static/assets/site.css` was older than the live one, so a rebuild would have quietly undone the warmer dark mode.
+
 ## How to publish
 
 1. Copy everything in this folder over your local `mama-shepherd` folder.

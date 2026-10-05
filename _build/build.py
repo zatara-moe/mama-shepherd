@@ -16,7 +16,7 @@ OUT = os.environ.get("MS_OUT") or os.path.dirname(HERE)
 STATIC = os.path.join(HERE, "static")
 BASE = D.SITE["url"]
 TODAY = datetime.date(2026, 10, 4).isoformat()
-ASSET_V = "20261004b"
+ASSET_V = "20261004c"
 CHECKED = {"en": "October 2026", "es": "octubre de 2026"}
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -128,7 +128,7 @@ def nav(L):
     return [("home",U["nav_home"],href(L,"/"),"home"),("topics",U["nav_topics"],href(L,"@topics"),"book"),("for-you",U["nav_foryou"],href(L,"@for-you"),"sprout"),
             ("find-help",U["nav_find"],href(L,"@find-help"),"pin"),("support",U["nav_help"],href(L,"@support"),"heart")]
 
-def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, quick_exit=False, noindex=False):
+def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, quick_exit=False, noindex=False, kind="std"):
     U = UIM.UI[L]
     path = href(L, target); other = "es" if L == "en" else "en"; twin = href(other, target)
     canon = BASE + path
@@ -176,14 +176,14 @@ def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, qu
 <script>(function(){{var s={{}};try{{s=JSON.parse(localStorage.getItem("ms-settings"))||{{}}}}catch(x){{}}var t=s.theme||"auto",h=new Date().getHours(),d=t==="dark"||(t==="auto"&&((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)||h>=21||h<6));document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-size",s.size||"m")}})()</script>
 {ld}
 </head>
-<body>
+<body class="pg-{kind}">
 <a class="skip" href="#main">{e(U["skip"])}</a>
 <header class="hdr"><div class="hdr-in">
 <a class="mark" href="{href(L,'/')}" aria-label="{e(U['home_aria'])}">{LOGO}<span>Mama</span><b>Shepherd</b></a>
 <nav class="topnav" aria-label="{e(U['nav_main'])}">{topnav}</nav>
 <div class="hdr-actions">
 {langlink}
-<button class="iconbtn" id="open-settings" type="button" data-open-settings aria-label="{e(U['settings_aria'])}">{icon("aa",20)}</button>
+<button class="iconbtn" id="open-settings" type="button" data-open-settings aria-label="{e(U['settings_aria'])}">{icon("aa",20)}<span class="lab" aria-hidden="true">{e(U['set_short'])}</span></button>
 <a class="helpnow" href="{href(L,'@support')}">{icon("heart",18,2)}<span>{e(U['help_now'])}</span></a>
 </div>
 </div></header>
@@ -202,9 +202,10 @@ def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, qu
 <div class="panel">
 <h2 id="set-h">{e(U['set_title'])}</h2>
 <div class="grp"><p class="label">{e(U['set_size'])}</p><div class="seg">
-<button class="chip" type="button" data-set="size" data-val="m">A</button>
-<button class="chip" type="button" data-set="size" data-val="l" style="font-size:1.1rem">A</button>
-<button class="chip" type="button" data-set="size" data-val="xl" style="font-size:1.25rem">A</button></div></div>
+<button class="chip" type="button" data-set="size" data-val="m" aria-label="{e(U['size_m'])}">A</button>
+<button class="chip" type="button" data-set="size" data-val="l" style="font-size:1.1rem" aria-label="{e(U['size_l'])}">A</button>
+<button class="chip" type="button" data-set="size" data-val="xl" style="font-size:1.25rem" aria-label="{e(U['size_xl'])}">A</button>
+<button class="chip" type="button" data-set="size" data-val="xxl" style="font-size:1.45rem" aria-label="{e(U['size_xxl'])}">A</button></div></div>
 <div class="grp"><p class="label">{e(U['set_light'])}</p><div class="seg">
 <button class="chip" type="button" data-set="theme" data-val="auto">{e(U['set_auto'])} <small>{e(U['set_auto_note'])}</small></button>
 <button class="chip" type="button" data-set="theme" data-val="light">{e(U['set_lightv'])}</button>
@@ -284,10 +285,11 @@ def topic_page(L, slug):
     if t.get("safety"): jump.append(("call", U["when_call"]))
     if t.get("help"): jump.append(("near", U["help_near"]))
     P = []
-    P.append(f'<div class="wrap"><p class="crumbs"><a href="{c1u}">{e(c1)}</a> &rsaquo; <a href="{c2u}">{e(c2)}</a></p>')
+    P.append(f'<div class="wrap wrap-topic"><p class="crumbs"><a href="{c1u}">{e(c1)}</a> &rsaquo; <a href="{c2u}">{e(c2)}</a></p>')
     P.append(f'<header class="fade" style="margin-top:14px"><span class="kicker">{e(t["kicker"])}</span><h1 style="margin-top:8px">{e(t["title"])}</h1>')
     P.append(f'<div class="meta"><span>{icon("clock",16)} {minutes(t)} {e(U["min_read"])}</span><span>{icon("check",16)} {e(U["sources"])}: {e(t["knowSource"])}</span><span>{e(U["checked"])} {CHECKED[L]}</span></div></header>')
-    P.append(f'<section class="short" aria-labelledby="sv"><h2 id="sv">{e(U["short_version"])}</h2><ul>' + "".join(f"<li>{e(s)}</li>" for s in t["short"]) + "</ul></section>")
+    P.append('<div class="topic-grid"><div class="topic-main">')
+    P.append(f'<section class="short" id="short" aria-labelledby="sv"><h2 id="sv">{e(U["short_version"])}</h2><ul>' + "".join(f"<li>{e(s)}</li>" for s in t["short"]) + "</ul></section>")
     if t.get("safetyTop"):
         P.append(f'<div class="call top">{icon("phone",22)}<div><h2>{e(U["check_first"])}</h2><p>{e(t["safetyTop"])}</p></div></div>')
     P.append(f'<p class="reassure">{e(t["reassure"])}</p>')
@@ -321,6 +323,10 @@ def topic_page(L, slug):
             else: rows.append(row(href(L,"@find-help"), label, U["findhelp_row"], "pin", "blue"))
         P.append(f'<section class="next" aria-labelledby="nx"><span class="kicker" id="nx">{e(U["what_next"])}</span><p style="margin:10px 0 16px;color:var(--ink2)">{e(t["next"]["note"])}</p><div class="rows">{"".join(rows)}</div></section>')
     P.append(f'<div class="tools"><button class="chip" type="button" data-share>{icon("share",17)}<span class="lbl">{e(U["send_page"])}</span></button><button class="chip" type="button" data-print>{icon("print",17)}<span>{e(U["print_save"])}</span></button><a class="chip" href="{href(L,"@topics")}">{e(U["all_topics"])}</a></div></div>')
+    side_jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in [("sv", U["short_version"])] + jump)
+    P.append(f'<aside class="topic-side"><div class="side-in"><nav class="side-nav" aria-label="{e(U["on_page"])}"><p class="label">{e(U["on_page"])}</p>{side_jump}</nav>'
+             f'<div class="side-help"><p class="t">{e(U["side_help_t"])}</p><p class="d">{e(U["side_help_d"])}</p><a class="helpnow" href="{href(L,"@support")}">{icon("heart",18,2)}<span>{e(U["help_now"])}</span></a></div>'
+             f'<div class="side-tools"><button class="chip" type="button" data-share>{icon("share",17)}<span class="lbl">{e(U["send_page"])}</span></button><button class="chip" type="button" data-print>{icon("print",17)}<span>{e(U["print_save"])}</span></button><a class="chip" href="{href(L,"@topics")}">{e(U["all_topics"])}</a></div></div></aside></div></div>')
     url = BASE + href(L, slug)
     ld = {"@context":"https://schema.org","@graph":[
         {"@type":"WebPage","@id":url,"url":url,"name":t["title"],"headline":t.get("seo_title", t["title"]),"description":t["desc"],
@@ -329,7 +335,7 @@ def topic_page(L, slug):
         crumbs_ld([("Mama Shepherd", href(L,"/")),(c1,c1u),(c2,c2u.split("#")[0]),(t["title"],href(L,slug))]),
         org_ld(), {"@type":"WebSite","@id":BASE+"/#site","name":"Mama Shepherd","url":BASE+"/"}]}
     return page(L, slug, t.get("seo_title", t["title"]) + " | Mama Shepherd", t["desc"], "\n".join(P),
-                active="for-you" if t["group"] != "baby" else "topics", jsonld=ld, og_title=t["title"], quick_exit=(slug == "partner"))
+                active="for-you" if t["group"] != "baby" else "topics", jsonld=ld, og_title=t["title"], quick_exit=(slug == "partner"), kind="topic")
 
 # ───────────────────────── hubs ─────────────────────────
 def home(L):
@@ -341,15 +347,15 @@ def home(L):
     ages = "".join(f'<a class="chip" href="{href(L,"@topics#age-"+bid)}">{e(BANDS[L][bid][0])}</a>' for bid, n, note in D.BANDS)
     v0 = ("He gently leads the nursing ewes.", "Isaiah 40:11", "https://freescripture.org/bsb/isaiah/40/#v11") if L == "en" else \
          ("Guía con cuidado a las ovejas que están criando.", "Isaías 40:11", verse_url("es", dict(book="isaiah", ref="Isaías 40:11")))
-    body = f'''<div class="wrap-narrow">
+    body = f'''<div class="wrap-home">
 <section class="hero fade"><h1 id="greet">{U["hello"]}</h1>
 <p>{e(U["tagline"])}</p>
 <p class="langline" lang="{'es' if L=='en' else 'en'}"><a href="{href('es' if L=='en' else 'en','/')}" hreflang="{'es' if L=='en' else 'en'}">{e(U["home_lang"])}</a></p>
 <div class="promise"><span>{icon("check",16)} {e(U["p_free"])}</span><span>{icon("check",16)} {e(U["p_noads"])}</span><span>{icon("check",16)} {e(U["p_nosign"])}</span><span>{icon("check",16)} {e(U["p_track"])}</span></div></section>
 <section class="sec" style="padding-top:18px" aria-labelledby="where"><h2 id="where" class="label" style="font-family:inherit">{e(U["where"])}</h2><div class="moments">{m}</div></section>
-<section style="padding:4px 0 8px">{search_box(L)}</section>
-<section class="sec" aria-labelledby="age"><h2 id="age" class="label" style="font-family:inherit">{e(U["by_age"])}</h2><div class="chips">{ages}</div></section>
-<section class="sec" style="padding-top:4px" aria-label="{e(U["more_aria"])}"><div class="rows">
+<div class="home-tools"><section class="home-search" aria-labelledby="sh"><h2 id="sh" class="label" style="font-family:inherit">{e(U["search_h"])}</h2>{search_box(L)}</section>
+<section class="home-age" aria-labelledby="age"><h2 id="age" class="label" style="font-family:inherit">{e(U["by_age"])}</h2><div class="chips">{ages}</div></section></div>
+<section class="sec" style="padding-top:4px" aria-label="{e(U["more_aria"])}"><div class="rows grid">
 {row(href(L,"@for-you"),U["foryou_t"],U["foryou_d"],"sprout","plum","soft-plum")}
 {row(href(L,"@neurodivergent"),U["nd_t"],U["nd_d"],"hands","teal")}
 {row(href(L,"@find-help"),U["fh_t"],U["fh_d"],"pin","blue")}
@@ -357,7 +363,7 @@ def home(L):
 <aside class="verse" id="hverse" aria-label="{e(U["verse_aria"])}"><blockquote><q>{e(v0[0])}</q></blockquote><a href="{v0[2]}" rel="noopener">{e(v0[1])}</a></aside>
 </div>'''
     ld = {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":BASE+"/#site","name":"Mama Shepherd","url":BASE+"/","description":D.SITE["tagline"],"publisher":{"@id":BASE+"/#org"},"inLanguage":["en-US","es-US"]},org_ld()]}
-    return page(L, "/", U["home_title"], U["home_desc"], body, active="home", jsonld=ld, og_title="Mama Shepherd")
+    return page(L, "/", U["home_title"], U["home_desc"], body, active="home", jsonld=ld, og_title="Mama Shepherd", kind="home")
 
 def topics_page(L):
     U = UIM.UI[L]
@@ -365,23 +371,25 @@ def topics_page(L):
     bands = ""
     for bid, n, note in D.BANDS:
         name, nt = BANDS[L][bid]
-        bands += f'<div id="age-{bid}" style="scroll-margin-top:80px;margin-top:22px"><h3 style="margin-bottom:10px">{e(name)} <span class="muted" style="font-family:Atkinson,sans-serif;font-size:.95rem;font-weight:400">· {e(nt)}</span></h3><div class="rows">' + "".join(topic_row(L, s) for s in D.BAND_TOPICS[bid]) + "</div></div>"
+        bands += f'<div id="age-{bid}" style="scroll-margin-top:80px;margin-top:22px"><h3 style="margin-bottom:10px">{e(name)} <span class="muted" style="font-family:Atkinson,sans-serif;font-size:.95rem;font-weight:400">· {e(nt)}</span></h3><div class="rows grid">' + "".join(topic_row(L, s) for s in D.BAND_TOPICS[bid]) + "</div></div>"
     groups = ""
     for gid, n, d, slugs in D.GROUPS:
         gn, gd = GROUPS[L][gid]
-        groups += f'<section class="sec" id="{gid}" style="scroll-margin-top:70px"><h2>{e(gn)}</h2><p class="muted" style="margin:6px 0 14px">{e(gd)}</p><div class="rows">' + "".join(topic_row(L, s) for s in slugs) + "</div></section>"
-    body = f'''<div class="wrap"><section class="sec fade"><span class="kicker">{e(U["topics"])}</span><h1 style="margin-top:8px">{e(U["topics_h1"])}</h1><p class="lede" style="margin-top:10px">{e(U["topics_lede"])}</p>
-<div style="margin-top:16px">{search_box(L)}</div>{chips}</section>
+        groups += f'<section class="sec" id="{gid}" style="scroll-margin-top:70px"><h2>{e(gn)}</h2><p class="muted" style="margin:6px 0 14px">{e(gd)}</p><div class="rows grid">' + "".join(topic_row(L, s) for s in slugs) + "</div></section>"
+    side = f'<aside class="idx-side"><nav class="side-nav" aria-label="{e(U["topics"])}"><p class="label">{e(U["jump_to"])}</p><a href="#age">{e(U["first_year"])}</a>' + "".join(f'<a class="sub" href="#age-{bid}">{e(BANDS[L][bid][0])}</a>' for bid, n, note in D.BANDS) + "".join(f'<a href="#{gid}">{e(GROUPS[L][gid][0])}</a>' for gid, n, d, s in D.GROUPS) + '</nav></aside>'
+    body = f'''<div class="wrap-wide"><section class="sec fade idx-head"><span class="kicker">{e(U["topics"])}</span><h1 style="margin-top:8px">{e(U["topics_h1"])}</h1><p class="lede" style="margin-top:10px">{e(U["topics_lede"])}</p>
+<div style="margin-top:16px" class="idx-search">{search_box(L)}</div><div class="idx-chips">{chips}</div></section>
+<div class="idx-grid">{side}<div class="idx-main">
 <section class="sec" id="age" style="scroll-margin-top:70px;padding-top:0"><h2>{e(U["first_year"])}</h2><p class="muted" style="margin:6px 0 0">{e(U["first_year_d"])}</p>{bands}</section>
-{groups}</div>'''
-    return page(L, "@topics", U["topics_title"], U["topics_desc"], body, active="topics",
+{groups}</div></div></div>'''
+    return page(L, "@topics", U["topics_title"], U["topics_desc"], body, active="topics", kind="wide",
                 jsonld={"@context":"https://schema.org","@graph":[crumbs_ld([("Mama Shepherd",href(L,"/")),(U["topics"],href(L,"@topics"))]),{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+href(L,s),"name":TOP[L][s]["title"]} for i,s in enumerate(TOP[L])]}]})
 
 def for_you_page(L):
     U = UIM.UI[L]; g = {x[0]: x for x in D.GROUPS}
-    def grp(gid): gn, gd = GROUPS[L][gid]; return f'<section class="sec"><h2>{e(gn)}</h2><p class="muted" style="margin:6px 0 14px">{e(gd)}</p><div class="rows">{"".join(topic_row(L, s) for s in g[gid][3])}</div></section>'
-    body = f'''<div class="wrap-narrow"><section class="hero fade"><span class="kicker">{e(U["foryou_t"])}</span><h1 style="margin-top:8px">{U["fy_h1"]}</h1><p>{e(U["fy_lede"])}</p></section>
-<section class="sec" style="padding-top:14px"><div class="rows">{"".join(topic_row(L, s) for s in g["for-you"][3])}</div></section>
+    def grp(gid): gn, gd = GROUPS[L][gid]; return f'<section class="sec"><h2>{e(gn)}</h2><p class="muted" style="margin:6px 0 14px">{e(gd)}</p><div class="rows grid">{"".join(topic_row(L, s) for s in g[gid][3])}</div></section>'
+    body = f'''<div class="wrap-mid"><section class="hero fade"><span class="kicker">{e(U["foryou_t"])}</span><h1 style="margin-top:8px">{U["fy_h1"]}</h1><p>{e(U["fy_lede"])}</p></section>
+<section class="sec" style="padding-top:14px"><div class="rows grid">{"".join(topic_row(L, s) for s in g["for-you"][3])}</div></section>
 {grp("nd-you")}{grp("hard")}
 <section class="sec" style="text-align:center"><p class="muted">{e(U["fy_need"])}</p><a class="helpnow" href="{href(L,"@support")}">{icon("heart",18,2)} {e(U["help_now"])}</a></section></div>'''
     return page(L, "@for-you", U["fy_title"], U["fy_desc"], body, active="for-you",
@@ -390,9 +398,9 @@ def for_you_page(L):
 def nd_page(L):
     U = UIM.UI[L]; g = {x[0]: x for x in D.GROUPS}
     mname, mblurb, murl = UIM.SISTER_ES["moex"] if L == "es" else ("MOEx", D.SISTERS["moex"]["blurb"], D.SISTERS["moex"]["url"] + "/")
-    body = f'''<div class="wrap-narrow"><section class="hero fade"><span class="kicker">{e(U["nd_kicker"])}</span><h1 style="margin-top:8px">{U["nd_h1"]}</h1><p>{e(U["nd_lede"])}</p></section>
-<section class="sec" id="child" style="padding-top:14px"><h2>{e(U["nd_child"])}</h2><p class="muted" style="margin:6px 0 14px">{e(GROUPS[L]["nd-child"][1])}</p><div class="rows">{"".join(topic_row(L, s) for s in g["nd-child"][3])}</div></section>
-<section class="sec" id="me"><h2>{e(U["nd_me"])}</h2><p class="muted" style="margin:6px 0 14px">{e(GROUPS[L]["nd-you"][1])}</p><div class="rows">{"".join(topic_row(L, s) for s in g["nd-you"][3])}</div></section>
+    body = f'''<div class="wrap-mid"><section class="hero fade"><span class="kicker">{e(U["nd_kicker"])}</span><h1 style="margin-top:8px">{U["nd_h1"]}</h1><p>{e(U["nd_lede"])}</p></section>
+<section class="sec" id="child" style="padding-top:14px"><h2>{e(U["nd_child"])}</h2><p class="muted" style="margin:6px 0 14px">{e(GROUPS[L]["nd-child"][1])}</p><div class="rows grid">{"".join(topic_row(L, s) for s in g["nd-child"][3])}</div></section>
+<section class="sec" id="me"><h2>{e(U["nd_me"])}</h2><p class="muted" style="margin:6px 0 14px">{e(GROUPS[L]["nd-you"][1])}</p><div class="rows grid">{"".join(topic_row(L, s) for s in g["nd-you"][3])}</div></section>
 <section class="sec"><h2 style="font-size:1.2rem;margin-bottom:12px">{e(U["nd_deeper"])}</h2>
 <a class="bridge" href="{murl}" rel="noopener"><span><span class="site">{e(U["sister_guide"])}</span><span class="t">MOEx: {e(mblurb)}</span></span>{icon("out",18)}</a></section></div>'''
     return page(L, "@neurodivergent", U["nd_title"], U["nd_desc"], body, active="for-you",
@@ -400,8 +408,8 @@ def nd_page(L):
 
 def find_help_page(L):
     U = UIM.UI[L]
-    sec = lambda title, keys: f'<section class="sec"><h2 style="margin-bottom:12px">{e(title)}</h2><div class="help">{"".join(help_item(L, k) for k in keys)}</div></section>'
-    body = f'''<div class="wrap"><section class="sec fade"><span class="kicker">{e(U["fh_kicker"])}</span><h1 style="margin-top:8px">{e(U["fh_h1"])}</h1>
+    sec = lambda title, keys: f'<section class="sec"><h2 style="margin-bottom:12px">{e(title)}</h2><div class="help grid">{"".join(help_item(L, k) for k in keys)}</div></section>'
+    body = f'''<div class="wrap-wide"><section class="sec fade fh-head"><span class="kicker">{e(U["fh_kicker"])}</span><h1 style="margin-top:8px">{e(U["fh_h1"])}</h1>
 <p class="lede" style="margin-top:10px">{e(U["fh_lede"])}</p>
 <div class="chips" style="margin-top:14px"><button class="chip on" type="button" data-open-settings data-focus-state>{icon("map",17,2)} <span data-place-label>{e(U["choose_state_btn"])}</span></button></div>
 {state_note(L, "ei", 'style="margin-top:14px"')}
@@ -413,22 +421,22 @@ def find_help_page(L):
 {sec(U["fh_child"], ["childcare"])}
 <section class="sec"><h2 style="margin-bottom:12px">{e(U["fh_local"])}</h2>
 <a class="bridge" href="{href(L,"@flagstaff")}"><span><span class="site">{e(U["fh_flag_s"])}</span><span class="t">{e(U["fh_flag_t"])}</span></span>{icon("arrow",18)}</a></section></div>'''
-    return page(L, "@find-help", U["fh_title"], U["fh_desc"], body, active="find-help",
+    return page(L, "@find-help", U["fh_title"], U["fh_desc"], body, active="find-help", kind="wide",
                 jsonld={"@context":"https://schema.org","@graph":[crumbs_ld([("Mama Shepherd",href(L,"/")),(U["fh_kicker"],href(L,"@find-help"))])]})
 
 def support_page(L):
     U = UIM.UI[L]
     vurl = "https://freescripture.org/bsb/psalms/34/#v18" if L == "en" else verse_url("es", dict(book="psalms", ref="Salmo 34:18"))
     vcite = e(U["s_verse_ref"]) + (f', {e(U["plain_words"])}' if U["plain_words"] else "")
-    body = f'''<div class="wrap-narrow"><section class="sec" style="padding-bottom:14px"><span class="kicker" style="color:var(--plum)">{e(U["s_kicker"])}</span><h1 style="margin-top:8px">{e(U["s_h1"])}</h1>
+    body = f'''<div class="wrap-support"><section class="sec" style="padding-bottom:14px"><span class="kicker" style="color:var(--plum)">{e(U["s_kicker"])}</span><h1 style="margin-top:8px">{e(U["s_h1"])}</h1>
 <p class="lede" style="margin-top:10px">{e(U["s_lede"])}</p></section>
 <section class="crisis" aria-labelledby="now"><h2 id="now">{e(U["s_now"])}</h2><p style="color:var(--ink2)">{e(U["s_now_d"])}</p>
 <div class="help">
-<div class="helpi"><span class="t">{U["s_988_t"]}</span><span class="d">{e(U["s_988_d"])}</span><div class="acts"><a class="act primary" href="tel:988">{icon("phone",16,2)} {e(U["s_call988"])}</a><a class="act" href="sms:988">{icon("text",16,2)} {e(U["s_text988"])}</a></div></div>
 <div class="helpi"><span class="t">{e(U["s_mm_t"])}</span><span class="d">{e(U["s_mm_d"])}</span><div class="acts"><a class="act primary" href="tel:18338526262">{icon("phone",16,2)} {e(U["call"])} 1-833-852-6262</a><a class="act" href="sms:18338526262">{icon("text",16,2)} {e(U["text"])}</a></div></div>
+<div class="helpi"><span class="t">{U["s_988_t"]}</span><span class="d">{e(U["s_988_d"])}</span><div class="acts"><a class="act primary" href="tel:988">{icon("phone",16,2)} {e(U["s_call988"])}</a><a class="act" href="sms:988">{icon("text",16,2)} {e(U["s_text988"])}</a></div></div>
 <div class="helpi"><span class="t">{e(U["s_911_t"])}</span><span class="d">{e(U["s_911_d"])}</span><div class="acts"><a class="act primary" href="tel:911">{icon("phone",16,2)} {e(U["s_call911"])}</a></div></div>
 </div></section>
-<section class="sec"><div class="box"><h2 style="font-size:1.2rem;margin-bottom:8px">{e(U["s_cry_h"])}</h2>
+<section class="sec" id="crying" style="scroll-margin-top:80px"><div class="box"><h2 style="font-size:1.2rem;margin-bottom:8px">{e(U["s_cry_h"])}</h2>
 <ol style="margin:0;padding-left:1.2em"><li>{e(U["s_cry_1"])}</li><li>{e(U["s_cry_2"])}</li><li>{e(U["s_cry_3"])}</li></ol>
 <p style="margin:10px 0 0">{U["s_cry_never"]}</p></div></section>
 <section class="sec" style="padding-top:0"><h2 style="font-size:1.2rem;margin-bottom:12px">{e(U["s_notemerg"])}</h2><div class="help">{help_item(L,"psi")}{help_item(L,"dv")}
@@ -478,13 +486,13 @@ def flagstaff_page(L):
         items += f'<article class="res" data-c="{e(r["cat"])}"><h3>{e(r["name"])}<span class="badge {bc}">{b}</span></h3><p>{e(r["desc"])}</p><p class="where">{e(r["addr"])}{" · " + e(r["note"]) if r.get("note") else ""}</p>{mo}<div class="acts" style="margin-top:10px">{acts}</div></article>'
     chips = "".join(f'<button class="chip" type="button" data-cat="{e(c)}" data-slug="{CAT_SLUG[c]}" aria-pressed="{str(c=="All").lower()}">{e(CAT_ES[c] if L=="es" else c)}</button>' for c in OLD["CATS"])
     note = f'<p class="state-note" style="margin-top:14px">{e(U["fl_lang_note"])}</p>' if U["fl_lang_note"] else ""
-    body = f'''<div class="wrap"><section class="sec fade"><p class="crumbs" style="padding:0 0 10px"><a href="{href(L,"@find-help")}">{e(U["nav_find"])}</a> &rsaquo; {e(U["fl_crumb"])}</p><span class="kicker">{e(U["fl_kicker"])}</span><h1 style="margin-top:8px">{e(U["fl_h1"])}</h1>
+    body = f'''<div class="wrap-wide"><section class="sec fade fh-head"><p class="crumbs" style="padding:0 0 10px"><a href="{href(L,"@find-help")}">{e(U["nav_find"])}</a> &rsaquo; {e(U["fl_crumb"])}</p><span class="kicker">{e(U["fl_kicker"])}</span><h1 style="margin-top:8px">{e(U["fl_h1"])}</h1>
 <p class="lede" style="margin-top:10px">{e(U["fl_lede"])}</p>{note}
 <div class="call top">{icon("phone",22)}<div><h2>{e(U["fl_crisis_h"])}</h2><p>{U["fl_crisis"]}</p></div></div></section>
 <section style="padding-bottom:10px"><label class="sr" for="dir-q">{e(U["fl_search"])}</label><div class="sbox">{icon("search",19)}<input id="dir-q" type="search" placeholder="{e(U["fl_search_ph"])}"></div>
 <div class="chips" style="margin-top:12px" role="group" aria-label="{e(U["fl_filter"])}">{chips}</div></section>
-<section class="sec" style="padding-top:10px"><div class="dir" id="dir">{items}</div><p id="dir-empty" class="muted" hidden>{e(U["fl_empty"])}</p></section></div>'''
-    return page(L, "@flagstaff", U["fl_title"], U["fl_desc"], body, active="find-help",
+<section class="sec" style="padding-top:10px"><div class="dir grid" id="dir">{items}</div><p id="dir-empty" class="muted" hidden>{e(U["fl_empty"])}</p></section></div>'''
+    return page(L, "@flagstaff", U["fl_title"], U["fl_desc"], body, active="find-help", kind="wide",
                 jsonld={"@context":"https://schema.org","@graph":[crumbs_ld([("Mama Shepherd",href(L,"/")),(U["nav_find"],href(L,"@find-help")),("Flagstaff",href(L,"@flagstaff"))])]})
 OLD_DIR_DESC = {r["name"]: r["desc"] for r in OLD["DIR"]}
 
@@ -524,7 +532,8 @@ JS_STR = {
    eiYours="Your state's program", searchNear="Search near {z}", searchZip="Search by ZIP", chooseState="Choose your state",
    danger='<span class="t">You deserve help right now.</span><span class="s">Call or text <a href="tel:988">988</a> any hour, or the Maternal Mental Health Hotline at <a href="tel:18338526262">1-833-852-6262</a>. If you or your baby are in danger, call <a href="tel:911">911</a>.</span>',
    heavy='<span class="t">Some days need a real voice.</span><span class="s">People who understand this season answer day and night. Go to Help now &rarr;</span>',
-   none="Nothing matched. Try one word, like sleep, lonely, or school.", copied="Link copied", support="/support"),
+   none="Nothing matched. Try one word, like sleep, lonely, or school.", copied="Link copied", support="/support",
+   cry='<span class="t">If the crying is too much right now</span><span class="s">Put baby down safely, step away, and breathe. Three steps that help &rarr;</span>', cryUrl="/support#crying"),
  "es": dict(greet=["¿Despierta en la noche, mamá?","Buenos días, mamá.","Buenas tardes, mamá.","Buenas noches, mamá."],
    noState='Cada estado tiene estos programas con otros nombres. <button type="button" data-open-settings data-focus-state>Elige tu estado</button> para ver los tuyos.',
    ei='En {n}, el programa gratis de intervención temprana para niños menores de 3 años se llama <strong>{e}</strong>. Puedes llamar tú misma; el sitio puede estar en inglés. <button type="button" data-open-settings data-focus-state>Cambiar estado</button>',
@@ -533,7 +542,8 @@ JS_STR = {
    eiYours="El programa de tu estado", searchNear="Buscar cerca de {z}", searchZip="Buscar por código postal", chooseState="Elige tu estado",
    danger='<span class="t">Mereces ayuda ahora mismo.</span><span class="s">Llama o envía un texto al <a href="tel:988">988</a> a cualquier hora (para español, marca 2), o a la Línea Nacional de Asistencia a la Salud Mental Materna al <a href="tel:18338526262">1-833-852-6262</a>. Si tú o tu bebé están en peligro, llama al <a href="tel:911">911</a>.</span>',
    heavy='<span class="t">Hay días en que hace falta una voz de verdad.</span><span class="s">Personas que entienden esta etapa contestan de día y de noche. Ve a Ayuda ya &rarr;</span>',
-   none="No encontramos nada. Prueba una sola palabra, como sueño, sola o escuela.", copied="Enlace copiado", support="/es/ayuda-ya"),
+   none="No encontramos nada. Prueba una sola palabra, como sueño, sola o escuela.", copied="Enlace copiado", support="/es/ayuda-ya",
+   cry='<span class="t">Si el llanto ya es demasiado</span><span class="s">Acuesta al bebé en un lugar seguro, aléjate un momento y respira. Tres pasos que ayudan &rarr;</span>', cryUrl="/es/ayuda-ya#crying"),
 }
 DANGER_ES = ["matarme","quiero morir","quiero morirme","me quiero morir","no quiero vivir","no quiero estar aqui","quitarme la vida","suicid","hacerme dano","hacerme daño","lastimarme","hacerle dano al bebe","hacerle daño al bebé","lastimar al bebe","lastimar al bebé","lastimar a mi bebe","lastimar a mi bebé","mejor sin mi","mejor sin mí","sacudir al bebe","sacudir al bebé"]
 HEAVY_ES = ["no estoy bien","no puedo mas","no puedo más","deprimida","depresion","depresión","ansiedad","panico","pánico","sola","soledad","abrumada","agotada","llorando","lloro todo","pensamientos","rabia","desesperada","sin esperanza","no aguanto","triste","tristeza"]

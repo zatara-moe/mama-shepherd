@@ -27,25 +27,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261004b">
+<link rel="stylesheet" href="/assets/site.css?v=20261004c">
 <script>(function(){var s={};try{s=JSON.parse(localStorage.getItem("ms-settings"))||{}}catch(x){}var t=s.theme||"auto",h=new Date().getHours(),d=t==="dark"||(t==="auto"&&((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)||h>=21||h<6));document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-size",s.size||"m")})()</script>
 
 </head>
-<body>
+<body class="pg-std">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="hdr-in">
 <a class="mark" href="/" aria-label="Mama Shepherd home"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--tealBg)"/><path d="M32 47s-13-8.2-13-18.2a7.2 7.2 0 0 1 13-4.1 7.2 7.2 0 0 1 13 4.1C45 38.8 32 47 32 47z" fill="none" stroke="var(--teal)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="26" r="2.6" fill="var(--blue)"/></svg><span>Mama</span><b>Shepherd</b></a>
 <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/topics">Topics</a><a href="/for-you">For you</a><a href="/find-help">Find help</a></nav>
 <div class="hdr-actions">
 
-<button class="iconbtn" id="open-settings" type="button" data-open-settings aria-label="Reading and place settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16 16.5h5"/></svg></button>
+<button class="iconbtn" id="open-settings" type="button" data-open-settings aria-label="Reading and place settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16 16.5h5"/></svg><span class="lab" aria-hidden="true">Text size</span></button>
 <a class="helpnow" href="/support"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a4 4 0 017-2 4 4 0 017 2c0 5.5-7 11-7 11z"/></svg><span>Help now</span></a>
 </div>
 </div></header>
 <main id="main">
 <div class="wrap-narrow"><section class="hero"><h1>This page wandered off.</h1><p>That is alright. Let&#x27;s get you back to where the help is.</p><div style="margin-top:20px"><form class="search" data-search role="search" action="/topics">
 <label class="sr" for="q">Search Mama Shepherd</label>
-<div class="sbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" name="q" type="search" autocomplete="off" placeholder="Search: sleep, lonely, IEP, touched out…"></div>
+<div class="sbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" name="q" type="search" autocomplete="off" placeholder="Search: sleep, feeding, crying, lonely…"></div>
 <div class="sres" hidden aria-live="polite"></div></form></div>
 <p style="margin-top:20px"><a class="chip on" href="/">Take me home</a></p>
 <p lang="es" style="margin-top:22px">Esta página se perdió. <a href="/es">Llévame al inicio</a></p></section></div>
@@ -62,9 +62,10 @@
 <div class="panel">
 <h2 id="set-h">Make it easier to read</h2>
 <div class="grp"><p class="label">Text size</p><div class="seg">
-<button class="chip" type="button" data-set="size" data-val="m">A</button>
-<button class="chip" type="button" data-set="size" data-val="l" style="font-size:1.1rem">A</button>
-<button class="chip" type="button" data-set="size" data-val="xl" style="font-size:1.25rem">A</button></div></div>
+<button class="chip" type="button" data-set="size" data-val="m" aria-label="Regular text">A</button>
+<button class="chip" type="button" data-set="size" data-val="l" style="font-size:1.1rem" aria-label="Large text">A</button>
+<button class="chip" type="button" data-set="size" data-val="xl" style="font-size:1.25rem" aria-label="Larger text">A</button>
+<button class="chip" type="button" data-set="size" data-val="xxl" style="font-size:1.45rem" aria-label="Largest text">A</button></div></div>
 <div class="grp"><p class="label">Light</p><div class="seg">
 <button class="chip" type="button" data-set="theme" data-val="auto">Auto <small>(dark at night)</small></button>
 <button class="chip" type="button" data-set="theme" data-val="light">Light</button>
@@ -78,7 +79,7 @@
 <button class="chip on" type="button" data-close style="width:100%;justify-content:center">Done</button>
 </div></div>
 
-<script src="/assets/data.js?v=20261004b"></script>
-<script src="/assets/site.js?v=20261004b"></script>
+<script src="/assets/data.js?v=20261004c"></script>
+<script src="/assets/site.js?v=20261004c"></script>
 </body>
 </html>
