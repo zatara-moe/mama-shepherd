@@ -299,7 +299,7 @@ NEW_TOPICS = {
   verse=dict(label="For the long haul", ref="Isaiah 40:29", book="isaiah", ch=40, v=29, text="He gives power to the faint and increases the strength of the weak."),
   bridges=[
     dict(site="moex", path="/toolkit/right-now", label="We're in a hard moment"),
-    dict(site="dlc", path="/pray/for/", label="Two-minute prayers for what you're carrying"),
+    dict(site="dlc", path="/pray/for/", path_es="/es/oracion/", label="Two-minute prayers for what you're carrying"),
   ],
   help=["211","findhelp","p2p"],
   next=dict(note="If faith has been part of how you carry this, there is a page for church and family faith when your child needs things to work differently.", paths=[("Church when your child can't sit still","church-and-your-child"),("How are you doing?","how-are-you-doing")]),
@@ -334,7 +334,7 @@ NEW_TOPICS = {
   bridges=[
     dict(site="dlc", path="/families", label="Faith at home: bedtime prayers, mealtime grace, and the seasons"),
     dict(site="dlc", path="/church/", label="Daily prayer and this week's Gospel, from anywhere"),
-    dict(site="dlc", path="/learn/what-to-expect", label="What happens at church, part by part, and how loud and busy each part is"),
+    dict(site="dlc", path="/learn/what-to-expect", path_es="/es/que-esperar/", label="What happens at church, part by part, and how loud and busy each part is"),
     dict(site="fablepixels", path="/", label="Play-it-yourself Bible stories for younger kids"),
     dict(site="lw", path="/", label="Luther, the catechism, and the faith for older kids"),
   ],
@@ -410,7 +410,7 @@ NEW_TOPICS = {
   ],
   safety="Call your doctor if you have heavy bleeding (soaking a pad an hour), a fever, or severe pain after a loss. Grief can tip into depression. If you cannot function, or have thoughts of not wanting to live, call or text 988 any hour, or call 911.",
   verse=dict(label="For grief", ref="John 11:35", book="john", ch=11, v=35, text="Jesus wept."),
-  bridges=[dict(site="dlc", path="/pray/for/", label="Two-minute prayers, including for grief")],
+  bridges=[dict(site="dlc", path="/pray/for/", path_es="/es/oracion/", label="Two-minute prayers, including for grief")],
   help=["psi"],
   next=dict(note="When you are ready, and only then.", paths=[("How are you doing?","how-are-you-doing"),("Help right now","support")]),
   kw="miscarriage stillbirth loss baby died infant loss grief ectopic pregnancy loss angel baby termination tfmr",

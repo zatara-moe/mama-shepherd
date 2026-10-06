@@ -276,7 +276,7 @@ SISTER_ES = {
   "moex": ("MOEx", "Una guía gratis para niños, adolescentes y adultos autistas, y para las familias que los quieren, en español e inglés.", "https://www.ilovemoe.com/es"),
   "fs": ("Free Scripture", "La Biblia completa en traducciones gratis (en inglés).", "https://freescripture.org"),
   "lw": ("Luther's World", "Lutero, el catecismo y la fe luterana, paso a paso. Bueno para la confirmación y niños mayores.", "https://luthersworld.com"),
-  "dlc": ("Digital Lutheran Church", "Oración diaria, el Evangelio de la semana y oraciones cortas para lo que cargas (en inglés).", "https://digitallutheranchurch.com"),
+  "dlc": ("Digital Lutheran Church", "Oraciones cortas para lo que cargas y qué pasa en la iglesia el domingo, en español. Lo demás, en inglés.", "https://digitallutheranchurch.com/es/"),
   "fablepixels": ("FablePixels", "Historias de la Biblia para niños de 4 a 12 años, donde ellos eligen (en inglés).", "https://fablepixels.com"),
   "hfa": ("Hope for Americans", "El hogar de todos estos recursos gratis.", "https://hopeforamericans.net"),
 }
