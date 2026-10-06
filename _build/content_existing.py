@@ -71,6 +71,7 @@ BRIDGES = {
  "wondering":[dict(site="moex",path="/wondering",label="I'm starting to wonder"),dict(site="moex",path="/early-signs",label="Early signs of autism, explained gently")],
  "mentalHealth02":[dict(site="dlc",path="/pray/for/",label="Two-minute prayers for anxiety and what you're carrying")],
  "olderKids":[dict(site="fablepixels",path="/stories.html",label="Bible stories an older child can play through while you feed the baby")],
+ "gettingReady":[dict(site="dlc",path="/pray/for/a-new-baby",label="A prayer to welcome your baby"),dict(site="dlc",path="/about/baptism",label="Thinking about baptism? What it is, in plain words")],
 }
 
 SEO = {

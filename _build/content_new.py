@@ -334,6 +334,7 @@ NEW_TOPICS = {
   bridges=[
     dict(site="dlc", path="/families", label="Faith at home: bedtime prayers, mealtime grace, and the seasons"),
     dict(site="dlc", path="/church/", label="Daily prayer and this week's Gospel, from anywhere"),
+    dict(site="dlc", path="/learn/what-to-expect", label="What happens at church, part by part, and how loud and busy each part is"),
     dict(site="fablepixels", path="/", label="Play-it-yourself Bible stories for younger kids"),
     dict(site="lw", path="/", label="Luther, the catechism, and the faith for older kids"),
   ],
