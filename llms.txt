@@ -9,6 +9,9 @@ Every topic page starts with a three-line short version, then explains what to k
 - [Ayuda ya, en español](https://mamashepherd.com/es/ayuda-ya)
 - [Find help where you live](https://mamashepherd.com/find-help)
 
+## Watch
+- [Watch: short videos that show, not just tell](https://mamashepherd.com/watch): 41 short videos from hospitals, the CDC, the AAP, Postpartum Support International, Understood, and other official channels, matched to the topic pages: a real latch, safe sleep, postpartum depression, 988, ADHD, IEPs, the NICU. Nothing loads from YouTube until you press play.
+
 ## The first year
 - [Feeding your baby](https://mamashepherd.com/feeding): How often newborns eat, signs feeding is going well, latch help, and when to call the pediatrician. Plain answers from CDC and AAP guidance.
 - [Sleep in the early weeks](https://mamashepherd.com/sleep-newborn): How much newborns sleep, why they wake so often, and the safe sleep basics every parent needs, based on AAP and CDC guidance.

@@ -200,3 +200,25 @@
     filter();
   }
 })();
+
+/* ── video cards (Watch page and "See it" sections): nothing from YouTube loads until play ── */
+(function () {
+  function settings() { try { return JSON.parse(localStorage.getItem("ms-settings")) || {}; } catch (e) { return {}; } }
+  function play(a) {
+    var id = a.closest(".vid").getAttribute("data-id"), f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    f.title = (a.getAttribute("aria-label") || "Video").replace(/^Play /, "");
+    f.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
+    f.setAttribute("allowfullscreen", ""); f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    a.replaceWith(f); f.focus();
+  }
+  document.addEventListener("click", function (e) { var a = e.target.closest("[data-play]"); if (!a) return; e.preventDefault(); play(a); });
+  window.msPreviews = function (on) {
+    document.querySelectorAll(".vid .ph").forEach(function (p) {
+      var img = p.querySelector("img");
+      if (on && !img) { img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = "https://i.ytimg.com/vi/" + p.closest(".vid").getAttribute("data-id") + "/hqdefault.jpg"; p.insertBefore(img, p.firstChild.nextSibling); }
+      else if (!on && img) { img.remove(); }
+    });
+  };
+  if (settings().previews && document.querySelector(".vid")) window.msPreviews(true);
+})();

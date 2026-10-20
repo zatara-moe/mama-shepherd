@@ -1,192 +1,109 @@
 # Mama Shepherd
 
-Free, plain help for mothers — English and Spanish — from the first weeks through the school years.
-A free resource from **Hope for Americans**, rooted in the Lutheran tradition.
+Free, plain help for mothers, in English and Spanish, from the first weeks through the school years. A free resource from Hope for Americans, rooted in the Lutheran tradition.
 
-🌐 **Live site:** https://mamashepherd.com
+Live at https://mamashepherd.com
 
----
+## What's in this release (national edition, October 2026)
 
-## Quick links
+- **39 English pages, each with its own link**: home, 30 topic pages, Topics, For you, Different wiring, Find help, Help now, the Flagstaff edition, About, and 404.
+- **12 new topics**: neurodivergent moms (3), moms of kids with autism, ADHD, or dyslexia (7, including school and IEPs, and church), and hard seasons (NICU, hard birth, loss).
+- **Every topic starts with a three-line short version** and shows its reading time and sources.
+- **Choose your state** (the Aa button): pages then show what your state calls Medicaid and its early intervention program. An optional ZIP code powers "help near you" searches. Both are saved only on the visitor's device.
+- **Help now** is in the header on every page, with 988, the Maternal Mental Health Hotline, 911, and what to do if the crying is too much.
+- **Bible verses**: Berean Standard Bible wording, each linking to Free Scripture.
+- **Easier to read**: three text sizes, and dark mode that turns on at night by itself. Meets WCAG AA contrast and works without JavaScript.
+- **Privacy**: no ads, accounts, analytics, or cookies. Fonts are hosted on this site.
+- **Search and AI assistants**: per-page titles and descriptions, structured data, `sitemap.xml`, `robots.txt`, and `llms.txt`.
 
-| I want to… | Go to |
-|---|---|
-| Push the site to Vercel | [How to publish](#how-to-publish) |
-| Edit words or topics | [How to change content](#how-to-change-content-later) |
-| Rebuild all 78 pages | [Rebuild the site](#rebuilding-the-site) |
-| Bump the cache version | [Cache & asset version](#cache--asset-version) |
-| Check before going live | [Review checklist](#review-before-launch) |
+## Watch page (added October 19, 2026)
 
----
+- **New `/watch` page**: 41 short videos from official channels (children's hospitals, CDC, AAP, NICHD, Postpartum Support International, HRSA, SAMHSA, Understood, Child Mind Institute, TED, Lutheran Hour Ministries), grouped the same way as Topics and linked to the page where you can read more.
+- **Privacy kept**: nothing from YouTube loads until the visitor presses play (then the video plays from `youtube-nocookie.com`). Preview pictures are off by default; a "Show previews" button turns them on and remembers the choice on the device. Without JavaScript, each card is a plain link to the video on YouTube. The About page's privacy section says this.
+- **Linked from**: the desktop top nav, the footer, and a "Watch" card on the home page. Added to `sitemap.xml` and `llms.txt`. Structured data: `CollectionPage` + `ItemList` of `VideoObject`.
+- **Night colors**: the twilight plum was replaced with a neutral near-black (`--paper:#0F1014`), per feedback that it read as brown.
+- **Build note**: `watch.html` was written by hand (`_build/` does not generate it yet). Its video list is in the page itself. The "Watch" links in the nav/footer/home were added to the built HTML; if `_build/build.py` is run again, add them there too.
+- **Videos linked throughout (October 19, later)**: 23 topic pages have a "See it" section after "From the experts" with up to three matching videos playing in place; "See it" is in the "On this page" sidebar and jump list. Help now has "What happens when you call" (988, Maternal Mental Health Hotline) and "Why the crying is like this" (PURPLE crying). For you, Different wiring, and Topics link to their filtered section of /watch. Each video's `VideoObject` schema is on the page where it appears, and `/watch#v-<id>` deep-links to one video. The video-card code moved to `site.js`; asset version bumped to `20261019`.
+- **No Spanish twin yet** (`/es/ver`). Several videos have official Spanish versions (Global Health Media, CDC Hear Her, NICHD, Nicklaus Children's); those IDs are noted in the build data.
+
+## Spanish edition (added October 4, 2026)
+
+- **Every page has a Spanish twin under `/es`**: 38 Spanish pages, with Spanish web addresses like `/es/como-estas` and `/es/ayuda-ya`. Each page links to its twin, and search engines are told which page is which language.
+- **Language switch:** the header on tablets and computers, the settings sheet (Aa), the footer, and a line at the top of the home page.
+- **Spanish help lines:** 988 (press 2, or text AYUDA), the Maternal Mental Health Hotline, PSI's Spanish text line, and the Spanish domestic violence site.
+- **Spanish search:** typing phrases like "quiero morirme" shows 988 and 911 right away.
+- **Links go to Spanish sources** when the source has a verified Spanish version. All other links say "(en inglés)".
+- **Bible verses** are retold "en palabras sencillas" (in plain words) and link to the Dios Habla Hoy translation. No published Spanish Bible is quoted, and no "Jehová" (the same rule as Luther's World).
+- **How it was checked, with no clinician:**
+  - an AI translation that follows one style guide and glossary (`_build/es/MS_ES_GUIDE.md`)
+  - a separate blind back-translation of every safety passage into English, compared line by line
+  - an independent bilingual review of the interface text
+  - automated checks that every phone number and warning survived
+- **The Spanish "Acerca de" (About) page says this plainly:** the Spanish was translated with AI help and has not been reviewed by a clinician or a certified translator.
+- **Review logs** are in `_build/es/` (`review_1-3.md`, `backtranslation_1-3.md`).
+
+## Colors, verses, and home page update (October 4, 2026, evening)
+
+- **Light mode shows by day.** "Auto" now means light from 6 a.m. to 9 p.m. and dark at night. A phone or computer set to dark mode no longer turns the site dark all day.
+- **New moon/sun button in the header** switches light and dark in one tap, on tablets and computers. On phones, it's in the Aa panel.
+- **New night colors:** a deep twilight plum in place of the brown. Every text color passes WCAG AA contrast, with the lowest at 6.4 to 1.
+- **New Bible verses on every page**, all listed in one file: `_build/verses.py`.
+  - Each verse is a complete, comforting thought that makes sense without knowing the chapter.
+  - English is Berean Standard Bible wording, checked word for word against freescripture.org.
+  - Spanish is retold in plain words, per the Spanish guide.
+- **Home page:**
+  - Search and "Browse by your baby's age" sit together in their own panel, right under the greeting.
+  - On computers, popular pages appear under the search box.
+  - On phones, the age buttons are one row you swipe sideways.
+  - The other cards have room to breathe.
+- **Smaller fixes:**
+  - The hotline line on "How are you doing?" no longer shows "(call or text) (free, day or night)".
+  - Search now knows mastitis, clogged ducts, and tantrums.
+
+## Screen-size and readability update (October 4, 2026, later)
+
+- **Desktop and tablet layouts.** Phones look the same as before. On tablets, the "Where are you right now?" cards sit in two columns. On laptops:
+  - the home page uses three columns
+  - topic pages keep a comfortable reading column, with an "On this page" sidebar and a Help now card that stays in view
+  - the Topics page has a "Jump to" list on the left
+  - Find help and the Flagstaff listings sit in a grid
+- **Bigger text adapts the layout.** Columns are sized in text units, so at larger text sizes the page drops to fewer, wider columns by itself.
+- **A fourth text size (150%)**, and the Aa button now says "Text size" ("Letra" in Spanish) on tablets and computers.
+- **Fixes:**
+  - The "Near Flagstaff" card showed for everyone. Now it shows only for northern Arizona ZIP codes.
+  - On the partner page, one press of Escape no longer leaves the site. It takes two quick presses.
+  - At large text sizes, the phone header no longer runs off the screen.
+  - The settings panel now scrolls on short screens.
+- **Search understands everyday words:**
+  - "sleeping a lot", "weepy", and "bleeding more than yesterday" now find the right pages
+  - "won't stop crying" goes straight to the crying steps on Help now
+  - crisis phrases show only the crisis help, with no topic links underneath
+- **Help now lists the Maternal Mental Health Hotline first**, then 988, then 911.
+- **The build now matches the live stylesheet.** Before this update, `_build/static/assets/site.css` was older than the live one, so a rebuild would have quietly undone the warmer dark mode.
 
 ## How to publish
 
-> **No build step needed.** All 78 pages are already generated and committed.
-
-- [ ] Copy everything in this folder over your local `mama-shepherd` folder
-- [ ] Delete these 3 files **if they're still there:**
-  - `mama-shepherd-app-v9.jsx`
-  - `mama-shepherd-schema.sql`
-  - `.DS_Store`
-- [ ] Open **GitHub Desktop**
-- [ ] Write a short summary (e.g. `National edition October 2026`)
-- [ ] Click **Commit to main**
-- [ ] Click **Push origin**
-- [ ] Wait ~1 minute → Vercel publishes automatically
-
-✅ Done. No Vercel settings changes needed.
-
----
+1. Copy everything in this folder over your local `mama-shepherd` folder.
+2. If they're still there, delete these 3 old files: `mama-shepherd-app-v9.jsx`, `mama-shepherd-schema.sql`, `.DS_Store`.
+3. Open GitHub Desktop, write a summary like "National edition", click **Commit**, then **Push**.
+4. Vercel publishes within about a minute. No build step and no settings change needed.
 
 ## How to change content later
 
-### Where the words live
+All the words live in `_build/`:
 
-All editable content is inside the `_build/` folder:
+- `content_new.py`: the 12 new topics
+- `content_existing.py`: the original 18 topics and their national edits (the original text is in `old.json`)
+- `data.py`: help lines, state program names, sister sites, and topic groups
+- `ui.py`: all interface text in English and Spanish
+- `es/es_topics_1-3.json` and `es/es_dir.json`: the Spanish topic pages and Flagstaff listings
 
-| File | What it controls |
-|---|---|
-| `_build/content_new.py` | The 12 new topics (neurodivergent, NICU, hard birth, loss, autism, ADHD, dyslexia) |
-| `_build/content_existing.py` | The original 18 topics and their national edits |
-| `_build/data.py` | Help lines, state program names, sister sites, topic groups |
-| `_build/ui.py` | All interface text — English and Spanish |
-| `_build/verses.py` | Every Bible verse on every page |
-| `_build/es/es_topics_1-3.json` | Spanish topic pages |
-| `_build/es/es_dir.json` | Spanish Flagstaff listings |
-| `old.json` | Original topic text (reference only — do not delete) |
-
-### Steps to make an edit
-
-- [ ] Open the right file above in any text editor
-- [ ] Make your change
-- [ ] [Rebuild the site](#rebuilding-the-site)
-- [ ] [Bump the cache version](#cache--asset-version) if you changed `site.css` or `site.js`
-- [ ] Commit and push (see [How to publish](#how-to-publish))
-
-> **Tip:** Ask Claude to make the edit and hand back the full rebuilt folder — it knows the file structure.
-
----
-
-## Rebuilding the site
-
-Run this one command from the `mama-shepherd` folder:
-
-```
-python3 _build/build.py
-```
-
-This rewrites all 78 HTML pages from the Python templates.
-Vercel ignores the `_build` folder — only the output HTML goes live.
-
----
-
-## Cache & asset version
-
-> **Why this matters:** Vercel caches `site.css` and `site.js` for 1 year.
-> If you change either file, visitors will keep seeing the old version unless you bump the version tag.
-
-### When to bump the version
-
-- [ ] You edited `assets/site.css`
-- [ ] You edited `assets/site.js`
-
-### How to bump it
-
-1. Open `_build/build.py`
-2. Find line 19: `ASSET_V = "20261004d"`
-3. Change the letter at the end — e.g. `"20261004d"` → `"20261004e"`
-4. Save, then [rebuild the site](#rebuilding-the-site)
-
-All 78 pages will reference the new version automatically.
-
----
+After editing, the site is rebuilt with `python3 _build/build.py`. Ask Claude to do this and hand back the full folder. Vercel ignores the `_build` folder.
 
 ## Review before launch
 
-### Content accuracy
+- Health and safety content follows CDC, AAP, ACOG, NIH, and PSI guidance. It was checked by an independent AI fact-check on October 4, 2026, not by a clinician, and the About page says so.
+- The Flagstaff listings were hand-gathered. Hours and phone numbers change, so recheck them about twice a year.
+- State program names change now and then. The official national list is linked on every page that shows them.
 
-- [ ] Health and safety content follows CDC, AAP, ACOG, NIH, and PSI guidance
-- [ ] The **About** page says content was checked by AI, not a clinician — verify this is still accurate
-- [ ] The Spanish **Acerca de** page says translation used AI and has not been clinician-reviewed
-
-### Flagstaff listings
-
-- [ ] Hand-gathered; recheck hours and phone numbers **~twice a year** — they change
-- [ ] Directory is in `_build/es/es_dir.json` (Spanish) and the main `data.py`
-
-### State program names
-
-- [ ] State Medicaid and early intervention names change occasionally
-- [ ] The official national list is linked on every page that shows state programs
-- [ ] Recheck after any state-level policy announcements
-
-### Safety & crisis features
-
-- [ ] **Help now** is in the header on every page → test the link
-- [ ] **988**, Maternal Mental Health Hotline, and 911 are all listed on the Help now page
-- [ ] Spanish crisis phrases (e.g. "quiero morirme") show 988 and 911 immediately in search → test it
-- [ ] Double-press Escape leaves the site → test it (single press should do nothing)
-
----
-
-## What's in this release
-
-### National edition — October 2026
-
-**Pages**
-- 39 English pages + 39 Spanish pages = **78 pages total**
-- English: home, 30 topics, Topics, For you, Different wiring, Find help, Help now, Flagstaff edition, About, 404
-- Spanish twins at `/es/` with Spanish web addresses (e.g. `/es/como-estas`)
-
-**12 new topics**
-- Neurodivergent moms (3 pages)
-- Moms of kids with autism, ADHD, or dyslexia (7 pages, including school, IEPs, and church)
-- Hard seasons: NICU, hard birth, loss
-
-**Features**
-- Every topic starts with a **3-line short version** + reading time + sources
-- **Choose your state** (Aa button) → pages show your state's Medicaid name and early intervention program
-- Optional ZIP code → powers "help near you" searches
-- State and ZIP are saved only on the visitor's device (no server, no account)
-- Three text sizes + dark mode (auto: light 6 a.m.–9 p.m., dark at night)
-- **Moon/sun button** in the header — one tap switches light and dark
-- **Night colors:** deep twilight plum, all WCAG AA contrast (lowest: 6.4:1)
-- Works without JavaScript
-- No ads, accounts, analytics, or cookies; fonts hosted on this site
-
-**Search**
-- Everyday words map to topic pages ("weepy" → blues, "latch" → feeding)
-- "Won't stop crying" → goes straight to the crying steps on Help now
-- Crisis phrases show only crisis help, no topic links underneath
-- Spanish search included
-
-**Bible verses**
-- Berean Standard Bible (English), plain-words retelling (Spanish)
-- Each verse is a complete, comforting thought
-- English checked word-for-word against freescripture.org
-- All verses listed in `_build/verses.py`
-
-**SEO and AI assistants**
-- Per-page titles and descriptions
-- Structured data, `sitemap.xml`, `robots.txt`, `llms.txt`
-- `hreflang` tags linking each English page to its Spanish twin
-
----
-
-### Spanish edition — October 4, 2026
-
-**Quality checks (no clinician)**
-- AI translation following one style guide + glossary (`_build/es/MS_ES_GUIDE.md`)
-- Blind back-translation of every safety passage → compared line by line
-- Independent bilingual review of interface text
-- Automated checks that every phone number and warning survived
-
-**Review logs**
-- `_build/es/review_1-3.md`
-- `_build/es/backtranslation_1-3.md`
-
----
-
-## Disclaimer
-
-This site shares information. **It is not medical advice.**
+This site shares information. It is not medical advice.

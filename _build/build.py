@@ -16,7 +16,7 @@ OUT = os.environ.get("MS_OUT") or os.path.dirname(HERE)
 STATIC = os.path.join(HERE, "static")
 BASE = D.SITE["url"]
 TODAY = datetime.date(2026, 10, 4).isoformat()
-ASSET_V = "20261004d"
+ASSET_V = "20261004c"
 CHECKED = {"en": "October 2026", "es": "octubre de 2026"}
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -259,8 +259,7 @@ def help_item(L, key):
 
 def bridge(L, b):
     U = UIM.UI[L]; s = D.SISTERS[b["site"]]
-    path = b.get("path_es", b["path"]) if L == "es" else b["path"]
-    url = s["url"].rstrip("/") + (path if path != "/" else "/")
+    url = s["url"].rstrip("/") + (b["path"] if b["path"] != "/" else "/")
     return f'<a class="bridge" href="{url}" rel="noopener"><span><span class="site">{e(U["on_site"])} {e(s["name"])}</span><span class="t">{e(b["label"])}</span></span>{icon("out",18)}</a>'
 
 def flag_nudge(L):
@@ -454,7 +453,7 @@ def support_page(L):
 <div class="helpi" data-only-state="AZ" hidden><span class="t">{e(U["s_psiaz_t"])}</span><span class="d">{e(U["s_psiaz_d"])}</span><div class="acts"><a class="act" href="https://www.psiarizona.org/" rel="noopener">{icon("out",16,2)} {e(U["website"])}</a></div></div>
 </div></section>
 <section class="sec" style="padding-top:0"><h2 style="font-size:1.2rem;margin-bottom:12px">{e(U["s_pray"])}</h2>
-<a class="bridge" href="https://digitallutheranchurch.com/{'es/oracion/' if L == 'es' else 'pray/for/'}" rel="noopener"><span><span class="site">{e(U["s_pray_site"])}</span><span class="t">{e(U["s_pray_t"])}</span></span>{icon("out",18)}</a></section>
+<a class="bridge" href="https://digitallutheranchurch.com/pray/for/" rel="noopener"><span><span class="site">{e(U["s_pray_site"])}</span><span class="t">{e(U["s_pray_t"])}</span></span>{icon("out",18)}</a></section>
 <aside class="verse" aria-label="{e(U["verse_aria"])}"><span class="lab">{e(U["s_verse_label"])}</span><blockquote>“{e(U["s_verse_text"])}”</blockquote><a href="{vurl}" rel="noopener">{vcite} &middot; {e(U["read_context"])}</a></aside>
 <section class="sec">{row(href(L,"how-are-you-doing"),TOP[L]["how-are-you-doing"]["title"],U["s_hayd"],"heart","plum")}</section></div>'''
     return page(L, "@support", U["s_title"], U["s_desc"], body, active="support",
