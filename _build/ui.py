@@ -80,6 +80,7 @@ UI = {
   s_desc="Free, confidential help any hour: 988, the National Maternal Mental Health Hotline (1-833-852-6262), and what to do if the crying is too much.",
   # flagstaff
   fl_crumb="Local editions", fl_kicker="Local edition · Coconino County, Arizona", fl_h1="Flagstaff: real help, close to home",
+  fl_family='For the whole family, including food, shelter, rent and bills, legal aid and crisis lines, see <a href="https://shepherdflagstaff.com/">Shepherd Flagstaff</a>, our free help directory for Flagstaff.',
   fl_lede="Mama Shepherd began here. These are real Flagstaff and Coconino County resources, gathered by hand, with cost marked on each one. Hours change, so please call ahead.",
   fl_crisis_h="Local crisis line",
   fl_crisis="The Northern Arizona crisis line answers 24/7 for anyone in Coconino County, new mothers included, and a mobile team can come to you: <a href=\"tel:8777564090\">877-756-4090</a>. You can also call or text 988.",
@@ -164,6 +165,7 @@ UI = {
   s_title="Ayuda ya: líneas de crisis y apoyo para mamás | Mama Shepherd",
   s_desc="Ayuda gratis y confidencial a cualquier hora: el 988, la Línea Nacional de Salud Mental Materna (1-833-852-6262) y qué hacer si el llanto ya es demasiado.",
   fl_crumb="Ediciones locales", fl_kicker="Edición local · Condado de Coconino, Arizona", fl_h1="Flagstaff: ayuda real, cerca de casa",
+  fl_family='Para toda la familia, con comida, refugio, renta y cuentas, ayuda legal y líneas de crisis, vea <a href="https://shepherdflagstaff.com/es/" hreflang="es">Shepherd Flagstaff</a>, nuestro directorio gratis de ayuda en Flagstaff.',
   fl_lede="Mama Shepherd nació aquí. Estos son recursos reales de Flagstaff y del condado de Coconino, reunidos a mano, con el costo marcado en cada uno. Los horarios cambian, así que llama antes de ir.",
   fl_crisis_h="Línea de crisis local",
   fl_crisis="La línea de crisis del norte de Arizona atiende las 24 horas, todos los días, a cualquier persona del condado de Coconino, incluidas las mamás nuevas, y un equipo móvil puede ir a donde estás: <a href=\"tel:8777564090\">877-756-4090</a>. También puedes llamar o enviar un texto al 988 (para español, marca 2).",
