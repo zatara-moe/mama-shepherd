@@ -1,5 +1,17 @@
 # Mama Shepherd
 
+**What it is:** Free, plain, sourced help for mothers in English and Spanish, from the first weeks through the school years.
+
+**Who it's for:** Mothers who are overwhelmed by advice, including neurodivergent moms, moms of neurodivergent kids, and moms in hard seasons like NICU stays or loss.
+
+**Live:** [mamashepherd.com](https://mamashepherd.com)
+
+Built by [David Zatara](https://davidzatara.com).
+
+---
+
+*The notes below are for maintaining the project.*
+
 Free, plain help for mothers, in English and Spanish, from the first weeks through the school years. A free resource from Hope for Americans, rooted in the Lutheran tradition.
 
 Live at https://mamashepherd.com
