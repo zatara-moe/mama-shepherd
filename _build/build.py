@@ -200,7 +200,7 @@ def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, qu
 <a class="mark" href="{href(L,'/')}">{LOGO}<span>Mama</span><b>Shepherd</b></a>
 <p style="margin:10px auto 0;max-width:34em">{e(U['footer_line'])}</p>
 <nav aria-label="Footer"><a href="{href(L,'@about')}">{e(U['f_about'])}</a><a href="{href(L,'@about')}#how">{e(U['f_how'])}</a><a href="{href(L,'@about')}#privacy">{e(U['f_privacy'])}</a><a href="{href(L,'@flagstaff')}">{e(U['f_flag'])}</a><a href="{twin}" hreflang="{other}" lang="{other}">{e(U['other_lang'])}</a></nav>
-<p style="margin:0">{e(U['f_from'])} <a href="{org}">Hope for Americans</a></p>
+<p style="margin:0"><a href="https://davidzatara.com/" rel="noopener" aria-label="{e(U['f_built'])} David Zatara" title="David Zatara" style="color:inherit;text-decoration:none;white-space:nowrap">{e(U['f_built'])}&nbsp;<span aria-hidden="true" style="display:inline-block;width:8.1em;height:1.4em;margin:-.3em 0 -.35em .15em;vertical-align:middle;background:currentColor;forced-color-adjust:none;-webkit-mask:url(/david-zatara-signature.svg) center/contain no-repeat;mask:url(/david-zatara-signature.svg) center/contain no-repeat"></span></a></p>
 </footer>
 <nav class="botnav" aria-label="{e(U['nav_main'])}"><ul>{botnav}</ul></nav>
 <div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="set-h">
