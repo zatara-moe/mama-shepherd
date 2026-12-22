@@ -133,6 +133,10 @@ def nav(L):
     return [("home",U["nav_home"],href(L,"/"),"home"),("topics",U["nav_topics"],href(L,"@topics"),"book"),("for-you",U["nav_foryou"],href(L,"@for-you"),"sprout"),
             ("find-help",U["nav_find"],href(L,"@find-help"),"pin"),("support",U["nav_help"],href(L,"@support"),"heart")]
 
+def seo_name(s):
+    """Add the site name only when the whole title still fits in a Google result."""
+    return s + " | Mama Shepherd" if len(s) + 16 <= 65 else s
+
 def page(L, target, title, desc, body, active="", jsonld=None, og_title=None, quick_exit=False, noindex=False, kind="std"):
     U = UIM.UI[L]
     path = href(L, target); other = "es" if L == "en" else "en"; twin = href(other, target)
@@ -340,7 +344,7 @@ def topic_page(L, slug):
          "audience":{"@type":"PeopleAudience","audienceType":"Mothers"},"citation":[o["url"] for o in t.get("outlinks",[])],"abstract":" ".join(t["short"])},
         crumbs_ld([("Mama Shepherd", href(L,"/")),(c1,c1u),(c2,c2u.split("#")[0]),(t["title"],href(L,slug))]),
         org_ld(), {"@type":"WebSite","@id":BASE+"/#site","name":"Mama Shepherd","url":BASE+"/"}]}
-    return page(L, slug, t.get("seo_title", t["title"]) + " | Mama Shepherd", t["desc"], "\n".join(P),
+    return page(L, slug, seo_name(t.get("seo_title", t["title"])), t["desc"], "\n".join(P),
                 active="for-you" if t["group"] != "baby" else "topics", jsonld=ld, og_title=t["title"], quick_exit=(slug == "partner"), kind="topic")
 
 # ───────────────────────── hubs ─────────────────────────
@@ -370,7 +374,7 @@ def home(L):
 </div></section>
 <aside class="verse" id="hverse" aria-label="{e(U["verse_aria"])}"><blockquote><q>{e(v0[0])}</q></blockquote><a href="{v0[2]}" rel="noopener">{e(v0[1])}</a></aside>
 </div>'''
-    ld = {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":BASE+"/#site","name":"Mama Shepherd","url":BASE+"/","description":D.SITE["tagline"],"publisher":{"@id":BASE+"/#org"},"inLanguage":["en-US","es-US"]},org_ld()]}
+    ld = {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":BASE+"/#site","name":"Mama Shepherd","alternateName":["MamaShepherd","mamashepherd.com"],"url":BASE+"/","description":D.SITE["tagline"],"publisher":{"@id":BASE+"/#org"},"inLanguage":["en-US","es-US"]},org_ld()]}
     return page(L, "/", U["home_title"], U["home_desc"], body, active="home", jsonld=ld, og_title="Mama Shepherd", kind="home")
 
 def topics_page(L):
